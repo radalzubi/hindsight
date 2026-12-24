@@ -1,0 +1,28 @@
+"""Exercise sign-off, two revisions and evidence withdrawal in Chrome."""
+
+from chrome_flow import check
+
+
+def exercise(d):
+    d.wait("#figure", "+147,000")
+    d.capture("memo")
+    d.click("#sign")
+    d.click("#next")
+    d.wait("#figure", "+14,000")
+    d.wait("#verdict", "line 1")
+    d.click("#next")
+    d.wait("#figure", "−13,000")
+    d.click("#pull")
+    d.wait("#figure", "No evidence")
+    d.click("#briefOpen")
+    d.wait("#briefBody", "2 statuses changed")
+    d.capture("withdrawal")
+    d.click("#briefDialog .close")
+    d.click("#pull")
+    d.wait("#figure", "−13,000")
+    d.click("#rail")
+    d.wait("#figure", "Closure planned")
+
+
+if __name__ == "__main__":
+    check(8713, exercise)
