@@ -1,2 +1,75 @@
-# hindsight
-Review a memo against the evidence available on a chosen date. Track revisions, withdraw a shared source and reproduce which claims lost support.
+# Hindsight
+
+**Would you sign the July jobs memo?** Read the original note, make the call and move the knowledge date. Then withdraw the underlying survey. See which sentences still have evidence and which merely have citations.
+
+Hindsight is an offline evidence desk for reviewing a small, inspectable body of research. It contains three dated BLS releases, a separate transit history, fictional downstream materials and a constrained tool for reviewing your own redacted text. It makes no claim to archive the internet.
+
+## Open it
+
+From this directory, use Python 3.10+ with the system IANA time zone database, as provided on macOS.
+
+```sh
+python3 -B app.py
+```
+
+Open [127.0.0.1:8713](http://127.0.0.1:8713/). No account, package install, network or model is needed for the desk. Stop with Control-C. If the session expires, reload the page to start over. Export a record before leaving the tab.
+
+Run the full deterministic regression and measurement suite with one command. JSON goes to stdout, and a failing correctness or leakage check exits nonzero.
+
+```sh
+python3 -B audit.py
+```
+
+Use `python3 -B -m unittest -v` for individual tests and `python3 -B engine.py --as-of 2025-08-01` for the preserved [original experiment](REFERENCE.md). That experiment keeps the kit's original single survey fixture and CLI names. The desk adds a second independent synthetic survey and a separate set of keys.
+
+## The first minute
+
+1. **0–10 seconds.** On July 9, select the first line. Open the release and read its exact passage, location and observation month. Five citations trace to one verified origin and a clipping with uncertain provenance. Sign off or request changes. This is a local decision exercise.
+2. **10–25 seconds.** Press the right arrow while a date has focus, or tap August 1. The best estimate dropped below 100,000. The sign is still positive. Advance to September 5. The second line now needs revision too. The July wording stays in place.
+3. **25–40 seconds.** Withdraw the BLS establishment survey. The status becomes **No support**. This does not mean the original claim was false. Export the redacted review and restore the survey.
+4. **40–50 seconds.** Select the last sentence. Withdraw one fictional survey. The other still supports the claim. Restore it, group the surveys and withdraw the group. The result changes. Uncheck the grouping to split them again.
+5. **50–60 seconds.** Open **L train** and try the four dates. The city plan, proposed alternative, agency announcement and reported service are distinct. Toggle the verified-edition requirement. These copies were read later, and this case cannot prove their page versions at those historical cutoffs.
+
+Tab moves between controls. Space or Enter activates buttons. Escape dismisses a record or the editor. The ledger searches the eligible view only. Its rank orders reading suggestions. Every sentence verdict uses a separate deterministic check.
+
+## Your own memo
+
+Select **Review a memo**, paste a redacted draft or open [july-memo.txt](examples/july-memo.txt). Keep one sentence per line.
+
+```text
+US nonfarm payrolls rose by 147,000 jobs in June 2025. [july]
+US nonfarm payrolls rose by less than 200,000 jobs in June 2025. [july]
+```
+
+Supported scope is the national, seasonally adjusted June 2025 change in US total nonfarm payroll employment, in jobs. The parser accepts increases or decreases, exact integers, strict “more than” or “less than” bounds and up to five named direct releases. Citation keys are `july`, `august` and `september` when eligible. Every named edition must establish the stated quantity and direction. Newer editions are checked separately. Ambiguous prose, other scopes, missing references and unsupported model assertions go to review. No general fact checker is implied.
+
+Select a sentence, then **Correct line**. Try the first sentence from [august-correction.txt](examples/august-correction.txt) on August 1. Record a reason. Stepping back to July withholds the August edit. A new draft replaces the in-tab correction log. Pasted text is always untrusted user input, even when it refers to a later date.
+
+The export contains line numbers, status, current citations, verified groups, references, before/after changes, version fingerprints, correction reasons and text hashes. The optional in-tab decision and correction dates accompany the server report. The report hash identifies the deterministic comparison, excluding these browser annotations. It identifies a replay and does not authenticate a signature. A reviewer with the original redacted draft can reproduce it. See the [worked exclusion review](PILOT.md) and [machine-readable example](examples/withdraw-ces.json).
+
+## Reading the evidence
+
+| Knowledge date | June change in jobs | What the source establishes |
+| --- | ---: | --- |
+| [July 3, 2025](https://www.bls.gov/news.release/archives/empsit_07032025.htm) | +147,000 | USDL-25-1089, opening estimate |
+| [August 1, 2025](https://www.bls.gov/news.release/archives/empsit_08012025.htm) | +14,000 | USDL-25-1202, revisions to May and June |
+| [September 5, 2025](https://www.bls.gov/news.release/archives/empsit_09052025.htm) | −13,000 | USDL-25-1344, revisions to June and July |
+
+Each release is a distinct archived edition with an 08:30 Eastern embargo. [CES highlights, page 2](https://www.bls.gov/ces/publications/highlights/2025/current-employment-statistics-highlights-06-2025.pdf) uses the same survey. The remaining payroll documents and the hiring-intentions controls are fictional. These are historical vintages transcribed retrospectively. Later revisions are outside this corpus. BLS does not sponsor this project. See [BLS reuse guidance](https://www.bls.gov/opub/copyright-information.htm).
+
+For the L train, [NYC DOT on February 22, 2018](https://www.nyc.gov/html/dot/html/pr2018/pr18-14th-street-corridor.shtml) documents planning. Vincent Barone reported [the alternative on January 4, 2019](https://www.amny.com/nyc-transit/l-train-shutdown-1-25518768/), [the agency position on January 17](https://www.amny.com/nyc-transit/l-train-status-1-26067722/) and [reduced weekend service on April 28](https://www.amny.com/nyc-transit/l-train-slowdown-weekend-1-30387850/). These summaries support a labeled reconstruction. None establishes a formal board vote. No simulated disruption from another product appears as historical evidence here.
+
+## Implementation and security boundary
+
+- **Knowledge time.** `vault.py` stores immutable typed editions with separate observation, publication, version and editorial transcription times. Date-only publications enter at the end of the New York day. Official individual release passages have explicit edition dates. A mutable copy waits until capture even when the byline is older. Simultaneous contradictory values produce conflict. A retrospective byline is allowed only in the explicitly labeled transit reconstruction.
+- **Access before retrieval.** The server supplies session identity. The caller cannot pass a tenant, corpus, path, URL or permissions. Case, ownership, revocation, version time and missing parents are checked before any graph expansion or lookup. Only exact already-admitted public record tuples enter the bounded 64-index cache. Private records bypass caching. Queries and memos are never indexed or stored. Tests exercise synthetic tenants with the same object identifier. The running corpus is public and fictional only. A local process is unsuitable for mutually untrusted organizations.
+- **Lineage.** A finite fixed-point traversal follows explicit attribution only. A pure cycle certifies no source. Removing a primary deletes its own measurements and any purely dependent descendants. An independent path can sustain a secondary account. Word-for-word duplication generates suggestions only. The operator can group or separate the two fictional survey roots. The desk does not infer arbitrary source families.
+- **Imported text.** The browser limits local UTF-8 text files to 24 KB. The server accepts up to 6,000 characters, 20 non-empty lines of 300 characters and 20 corrections. The browser uses text nodes for all supplied strings. No HTML execution, arbitrary data URLs, outside workflow calls, external libraries or generated factual answers are part of a review.
+- **Retention.** Reviews live in tab memory and transient request objects. The server keeps only bounded session tokens and public indexes in memory. The session cookie expires after 30 minutes. Clear session revokes the token and reloads the tab. The server issues no-store responses, performs origin checks and suppresses request logs. Downloads stay with the user. Hashes can still identify short predictable statements. Use redacted inputs and protect the reports.
+- **Optional source check.** External source links leave the offline desk only when opened. For a single operator-requested comparison, use `python3 -B verify_archive.py --online july` after reviewing [BLS terms](https://www.bls.gov/bls/blsterms.htm). The separate process accepts exactly one of the three release keys, performs one direct HTTPS GET to the official archive, requires an uncompressed HTML response under the size limit and rejects redirects. It compares the edition number and passage without altering the ledger. Offline tests use a simulated response. Source pages were checked during research, and an independent live CLI fetch is unverified.
+
+## Measurements and limits
+
+[MEASUREMENTS.md](MEASUREMENTS.md) records the frozen results, model identity, profiling, failures and reproducibility commands.
+
+A real bug makes a useful interview example. The first comparator accepted a September decline as a rise of less than 200,000 because a negative number is numerically below that bound. Independent review reproduced it in both directions. The fix tests the verb's sign, rejects zero, checks every cited edition, then compares the latest eligible release. The regression lives in `MemoTests.test_less_than_must_preserve_verb_at_both_cutoffs`.

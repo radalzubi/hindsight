@@ -1,0 +1,100 @@
+/* Optional DOM integration test. Uses real Python dispatch, no network or storage.
+   JS DOM has no layout engine, native dialog controls or object URLs. */
+"use strict";
+const {readFileSync} = require("node:fs");
+const {spawnSync} = require("node:child_process");
+const {Script} = require("node:vm");
+const assert = require("node:assert/strict");
+const {JSDOM} = require("jsdom");
+const dom = new JSDOM(readFileSync("web/index.html","utf8"), {
+  runScripts:"outside-only", url:"http://127.0.0.1:8713/"
+});
+const w = dom.window;
+const $ = id => w.document.getElementById(id);
+w.ResizeObserver = class {observe() {}};
+w.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+w.HTMLDialogElement.prototype.close = function () { this.open = false; this.dispatchEvent(new w.Event("close")); };
+w.fetch = async (path, options) => {
+  assert.equal(options.method, "POST");
+  assert.equal(options.headers["X-Local"], "1");
+  assert.match(path,/^\/api\/(replay|search)$/);
+  const cmd = "import json,sys; from app import dispatch; " +
+    "print(json.dumps(dispatch(sys.argv[1],json.load(sys.stdin),'test')))";
+  const run = spawnSync("python3",["-B","-c",cmd,path],{input:options.body, encoding:"utf8"});
+  if (run.status !== 0) throw Error(run.stderr);
+  return {ok:true,json: async () => JSON.parse(run.stdout)};
+};
+new Script(readFileSync("web/desk.js","utf8")).runInContext(dom.getInternalVMContext());
+const settle = () => new Promise(resolve => setImmediate(resolve));
+async function click(id) {
+  (typeof id==="string" ? $(id) : id).click();
+  await settle();
+  assert.equal($("problem").hidden,true,$("error").textContent);
+}
+(async () => {
+  await settle();
+  assert.equal($("figure").textContent,"+147,000");
+  assert.equal(w.document.querySelectorAll(".graph path").length,5);
+  if(process.env.DOM_AXE) await require("./accessibility.cjs")(dom,__dirname,"evidence screen 1");
+  await click("inspect");
+  assert.match($("record").textContent,/USDL-25-1089/);
+  assert.doesNotMatch($("record").textContent,/14,000/);
+  $("detail").close();
+  await click("sign");
+  await click("next");
+  assert.equal($("figure").textContent,"+14,000");
+  assert.match($("verdict").textContent,/line 1/);
+  await click("next");
+  assert.equal($("figure").textContent,"−13,000");
+  assert.equal(w.document.querySelectorAll(".superseded").length,2);
+  await click("pull");
+  assert.match($("impact").textContent,/lines 1, 2/);
+  assert.equal($("figure").textContent,"No evidence");
+  await click("pull");
+  assert.equal($("figure").textContent,"−13,000");
+  await click($("lines").lastChild);
+  assert.match($("annotate").textContent,/2 origins/);
+  await click("merge");
+  assert.match($("annotate").textContent,/1 origin/);
+  await click("pull");
+  assert.match($("lines").lastChild.textContent,/No support/);
+  await click("rail");
+  assert.equal($("figure").textContent,"Closure planned");
+  await click("next");
+  assert.equal($("figure").textContent,"Alternative proposed");
+  await click("next");
+  await click("next");
+  assert.equal($("figure").textContent,"Reduced service");
+  await click("strict");
+  assert.equal($("ledger").children.length,0);
+  await click("jobs");
+  await click("open");
+  await click("sample");
+  $("content").value += "\n<img src=x onerror=alert(1)>";
+  await click("submit");
+  assert.equal(w.document.querySelectorAll("#lines img").length,0);
+  assert.equal($("lines").children.length,4);
+  await click("next");
+  await click($("why").querySelector("button"));
+  $("replacement").value = "US nonfarm payrolls rose by 14,000 jobs in June 2025. [august]";
+  await click("correct");
+  assert.match($("written").textContent,/1 edit/);
+  if(process.env.DOM_AXE) await require("./accessibility.cjs")(dom,__dirname,"evidence screen 2");
+  assert.match($("lines").firstChild.textContent,/Supported/);
+  $("query").value = "revision";
+  await click("search");
+  assert.match($("ledger").textContent,/first revision/);
+  await click("prev");
+  assert.doesNotMatch($("ledger").textContent,/first revision/);
+  assert.match($("lines").firstChild.textContent,/147,000/);
+  assert.doesNotMatch($("lines").textContent,/14,000/);
+  assert.match($("written").textContent,/0 edits/);
+  await click($("why").querySelector("button"));
+  $("replacement").value = "US nonfarm payrolls rose by 14,000 jobs in June 2025. [august]";
+  await click("correct");
+  await click("next");
+  assert.match($("written").textContent,/1 edit$/);
+  assert.match($("lines").firstChild.textContent,/Supported/);
+  console.log("Hindsight DOM flow passed using real Python dispatch.");
+  dom.window.close();
+})().catch(err => { console.error(err); process.exitCode = 1; dom.window.close(); });

@@ -1,0 +1,129 @@
+{
+  "schema": "hindsight.exclusion.v1",
+  "dataset": "hindsight.2026-12-24.v1",
+  "day": "2025-07-09",
+  "mode": "strict",
+  "case": "jobs",
+  "removed": "ces",
+  "merged": false,
+  "versions": {
+    "july": "d4aa1e47eceac139c726e03f56e348512222a449a6a3543d718a39cb45dc9052",
+    "highlights": "4fe78d97a1287b372503f1acc099661cbb4d521e0fa2bb71d7472942a8f4ac8d",
+    "brief": "5f146e00922f7d899e712dbe55be4e4fc17f6d9a51c9acda5d941e7ea646d7c5",
+    "deck": "d726b57add4757e125c64d09925bdfe3733d0474295f1b5404836c1da435a148",
+    "newsletter": "6734ef17210b22c90b40f4e662476ad6f79ebe5f3a7a01fee83dc070681b7553",
+    "clipping": "592bae8b981a63e828f53f02354fc2f4a1c5de2b224c5988b1c259f28b649cde",
+    "panel": "5ba17068c2d9579e030f2295717e3fc17b1366788f84e27f814995bb348af65f",
+    "chamber": "14586dca2128564e03c0ecf1d03f2c17a642062082ceca8b64d0116edf9b666f"
+  },
+  "edits": [],
+  "excluded": [
+    "brief",
+    "deck",
+    "highlights",
+    "july",
+    "newsletter"
+  ],
+  "changes": [
+    {
+      "line": 1,
+      "before": "supported",
+      "after": "unsupported",
+      "origins_before": [
+        "ces"
+      ],
+      "origins_after": [],
+      "evidence_before": [
+        "july"
+      ],
+      "evidence_after": []
+    },
+    {
+      "line": 2,
+      "before": "supported",
+      "after": "unsupported",
+      "origins_before": [
+        "ces"
+      ],
+      "origins_after": [],
+      "evidence_before": [
+        "july"
+      ],
+      "evidence_after": []
+    }
+  ],
+  "basis": "Fictional July memo",
+  "references": {
+    "clipping": {
+      "edition": "Synthetic fixture · clipping",
+      "url": "",
+      "kind": "fixture",
+      "published": "2025-07-08T17:00:00-04:00",
+      "observed": "2025-06",
+      "hash": "592bae8b981a63e828f53f02354fc2f4a1c5de2b224c5988b1c259f28b649cde",
+      "visible_parents": []
+    },
+    "panel": {
+      "edition": "Synthetic fixture · panel",
+      "url": "",
+      "kind": "fixture",
+      "published": "2025-07-08T17:00:00-04:00",
+      "observed": "2025-06",
+      "hash": "5ba17068c2d9579e030f2295717e3fc17b1366788f84e27f814995bb348af65f",
+      "visible_parents": []
+    },
+    "chamber": {
+      "edition": "Synthetic fixture · chamber",
+      "url": "",
+      "kind": "fixture",
+      "published": "2025-07-08T17:00:00-04:00",
+      "observed": "2025-06",
+      "hash": "14586dca2128564e03c0ecf1d03f2c17a642062082ceca8b64d0116edf9b666f",
+      "visible_parents": []
+    }
+  },
+  "claims": [
+    {
+      "line": 1,
+      "status": "unsupported",
+      "checked": [],
+      "citations": [
+        "clipping"
+      ],
+      "origins": [],
+      "text_hash": "1a1d9f809f6a39e5e37311a72906548a068537eb19bf8723e33797e080780c14",
+      "reason": "No retained citation connects this claim to its source."
+    },
+    {
+      "line": 2,
+      "status": "unsupported",
+      "checked": [],
+      "citations": [
+        "clipping"
+      ],
+      "origins": [],
+      "text_hash": "9cc7d65f4b634a9e268b8e68eb6141647655774baac9a9fb82f28fa28c169e80",
+      "reason": "No retained citation connects this claim to its source."
+    },
+    {
+      "line": 3,
+      "status": "supported",
+      "checked": [
+        "panel",
+        "chamber"
+      ],
+      "citations": [
+        "panel",
+        "chamber"
+      ],
+      "origins": [
+        "chamber",
+        "panel"
+      ],
+      "text_hash": "7116093845a8c112dd2c266bcc3268900cb7cb9a9232390877d5e0fe9e53097f",
+      "reason": "This fictional control measures intentions only. It cannot establish payroll growth."
+    }
+  ],
+  "scope": "Redacted. A loss of evidence does not establish falsity.",
+  "replay": "3a849620d28fdf7ce4beb57ec017c64fedd977a86b1065e32ed8c4274f10f18e"
+}

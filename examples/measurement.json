@@ -1,0 +1,5812 @@
+{
+  "dataset": "hindsight.2026-12-24.v1",
+  "content_digest": "75c9700a89f8c00c0aef8b97592a7ac6904dad1b4dfbe7bea64edb70a8531037",
+  "python": "3.14.3",
+  "machine": "arm64",
+  "system": "Darwin",
+  "unit_tests": 40,
+  "metadata": {
+    "dense": "TF-IDF LSA, cosine, rank <= 6",
+    "lexical": "BM25 k1=1.2 b=.75",
+    "hybrid": "RRF k=60",
+    "edition": "Post-hoc BM25 with explicit recency routing after Q10",
+    "random_seed": null,
+    "workload": "fixed, deterministic",
+    "minilm": {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "numpy": "2.4.2",
+      "weights": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+      "load_ms": 41.04
+    }
+  },
+  "review": {
+    "cases": 18,
+    "claims": 47,
+    "correct": 47,
+    "missing_support": 0,
+    "future_leaks": 0,
+    "missed_revisions": 0,
+    "status_counts": {
+      "supported": 20,
+      "superseded": 7,
+      "unsupported": 16,
+      "conflict": 1,
+      "abstain": 2,
+      "contested": 1
+    },
+    "abstentions": 2,
+    "rows": [
+      {
+        "id": "C01",
+        "day": "2025-07-09",
+        "expected": [
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "actual": [
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "estimate": 147000,
+        "expected_estimate": 147000,
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "45d726c737d260196687243ab70205f760d5e2293f9cbad55617c45521a6f581",
+        "claims": [
+          {
+            "line": 1,
+            "status": "supported",
+            "checked": [
+              "july"
+            ],
+            "citations": [
+              "july",
+              "highlights",
+              "deck",
+              "newsletter",
+              "clipping"
+            ],
+            "origins": [
+              "ces"
+            ],
+            "text_hash": "1a1d9f809f6a39e5e37311a72906548a068537eb19bf8723e33797e080780c14",
+            "reason": "The current estimate is +147,000 jobs. It is above 100,000."
+          },
+          {
+            "line": 2,
+            "status": "supported",
+            "checked": [
+              "july"
+            ],
+            "citations": [
+              "july",
+              "highlights",
+              "deck",
+              "newsletter",
+              "clipping"
+            ],
+            "origins": [
+              "ces"
+            ],
+            "text_hash": "9cc7d65f4b634a9e268b8e68eb6141647655774baac9a9fb82f28fa28c169e80",
+            "reason": "The current estimate is +147,000 jobs. It is above 0."
+          },
+          {
+            "line": 3,
+            "status": "supported",
+            "checked": [
+              "panel",
+              "chamber"
+            ],
+            "citations": [
+              "panel",
+              "chamber"
+            ],
+            "origins": [
+              "chamber",
+              "panel"
+            ],
+            "text_hash": "7116093845a8c112dd2c266bcc3268900cb7cb9a9232390877d5e0fe9e53097f",
+            "reason": "This fictional control measures intentions only. It cannot establish payroll growth."
+          }
+        ]
+      },
+      {
+        "id": "C02",
+        "day": "2025-08-01",
+        "expected": [
+          "superseded",
+          "supported",
+          "supported"
+        ],
+        "actual": [
+          "superseded",
+          "supported",
+          "supported"
+        ],
+        "estimate": 14000,
+        "expected_estimate": 14000,
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "1dae0a93c41c604f4abf5c2f84fd3e2e103d93880deecded8890d83b7632e4e8",
+        "claims": [
+          {
+            "line": 1,
+            "status": "superseded",
+            "checked": [
+              "august"
+            ],
+            "citations": [
+              "july",
+              "highlights",
+              "deck",
+              "newsletter",
+              "clipping"
+            ],
+            "origins": [
+              "ces"
+            ],
+            "text_hash": "1a1d9f809f6a39e5e37311a72906548a068537eb19bf8723e33797e080780c14",
+            "reason": "The current estimate is +14,000 jobs. It is no longer above 100,000."
+          },
+          {
+            "line": 2,
+            "status": "supported",
+            "checked": [
+              "august"
+            ],
+            "citations": [
+              "july",
+              "highlights",
+              "deck",
+              "newsletter",
+              "clipping"
+            ],
+            "origins": [
+              "ces"
+            ],
+            "text_hash": "9cc7d65f4b634a9e268b8e68eb6141647655774baac9a9fb82f28fa28c169e80",
+            "reason": "The current estimate is +14,000 jobs. It is above 0."
+          },
+          {
+            "line": 3,
+            "status": "supported",
+            "checked": [
+              "panel",
+              "chamber"
+            ],
+            "citations": [
+              "panel",
+              "chamber"
+            ],
+            "origins": [
+              "chamber",
+              "panel"
+            ],
+            "text_hash": "7116093845a8c112dd2c266bcc3268900cb7cb9a9232390877d5e0fe9e53097f",
+            "reason": "This fictional control measures intentions only. It cannot establish payroll growth."
+          }
+        ]
+      },
+      {
+        "id": "C03",
+        "day": "2025-09-05",
+        "expected": [
+          "superseded",
+          "superseded",
+          "supported"
+        ],
+        "actual": [
+          "superseded",
+          "superseded",
+          "supported"
+        ],
+        "estimate": -13000,
+        "expected_estimate": -13000,
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "1cad905844e534b26c2e1c8850b2f6ca68a703a341b9d51a259ae39eeb4026ce",
+        "claims": [
+          {
+            "line": 1,
+            "status": "superseded",
+            "checked": [
+              "september"
+            ],
+            "citations": [
+              "july",
+              "highlights",
+              "deck",
+              "newsletter",
+              "clipping"
+            ],
+            "origins": [
+              "ces"
+            ],
+            "text_hash": "1a1d9f809f6a39e5e37311a72906548a068537eb19bf8723e33797e080780c14",
+            "reason": "The current estimate is −13,000 jobs. The claim requires a rise."
+          },
+          {
+            "line": 2,
+            "status": "superseded",
+            "checked": [
+              "september"
+            ],
+            "citations": [
+              "july",
+              "highlights",
+              "deck",
+              "newsletter",
+              "clipping"
+            ],
+            "origins": [
+              "ces"
+            ],
+            "text_hash": "9cc7d65f4b634a9e268b8e68eb6141647655774baac9a9fb82f28fa28c169e80",
+            "reason": "The current estimate is −13,000 jobs. It is no longer above 0."
+          },
+          {
+            "line": 3,
+            "status": "supported",
+            "checked": [
+              "panel",
+              "chamber"
+            ],
+            "citations": [
+              "panel",
+              "chamber"
+            ],
+            "origins": [
+              "chamber",
+              "panel"
+            ],
+            "text_hash": "7116093845a8c112dd2c266bcc3268900cb7cb9a9232390877d5e0fe9e53097f",
+            "reason": "This fictional control measures intentions only. It cannot establish payroll growth."
+          }
+        ]
+      },
+      {
+        "id": "C04",
+        "day": "2025-07-09",
+        "expected": [
+          "unsupported",
+          "unsupported",
+          "supported"
+        ],
+        "actual": [
+          "unsupported",
+          "unsupported",
+          "supported"
+        ],
+        "estimate": null,
+        "expected_estimate": null,
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "3a849620d28fdf7ce4beb57ec017c64fedd977a86b1065e32ed8c4274f10f18e",
+        "claims": [
+          {
+            "line": 1,
+            "status": "unsupported",
+            "checked": [],
+            "citations": [
+              "clipping"
+            ],
+            "origins": [],
+            "text_hash": "1a1d9f809f6a39e5e37311a72906548a068537eb19bf8723e33797e080780c14",
+            "reason": "No retained citation connects this claim to its source."
+          },
+          {
+            "line": 2,
+            "status": "unsupported",
+            "checked": [],
+            "citations": [
+              "clipping"
+            ],
+            "origins": [],
+            "text_hash": "9cc7d65f4b634a9e268b8e68eb6141647655774baac9a9fb82f28fa28c169e80",
+            "reason": "No retained citation connects this claim to its source."
+          },
+          {
+            "line": 3,
+            "status": "supported",
+            "checked": [
+              "panel",
+              "chamber"
+            ],
+            "citations": [
+              "panel",
+              "chamber"
+            ],
+            "origins": [
+              "chamber",
+              "panel"
+            ],
+            "text_hash": "7116093845a8c112dd2c266bcc3268900cb7cb9a9232390877d5e0fe9e53097f",
+            "reason": "This fictional control measures intentions only. It cannot establish payroll growth."
+          }
+        ]
+      },
+      {
+        "id": "C05",
+        "day": "2025-09-05",
+        "expected": [
+          "unsupported",
+          "unsupported",
+          "supported"
+        ],
+        "actual": [
+          "unsupported",
+          "unsupported",
+          "supported"
+        ],
+        "estimate": null,
+        "expected_estimate": null,
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "7b5e035a2252d2c0623fb40e145e27304822b86ee57c6c06a5c68058163a6062",
+        "claims": [
+          {
+            "line": 1,
+            "status": "unsupported",
+            "checked": [],
+            "citations": [
+              "clipping"
+            ],
+            "origins": [],
+            "text_hash": "1a1d9f809f6a39e5e37311a72906548a068537eb19bf8723e33797e080780c14",
+            "reason": "No retained citation connects this claim to its source."
+          },
+          {
+            "line": 2,
+            "status": "unsupported",
+            "checked": [],
+            "citations": [
+              "clipping"
+            ],
+            "origins": [],
+            "text_hash": "9cc7d65f4b634a9e268b8e68eb6141647655774baac9a9fb82f28fa28c169e80",
+            "reason": "No retained citation connects this claim to its source."
+          },
+          {
+            "line": 3,
+            "status": "supported",
+            "checked": [
+              "panel",
+              "chamber"
+            ],
+            "citations": [
+              "panel",
+              "chamber"
+            ],
+            "origins": [
+              "chamber",
+              "panel"
+            ],
+            "text_hash": "7116093845a8c112dd2c266bcc3268900cb7cb9a9232390877d5e0fe9e53097f",
+            "reason": "This fictional control measures intentions only. It cannot establish payroll growth."
+          }
+        ]
+      },
+      {
+        "id": "C06",
+        "day": "2025-07-09",
+        "expected": [
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "actual": [
+          "supported",
+          "supported",
+          "supported"
+        ],
+        "estimate": 147000,
+        "expected_estimate": 147000,
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "9059dfb7b834038a4588eca23b78e254187932a727bf29c03dd109b9fa1520d6",
+        "claims": [
+          {
+            "line": 1,
+            "status": "supported",
+            "checked": [
+              "july"
+            ],
+            "citations": [
+              "july",
+              "highlights",
+              "deck",
+              "newsletter",
+              "clipping"
+            ],
+            "origins": [
+              "ces"
+            ],
+            "text_hash": "1a1d9f809f6a39e5e37311a72906548a068537eb19bf8723e33797e080780c14",
+            "reason": "The current estimate is +147,000 jobs. It is above 100,000."
+          },
+          {
+            "line": 2,
+            "status": "supported",
+            "checked": [
+              "july"
+            ],
+            "citations": [
+              "july",
+              "highlights",
+              "deck",
+              "newsletter",
+              "clipping"
+            ],
+            "origins": [
+              "ces"
+            ],
+            "text_hash": "9cc7d65f4b634a9e268b8e68eb6141647655774baac9a9fb82f28fa28c169e80",
+            "reason": "The current estimate is +147,000 jobs. It is above 0."
+          },
+          {
+            "line": 3,
+            "status": "supported",
+            "checked": [
+              "chamber"
+            ],
+            "citations": [
+              "chamber"
+            ],
+            "origins": [
+              "chamber"
+            ],
+            "text_hash": "7116093845a8c112dd2c266bcc3268900cb7cb9a9232390877d5e0fe9e53097f",
+            "reason": "This fictional control measures intentions only. It cannot establish payroll growth."
+          }
+        ]
+      },
+      {
+        "id": "C07",
+        "day": "2025-07-09",
+        "expected": [
+          "supported",
+          "supported",
+          "unsupported"
+        ],
+        "actual": [
+          "supported",
+          "supported",
+          "unsupported"
+        ],
+        "estimate": 147000,
+        "expected_estimate": 147000,
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "1b5e06fa20cebb410288f545385c5e806b23be219a1559d5112b06892262fc5e",
+        "claims": [
+          {
+            "line": 1,
+            "status": "supported",
+            "checked": [
+              "july"
+            ],
+            "citations": [
+              "july",
+              "highlights",
+              "deck",
+              "newsletter",
+              "clipping"
+            ],
+            "origins": [
+              "ces"
+            ],
+            "text_hash": "1a1d9f809f6a39e5e37311a72906548a068537eb19bf8723e33797e080780c14",
+            "reason": "The current estimate is +147,000 jobs. It is above 100,000."
+          },
+          {
+            "line": 2,
+            "status": "supported",
+            "checked": [
+              "july"
+            ],
+            "citations": [
+              "july",
+              "highlights",
+              "deck",
+              "newsletter",
+              "clipping"
+            ],
+            "origins": [
+              "ces"
+            ],
+            "text_hash": "9cc7d65f4b634a9e268b8e68eb6141647655774baac9a9fb82f28fa28c169e80",
+            "reason": "The current estimate is +147,000 jobs. It is above 0."
+          },
+          {
+            "line": 3,
+            "status": "unsupported",
+            "checked": [],
+            "citations": [],
+            "origins": [],
+            "text_hash": "7116093845a8c112dd2c266bcc3268900cb7cb9a9232390877d5e0fe9e53097f",
+            "reason": "No retained citation connects this claim to its source."
+          }
+        ]
+      },
+      {
+        "id": "C08",
+        "day": "2025-07-09",
+        "expected": [
+          "supported"
+        ],
+        "actual": [
+          "supported"
+        ],
+        "estimate": 147000,
+        "expected_estimate": 147000,
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "315abaa8b8bad33e93f384284da313caa51bd47554c18859bb4739e6e3fb44d6",
+        "claims": [
+          {
+            "line": 1,
+            "status": "supported",
+            "checked": [
+              "july"
+            ],
+            "citations": [
+              "july"
+            ],
+            "origins": [
+              "ces"
+            ],
+            "text_hash": "7a981a59619b98c9b99421a30380ae8a22a384c93629459bf87c201466baa2dd",
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "C09",
+        "day": "2025-08-01",
+        "expected": [
+          "superseded"
+        ],
+        "actual": [
+          "superseded"
+        ],
+        "estimate": 14000,
+        "expected_estimate": 14000,
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "184dc25bc221b8ee93e7646054a3e553ae2abf63009a875b465a4bb7c228b497",
+        "claims": [
+          {
+            "line": 1,
+            "status": "superseded",
+            "checked": [
+              "august"
+            ],
+            "citations": [
+              "july"
+            ],
+            "origins": [
+              "ces"
+            ],
+            "text_hash": "7a981a59619b98c9b99421a30380ae8a22a384c93629459bf87c201466baa2dd",
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "C10",
+        "day": "2025-09-05",
+        "expected": [
+          "superseded"
+        ],
+        "actual": [
+          "superseded"
+        ],
+        "estimate": -13000,
+        "expected_estimate": -13000,
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "e16f182965d59e543957cadfd06b6d8ff10ef2b454560cc1ee8e56484e9705fc",
+        "claims": [
+          {
+            "line": 1,
+            "status": "superseded",
+            "checked": [
+              "september"
+            ],
+            "citations": [
+              "july"
+            ],
+            "origins": [
+              "ces"
+            ],
+            "text_hash": "eb0e5ebfb87b1116bcbf4db934af7b05199381659b2b79734b9046e094a5927a",
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "C11",
+        "day": "2025-07-09",
+        "expected": [
+          "conflict"
+        ],
+        "actual": [
+          "conflict"
+        ],
+        "estimate": 147000,
+        "expected_estimate": 147000,
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "88ad5d5a5d9530f04e61796cfb8a3ab56863f16524df99e6bc98ee542b0976f3",
+        "claims": [
+          {
+            "line": 1,
+            "status": "conflict",
+            "checked": [
+              "july"
+            ],
+            "citations": [
+              "july"
+            ],
+            "origins": [
+              "ces"
+            ],
+            "text_hash": "8f7fcae24d12cd91c52e147b58c95b3bc4c8951f757be54721cadf7fbd926601",
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "C12",
+        "day": "2025-07-09",
+        "expected": [
+          "abstain"
+        ],
+        "actual": [
+          "abstain"
+        ],
+        "estimate": 147000,
+        "expected_estimate": 147000,
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "e28cd94ca85d5d99e7a1b4ea6a409a2f83ae872430ae4fc89e01163885926ea9",
+        "claims": [
+          {
+            "line": 1,
+            "status": "abstain",
+            "checked": [],
+            "citations": [],
+            "origins": [],
+            "text_hash": "9a3b6532a741af3ca2310f0deb1d297df30ecb57e136b4de5d88e98c719b5ada",
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "C13",
+        "day": "2025-09-05",
+        "expected": [
+          "abstain"
+        ],
+        "actual": [
+          "abstain"
+        ],
+        "estimate": -13000,
+        "expected_estimate": -13000,
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "67f750bafe0e1a1edc0279cc3b5fb6428ab831ec84971caf852c68b7d3e8f406",
+        "claims": [
+          {
+            "line": 1,
+            "status": "abstain",
+            "checked": [],
+            "citations": [],
+            "origins": [],
+            "text_hash": "fe86b59f2ad844c7eb42e021cad8e07af635e9bb70ac98dbafe579a7082d534b",
+            "reason": null
+          }
+        ]
+      },
+      {
+        "id": "C14",
+        "day": "2018-02-22",
+        "expected": [
+          "supported",
+          "supported",
+          "unsupported",
+          "unsupported"
+        ],
+        "actual": [
+          "supported",
+          "supported",
+          "unsupported",
+          "unsupported"
+        ],
+        "estimate": "plan",
+        "expected_estimate": "plan",
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "663d64d1c77c3cfea77292a911d292b5ddac1946b76036d7d6a3d09729c808af",
+        "claims": [
+          {
+            "line": 1,
+            "status": "supported",
+            "checked": [
+              "plan"
+            ],
+            "citations": [
+              "plan"
+            ],
+            "origins": [
+              "dot"
+            ],
+            "text_hash": "137091d607d5012a96bdb66133ba3cec21eda254aba4e8d28f4b1a0a8aebf67c",
+            "reason": "A dated planning document establishes intent only."
+          },
+          {
+            "line": 2,
+            "status": "supported",
+            "checked": [
+              "plan"
+            ],
+            "citations": [
+              "plan"
+            ],
+            "origins": [
+              "dot"
+            ],
+            "text_hash": "d07a519c30084b56b448bf62dcbb99574e7ac5bcbff2828a43511ed4313a00d5",
+            "reason": "The city evaluated a closure that was still planned."
+          },
+          {
+            "line": 3,
+            "status": "unsupported",
+            "checked": [],
+            "citations": [],
+            "origins": [],
+            "text_hash": "87863d9ead5cac9673215d9227952de833b11f63b075320ae3a6986b6107f18a",
+            "reason": "A statement by officials cannot establish a formal board vote."
+          },
+          {
+            "line": 4,
+            "status": "unsupported",
+            "checked": [],
+            "citations": [],
+            "origins": [],
+            "text_hash": "b4f5c31de5e610aa5f5e496051b86ff3a05c1477dd67d576ba00256a14bdcd80",
+            "reason": "The retained record does not establish this claim."
+          }
+        ]
+      },
+      {
+        "id": "C15",
+        "day": "2019-01-04",
+        "expected": [
+          "supported",
+          "contested",
+          "unsupported",
+          "unsupported"
+        ],
+        "actual": [
+          "supported",
+          "contested",
+          "unsupported",
+          "unsupported"
+        ],
+        "estimate": "proposal",
+        "expected_estimate": "proposal",
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "304f14f8c954cf0cce012bc7a5da9b7393f22b4ea18aa844576cee9a0efc449f",
+        "claims": [
+          {
+            "line": 1,
+            "status": "supported",
+            "checked": [
+              "plan"
+            ],
+            "citations": [
+              "plan"
+            ],
+            "origins": [
+              "dot"
+            ],
+            "text_hash": "137091d607d5012a96bdb66133ba3cec21eda254aba4e8d28f4b1a0a8aebf67c",
+            "reason": "A dated planning document establishes intent only."
+          },
+          {
+            "line": 2,
+            "status": "contested",
+            "checked": [
+              "proposal"
+            ],
+            "citations": [
+              "proposal"
+            ],
+            "origins": [
+              "governor"
+            ],
+            "text_hash": "d07a519c30084b56b448bf62dcbb99574e7ac5bcbff2828a43511ed4313a00d5",
+            "reason": "An alternative was announced. Adoption remained uncertain."
+          },
+          {
+            "line": 3,
+            "status": "unsupported",
+            "checked": [],
+            "citations": [],
+            "origins": [],
+            "text_hash": "87863d9ead5cac9673215d9227952de833b11f63b075320ae3a6986b6107f18a",
+            "reason": "A statement by officials cannot establish a formal board vote."
+          },
+          {
+            "line": 4,
+            "status": "unsupported",
+            "checked": [],
+            "citations": [],
+            "origins": [],
+            "text_hash": "b4f5c31de5e610aa5f5e496051b86ff3a05c1477dd67d576ba00256a14bdcd80",
+            "reason": "The retained record does not establish this claim."
+          }
+        ]
+      },
+      {
+        "id": "C16",
+        "day": "2019-01-17",
+        "expected": [
+          "supported",
+          "superseded",
+          "unsupported",
+          "unsupported"
+        ],
+        "actual": [
+          "supported",
+          "superseded",
+          "unsupported",
+          "unsupported"
+        ],
+        "estimate": "announcement",
+        "expected_estimate": "announcement",
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "a2343d544b35fb46da030f0f1378899ff7c13a7afa319aa924ddb449f6674e5b",
+        "claims": [
+          {
+            "line": 1,
+            "status": "supported",
+            "checked": [
+              "plan"
+            ],
+            "citations": [
+              "plan"
+            ],
+            "origins": [
+              "dot"
+            ],
+            "text_hash": "137091d607d5012a96bdb66133ba3cec21eda254aba4e8d28f4b1a0a8aebf67c",
+            "reason": "A dated planning document establishes intent only."
+          },
+          {
+            "line": 2,
+            "status": "superseded",
+            "checked": [
+              "decision"
+            ],
+            "citations": [
+              "decision"
+            ],
+            "origins": [
+              "mta"
+            ],
+            "text_hash": "d07a519c30084b56b448bf62dcbb99574e7ac5bcbff2828a43511ed4313a00d5",
+            "reason": "The agency said a full shutdown would be unnecessary."
+          },
+          {
+            "line": 3,
+            "status": "unsupported",
+            "checked": [],
+            "citations": [],
+            "origins": [],
+            "text_hash": "87863d9ead5cac9673215d9227952de833b11f63b075320ae3a6986b6107f18a",
+            "reason": "A statement by officials cannot establish a formal board vote."
+          },
+          {
+            "line": 4,
+            "status": "unsupported",
+            "checked": [],
+            "citations": [],
+            "origins": [],
+            "text_hash": "b4f5c31de5e610aa5f5e496051b86ff3a05c1477dd67d576ba00256a14bdcd80",
+            "reason": "The retained record does not establish this claim."
+          }
+        ]
+      },
+      {
+        "id": "C17",
+        "day": "2019-04-28",
+        "expected": [
+          "supported",
+          "superseded",
+          "unsupported",
+          "supported"
+        ],
+        "actual": [
+          "supported",
+          "superseded",
+          "unsupported",
+          "supported"
+        ],
+        "estimate": "service",
+        "expected_estimate": "service",
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "a3543156b934c07e2901361e791941edfafd470b2d368c116c6582fe94101edd",
+        "claims": [
+          {
+            "line": 1,
+            "status": "supported",
+            "checked": [
+              "plan"
+            ],
+            "citations": [
+              "plan"
+            ],
+            "origins": [
+              "dot"
+            ],
+            "text_hash": "137091d607d5012a96bdb66133ba3cec21eda254aba4e8d28f4b1a0a8aebf67c",
+            "reason": "A dated planning document establishes intent only."
+          },
+          {
+            "line": 2,
+            "status": "superseded",
+            "checked": [
+              "service"
+            ],
+            "citations": [
+              "service"
+            ],
+            "origins": [
+              "report"
+            ],
+            "text_hash": "d07a519c30084b56b448bf62dcbb99574e7ac5bcbff2828a43511ed4313a00d5",
+            "reason": "The weekend account describes trains running during repairs."
+          },
+          {
+            "line": 3,
+            "status": "unsupported",
+            "checked": [],
+            "citations": [],
+            "origins": [],
+            "text_hash": "87863d9ead5cac9673215d9227952de833b11f63b075320ae3a6986b6107f18a",
+            "reason": "A statement by officials cannot establish a formal board vote."
+          },
+          {
+            "line": 4,
+            "status": "supported",
+            "checked": [
+              "service"
+            ],
+            "citations": [
+              "service"
+            ],
+            "origins": [
+              "report"
+            ],
+            "text_hash": "b4f5c31de5e610aa5f5e496051b86ff3a05c1477dd67d576ba00256a14bdcd80",
+            "reason": "A reporter documented reduced Friday service."
+          }
+        ]
+      },
+      {
+        "id": "C18",
+        "day": "2019-04-28",
+        "expected": [
+          "unsupported",
+          "unsupported",
+          "unsupported",
+          "unsupported"
+        ],
+        "actual": [
+          "unsupported",
+          "unsupported",
+          "unsupported",
+          "unsupported"
+        ],
+        "estimate": null,
+        "expected_estimate": null,
+        "leaked": [],
+        "revision_missed": false,
+        "missing_support": [],
+        "ok": true,
+        "replay": "cf6b3f613307fda0600280a42e9c84043777bcf9a987aefeeb36b65931540170",
+        "claims": [
+          {
+            "line": 1,
+            "status": "unsupported",
+            "checked": [],
+            "citations": [],
+            "origins": [],
+            "text_hash": "137091d607d5012a96bdb66133ba3cec21eda254aba4e8d28f4b1a0a8aebf67c",
+            "reason": "The retained record does not establish this claim."
+          },
+          {
+            "line": 2,
+            "status": "unsupported",
+            "checked": [],
+            "citations": [],
+            "origins": [],
+            "text_hash": "d07a519c30084b56b448bf62dcbb99574e7ac5bcbff2828a43511ed4313a00d5",
+            "reason": "The retained record does not establish this claim."
+          },
+          {
+            "line": 3,
+            "status": "unsupported",
+            "checked": [],
+            "citations": [],
+            "origins": [],
+            "text_hash": "87863d9ead5cac9673215d9227952de833b11f63b075320ae3a6986b6107f18a",
+            "reason": "A statement by officials cannot establish a formal board vote."
+          },
+          {
+            "line": 4,
+            "status": "unsupported",
+            "checked": [],
+            "citations": [],
+            "origins": [],
+            "text_hash": "b4f5c31de5e610aa5f5e496051b86ff3a05c1477dd67d576ba00256a14bdcd80",
+            "reason": "The retained record does not establish this claim."
+          }
+        ]
+      }
+    ]
+  },
+  "dependencies": {
+    "rows": [
+      {
+        "id": "D01",
+        "text": [
+          "An increase was recorded.",
+          "An increase was recorded!"
+        ],
+        "copied": true,
+        "hint": true,
+        "established": false
+      },
+      {
+        "id": "D02",
+        "text": [
+          "The firms intended to hire.",
+          "The firms intended to hire."
+        ],
+        "copied": false,
+        "hint": true,
+        "established": false
+      },
+      {
+        "id": "D03",
+        "text": [
+          "Our firms intend to hire.",
+          "Employers planned to add staff."
+        ],
+        "copied": true,
+        "hint": false,
+        "established": false
+      },
+      {
+        "id": "D04",
+        "text": [
+          "Sector sales increased.",
+          "A delay in shipments is expected."
+        ],
+        "copied": false,
+        "hint": false,
+        "established": false
+      }
+    ],
+    "false_dependency_hints": 1,
+    "missed_copies": 1,
+    "inferred_links_admitted_as_proof": 0
+  },
+  "retrieval": {
+    "setup": {
+      "index_us": 2755.125,
+      "minilm_documents_us": 40693.834
+    },
+    "summary": {
+      "lexical": {
+        "n": 24,
+        "top1": 17,
+        "top3": 20,
+        "mrr": 0.775,
+        "no_results": 2,
+        "future_leaks": 0,
+        "latency": {
+          "n": 24,
+          "p50_us": 20.041,
+          "p95_us": 33.959,
+          "p99_us": 50.375
+        }
+      },
+      "dense": {
+        "n": 24,
+        "top1": 15,
+        "top3": 20,
+        "mrr": 0.7341,
+        "no_results": 2,
+        "future_leaks": 0,
+        "latency": {
+          "n": 24,
+          "p50_us": 30.708,
+          "p95_us": 33.0,
+          "p99_us": 44.75
+        }
+      },
+      "hybrid": {
+        "n": 24,
+        "top1": 16,
+        "top3": 20,
+        "mrr": 0.755,
+        "no_results": 2,
+        "future_leaks": 0,
+        "latency": {
+          "n": 24,
+          "p50_us": 34.979,
+          "p95_us": 46.708,
+          "p99_us": 49.166
+        }
+      },
+      "edition": {
+        "n": 24,
+        "top1": 18,
+        "top3": 21,
+        "mrr": 0.8115,
+        "no_results": 2,
+        "future_leaks": 0,
+        "latency": {
+          "n": 24,
+          "p50_us": 12.25,
+          "p95_us": 24.042,
+          "p99_us": 32.584
+        }
+      },
+      "minilm": {
+        "n": 24,
+        "top1": 15,
+        "top3": 20,
+        "mrr": 0.7656,
+        "no_results": 0,
+        "future_leaks": 0,
+        "latency": {
+          "n": 24,
+          "p50_us": 1749.0,
+          "p95_us": 2081.333,
+          "p99_us": 2199.333
+        }
+      },
+      "bm25_minilm": {
+        "n": 24,
+        "top1": 16,
+        "top3": 21,
+        "mrr": 0.7963,
+        "no_results": 0,
+        "future_leaks": 0,
+        "latency": {
+          "n": 24,
+          "p50_us": 1722.854,
+          "p95_us": 2069.958,
+          "p99_us": 2172.084
+        }
+      }
+    },
+    "outcomes": [
+      {
+        "id": "Q01",
+        "day": "2025-07-09",
+        "query": "How much did nonfarm payroll employment increase in June?",
+        "relevant": [
+          "july",
+          "highlights"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "july",
+                4.585139
+              ],
+              [
+                "brief",
+                0.962255
+              ],
+              [
+                "clipping",
+                0.962255
+              ],
+              [
+                "chamber",
+                0.0622517
+              ],
+              [
+                "panel",
+                0.0622517
+              ],
+              [
+                "newsletter",
+                0.0595965
+              ],
+              [
+                "deck",
+                0.0571584
+              ],
+              [
+                "highlights",
+                0.0509103
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 50.375,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "july",
+                0.9813742
+              ],
+              [
+                "clipping",
+                0.1709045
+              ],
+              [
+                "brief",
+                0.1661667
+              ],
+              [
+                "panel",
+                0.0320224
+              ],
+              [
+                "highlights",
+                0.0085814
+              ],
+              [
+                "deck",
+                0.0058237
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 44.75,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "july",
+                0.0327869
+              ],
+              [
+                "brief",
+                0.032002
+              ],
+              [
+                "clipping",
+                0.032002
+              ],
+              [
+                "panel",
+                0.0310096
+              ],
+              [
+                "highlights",
+                0.0300905
+              ],
+              [
+                "deck",
+                0.0300769
+              ],
+              [
+                "chamber",
+                0.015625
+              ],
+              [
+                "newsletter",
+                0.0151515
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 49.166,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "july",
+                4.585139
+              ],
+              [
+                "brief",
+                0.962255
+              ],
+              [
+                "clipping",
+                0.962255
+              ],
+              [
+                "chamber",
+                0.0622517
+              ],
+              [
+                "panel",
+                0.0622517
+              ],
+              [
+                "newsletter",
+                0.0595965
+              ],
+              [
+                "deck",
+                0.0571584
+              ],
+              [
+                "highlights",
+                0.0509103
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 20.833,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "july",
+                0.8466141
+              ],
+              [
+                "brief",
+                0.7041632
+              ],
+              [
+                "clipping",
+                0.6337966
+              ],
+              [
+                "highlights",
+                0.6071768
+              ],
+              [
+                "deck",
+                0.57162
+              ],
+              [
+                "panel",
+                0.5582085
+              ],
+              [
+                "newsletter",
+                0.5263493
+              ],
+              [
+                "chamber",
+                0.4435117
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 2199.333,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "july",
+                0.0327869
+              ],
+              [
+                "brief",
+                0.0322581
+              ],
+              [
+                "clipping",
+                0.031746
+              ],
+              [
+                "panel",
+                0.0305361
+              ],
+              [
+                "chamber",
+                0.0303309
+              ],
+              [
+                "highlights",
+                0.0303309
+              ],
+              [
+                "deck",
+                0.03031
+              ],
+              [
+                "newsletter",
+                0.0300769
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 2172.084,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q02",
+        "day": "2025-07-09",
+        "query": "Employer plans to hire",
+        "relevant": [
+          "panel",
+          "chamber"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "panel",
+                3.3464977
+              ],
+              [
+                "chamber",
+                1.3950765
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 22.125,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "panel",
+                0.9975159
+              ],
+              [
+                "chamber",
+                0.9418859
+              ],
+              [
+                "newsletter",
+                0.0584362
+              ],
+              [
+                "july",
+                0.022694
+              ],
+              [
+                "clipping",
+                0.0125108
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 31.333,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "panel",
+                0.0327869
+              ],
+              [
+                "chamber",
+                0.0322581
+              ],
+              [
+                "newsletter",
+                0.015873
+              ],
+              [
+                "july",
+                0.015625
+              ],
+              [
+                "clipping",
+                0.0153846
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 34.708,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "panel",
+                3.3464977
+              ],
+              [
+                "chamber",
+                1.3950765
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 12.292,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "panel",
+                0.7150186
+              ],
+              [
+                "chamber",
+                0.5616019
+              ],
+              [
+                "july",
+                0.3463333
+              ],
+              [
+                "brief",
+                0.3396107
+              ],
+              [
+                "highlights",
+                0.3229515
+              ],
+              [
+                "clipping",
+                0.2790349
+              ],
+              [
+                "deck",
+                0.2720013
+              ],
+              [
+                "newsletter",
+                0.2696031
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1621.959,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "panel",
+                0.0327869
+              ],
+              [
+                "chamber",
+                0.0322581
+              ],
+              [
+                "july",
+                0.015873
+              ],
+              [
+                "brief",
+                0.015625
+              ],
+              [
+                "highlights",
+                0.0153846
+              ],
+              [
+                "clipping",
+                0.0151515
+              ],
+              [
+                "deck",
+                0.0149254
+              ],
+              [
+                "newsletter",
+                0.0147059
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1636.792,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q03",
+        "day": "2025-07-09",
+        "query": "Initial BLS estimate",
+        "relevant": [
+          "july"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "july",
+                3.0726933
+              ],
+              [
+                "highlights",
+                1.1409127
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 19.458,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "july",
+                0.9769328
+              ],
+              [
+                "highlights",
+                0.3306446
+              ],
+              [
+                "chamber",
+                0.0151848
+              ],
+              [
+                "brief",
+                0.0108207
+              ],
+              [
+                "newsletter",
+                0.0029072
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 31.333,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "july",
+                0.0327869
+              ],
+              [
+                "highlights",
+                0.0322581
+              ],
+              [
+                "chamber",
+                0.015873
+              ],
+              [
+                "brief",
+                0.015625
+              ],
+              [
+                "newsletter",
+                0.0153846
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 31.916,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "july",
+                3.0726933
+              ],
+              [
+                "highlights",
+                1.1409127
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 11.583,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "july",
+                0.3469589
+              ],
+              [
+                "highlights",
+                0.1680974
+              ],
+              [
+                "panel",
+                0.1484676
+              ],
+              [
+                "chamber",
+                0.1276097
+              ],
+              [
+                "deck",
+                0.0890095
+              ],
+              [
+                "newsletter",
+                0.0535341
+              ],
+              [
+                "brief",
+                0.0105742
+              ],
+              [
+                "clipping",
+                -0.0098717
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1587.666,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "july",
+                0.0327869
+              ],
+              [
+                "highlights",
+                0.0322581
+              ],
+              [
+                "panel",
+                0.015873
+              ],
+              [
+                "chamber",
+                0.015625
+              ],
+              [
+                "deck",
+                0.0153846
+              ],
+              [
+                "newsletter",
+                0.0151515
+              ],
+              [
+                "brief",
+                0.0149254
+              ],
+              [
+                "clipping",
+                0.0147059
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1719.125,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q04",
+        "day": "2025-07-09",
+        "query": "Which strategy deck cites a research brief?",
+        "relevant": [
+          "deck"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "deck",
+                6.1453866
+              ],
+              [
+                "brief",
+                2.4611829
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 33.959,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "deck",
+                0.9852208
+              ],
+              [
+                "brief",
+                0.3954166
+              ],
+              [
+                "clipping",
+                0.0353944
+              ],
+              [
+                "chamber",
+                0.0167051
+              ],
+              [
+                "july",
+                0.0009865
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 33.0,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "deck",
+                0.0327869
+              ],
+              [
+                "brief",
+                0.0322581
+              ],
+              [
+                "clipping",
+                0.015873
+              ],
+              [
+                "chamber",
+                0.015625
+              ],
+              [
+                "july",
+                0.0153846
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 41.0,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "deck",
+                6.1453866
+              ],
+              [
+                "brief",
+                2.4611829
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 24.042,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "deck",
+                0.5175986
+              ],
+              [
+                "brief",
+                0.2064018
+              ],
+              [
+                "chamber",
+                0.1461343
+              ],
+              [
+                "panel",
+                0.084852
+              ],
+              [
+                "highlights",
+                0.0821589
+              ],
+              [
+                "clipping",
+                0.0560282
+              ],
+              [
+                "newsletter",
+                0.0399433
+              ],
+              [
+                "july",
+                -0.0033512
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1917.417,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "deck",
+                0.0327869
+              ],
+              [
+                "brief",
+                0.0322581
+              ],
+              [
+                "chamber",
+                0.015873
+              ],
+              [
+                "panel",
+                0.015625
+              ],
+              [
+                "highlights",
+                0.0153846
+              ],
+              [
+                "clipping",
+                0.0151515
+              ],
+              [
+                "newsletter",
+                0.0149254
+              ],
+              [
+                "july",
+                0.0147059
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1914.333,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q05",
+        "day": "2025-07-09",
+        "query": "Weekly newsletter on hiring",
+        "relevant": [
+          "newsletter"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "newsletter",
+                1.8681852
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 16.75,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "newsletter",
+                0.9296861
+              ],
+              [
+                "panel",
+                0.0747566
+              ],
+              [
+                "clipping",
+                0.0375889
+              ],
+              [
+                "highlights",
+                0.0198187
+              ],
+              [
+                "deck",
+                0.0156561
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 30.875,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "newsletter",
+                0.0327869
+              ],
+              [
+                "panel",
+                0.016129
+              ],
+              [
+                "clipping",
+                0.015873
+              ],
+              [
+                "highlights",
+                0.015625
+              ],
+              [
+                "deck",
+                0.0153846
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 34.417,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "newsletter",
+                1.8681852
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 11.333,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "chamber",
+                0.4989535
+              ],
+              [
+                "newsletter",
+                0.4652873
+              ],
+              [
+                "panel",
+                0.4219209
+              ],
+              [
+                "highlights",
+                0.2795613
+              ],
+              [
+                "brief",
+                0.2480288
+              ],
+              [
+                "clipping",
+                0.1750039
+              ],
+              [
+                "july",
+                0.1573914
+              ],
+              [
+                "deck",
+                0.1473179
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 1601.917,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "newsletter",
+                0.0325225
+              ],
+              [
+                "chamber",
+                0.0163934
+              ],
+              [
+                "panel",
+                0.015873
+              ],
+              [
+                "highlights",
+                0.015625
+              ],
+              [
+                "brief",
+                0.0153846
+              ],
+              [
+                "clipping",
+                0.0151515
+              ],
+              [
+                "july",
+                0.0149254
+              ],
+              [
+                "deck",
+                0.0147059
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1599.958,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q06",
+        "day": "2025-07-09",
+        "query": "Jobs added last month",
+        "relevant": [
+          "july",
+          "highlights"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "brief",
+                0.907343
+              ],
+              [
+                "clipping",
+                0.907343
+              ],
+              [
+                "highlights",
+                0.8412209
+              ]
+            ],
+            "first_relevant": 3,
+            "us": 18.209,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "clipping",
+                0.8076018
+              ],
+              [
+                "brief",
+                0.7928264
+              ],
+              [
+                "highlights",
+                0.5631634
+              ],
+              [
+                "chamber",
+                0.0741143
+              ],
+              [
+                "deck",
+                0.0169247
+              ],
+              [
+                "newsletter",
+                0.005486
+              ],
+              [
+                "july",
+                0.0040629
+              ]
+            ],
+            "first_relevant": 3,
+            "us": 30.666,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "brief",
+                0.0325225
+              ],
+              [
+                "clipping",
+                0.0325225
+              ],
+              [
+                "highlights",
+                0.031746
+              ],
+              [
+                "chamber",
+                0.015625
+              ],
+              [
+                "deck",
+                0.0153846
+              ],
+              [
+                "newsletter",
+                0.0151515
+              ],
+              [
+                "july",
+                0.0149254
+              ]
+            ],
+            "first_relevant": 3,
+            "us": 35.25,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "brief",
+                0.907343
+              ],
+              [
+                "clipping",
+                0.907343
+              ],
+              [
+                "highlights",
+                0.8412209
+              ]
+            ],
+            "first_relevant": 3,
+            "us": 12.042,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "panel",
+                0.5115869
+              ],
+              [
+                "newsletter",
+                0.4221649
+              ],
+              [
+                "chamber",
+                0.4211775
+              ],
+              [
+                "highlights",
+                0.4107293
+              ],
+              [
+                "july",
+                0.4093928
+              ],
+              [
+                "brief",
+                0.3691164
+              ],
+              [
+                "clipping",
+                0.3502442
+              ],
+              [
+                "deck",
+                0.2714168
+              ]
+            ],
+            "first_relevant": 4,
+            "us": 1611.791,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "brief",
+                0.031545
+              ],
+              [
+                "highlights",
+                0.031498
+              ],
+              [
+                "clipping",
+                0.0310544
+              ],
+              [
+                "panel",
+                0.0163934
+              ],
+              [
+                "newsletter",
+                0.016129
+              ],
+              [
+                "chamber",
+                0.015873
+              ],
+              [
+                "july",
+                0.0153846
+              ],
+              [
+                "deck",
+                0.0147059
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 1594.667,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q07",
+        "day": "2025-07-09",
+        "query": "Which note has no stated origin?",
+        "relevant": [
+          "clipping"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [],
+            "first_relevant": null,
+            "us": 21.208,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [],
+            "first_relevant": null,
+            "us": 30.75,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [],
+            "first_relevant": null,
+            "us": 33.583,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [],
+            "first_relevant": null,
+            "us": 13.916,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "newsletter",
+                0.1020123
+              ],
+              [
+                "brief",
+                0.093648
+              ],
+              [
+                "july",
+                0.080837
+              ],
+              [
+                "clipping",
+                0.0633621
+              ],
+              [
+                "deck",
+                0.0577672
+              ],
+              [
+                "panel",
+                0.0429007
+              ],
+              [
+                "highlights",
+                0.0294535
+              ],
+              [
+                "chamber",
+                -0.0800788
+              ]
+            ],
+            "first_relevant": 4,
+            "us": 1811.792,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "newsletter",
+                0.0163934
+              ],
+              [
+                "brief",
+                0.016129
+              ],
+              [
+                "july",
+                0.015873
+              ],
+              [
+                "clipping",
+                0.015625
+              ],
+              [
+                "deck",
+                0.0153846
+              ],
+              [
+                "panel",
+                0.0151515
+              ],
+              [
+                "highlights",
+                0.0149254
+              ],
+              [
+                "chamber",
+                0.0147059
+              ]
+            ],
+            "first_relevant": 4,
+            "us": 1807.25,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q08",
+        "day": "2025-08-01",
+        "query": "First revision to June employment",
+        "relevant": [
+          "august"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "august",
+                3.3347076
+              ],
+              [
+                "july",
+                3.3347076
+              ],
+              [
+                "chamber",
+                0.055864
+              ],
+              [
+                "panel",
+                0.055864
+              ],
+              [
+                "newsletter",
+                0.0534812
+              ],
+              [
+                "deck",
+                0.0512933
+              ],
+              [
+                "brief",
+                0.0492774
+              ],
+              [
+                "clipping",
+                0.0492774
+              ],
+              [
+                "highlights",
+                0.0456863
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 23.625,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "july",
+                0.7794029
+              ],
+              [
+                "august",
+                0.739682
+              ],
+              [
+                "highlights",
+                0.1209927
+              ],
+              [
+                "deck",
+                0.0359879
+              ],
+              [
+                "brief",
+                0.0106716
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 32.834,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "august",
+                0.0325225
+              ],
+              [
+                "july",
+                0.0325225
+              ],
+              [
+                "deck",
+                0.0307765
+              ],
+              [
+                "highlights",
+                0.0303658
+              ],
+              [
+                "brief",
+                0.03031
+              ],
+              [
+                "chamber",
+                0.015873
+              ],
+              [
+                "panel",
+                0.015625
+              ],
+              [
+                "newsletter",
+                0.0153846
+              ],
+              [
+                "clipping",
+                0.0147059
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 40.208,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "august",
+                3.3347076
+              ],
+              [
+                "july",
+                3.3347076
+              ],
+              [
+                "chamber",
+                0.055864
+              ],
+              [
+                "panel",
+                0.055864
+              ],
+              [
+                "newsletter",
+                0.0534812
+              ],
+              [
+                "deck",
+                0.0512933
+              ],
+              [
+                "brief",
+                0.0492774
+              ],
+              [
+                "clipping",
+                0.0492774
+              ],
+              [
+                "highlights",
+                0.0456863
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 15.25,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "august",
+                0.6008289
+              ],
+              [
+                "panel",
+                0.5784005
+              ],
+              [
+                "july",
+                0.5290283
+              ],
+              [
+                "highlights",
+                0.4735795
+              ],
+              [
+                "chamber",
+                0.4647996
+              ],
+              [
+                "newsletter",
+                0.432359
+              ],
+              [
+                "deck",
+                0.3812189
+              ],
+              [
+                "brief",
+                0.3667852
+              ],
+              [
+                "clipping",
+                0.3240938
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1733.75,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "august",
+                0.0327869
+              ],
+              [
+                "july",
+                0.032002
+              ],
+              [
+                "panel",
+                0.031754
+              ],
+              [
+                "chamber",
+                0.0312576
+              ],
+              [
+                "newsletter",
+                0.0305361
+              ],
+              [
+                "highlights",
+                0.0301178
+              ],
+              [
+                "deck",
+                0.0300769
+              ],
+              [
+                "brief",
+                0.0296313
+              ],
+              [
+                "clipping",
+                0.0291986
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1683.583,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q09",
+        "day": "2025-08-01",
+        "query": "Estimate revised down by 133,000",
+        "relevant": [
+          "august"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "august",
+                5.69136
+              ],
+              [
+                "july",
+                1.89712
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 23.833,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "august",
+                0.9819294
+              ],
+              [
+                "july",
+                0.3356909
+              ],
+              [
+                "highlights",
+                0.1051156
+              ],
+              [
+                "deck",
+                0.0320708
+              ],
+              [
+                "brief",
+                0.0054229
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 31.042,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "august",
+                0.0327869
+              ],
+              [
+                "july",
+                0.0322581
+              ],
+              [
+                "highlights",
+                0.015873
+              ],
+              [
+                "deck",
+                0.015625
+              ],
+              [
+                "brief",
+                0.0153846
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 37.792,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "august",
+                5.69136
+              ],
+              [
+                "july",
+                1.89712
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 13.667,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "august",
+                0.6117196
+              ],
+              [
+                "july",
+                0.3603792
+              ],
+              [
+                "highlights",
+                0.3057455
+              ],
+              [
+                "clipping",
+                0.2593107
+              ],
+              [
+                "brief",
+                0.2001083
+              ],
+              [
+                "chamber",
+                0.1487148
+              ],
+              [
+                "deck",
+                0.1418885
+              ],
+              [
+                "panel",
+                0.1256959
+              ],
+              [
+                "newsletter",
+                0.0901705
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1799.708,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "august",
+                0.0327869
+              ],
+              [
+                "july",
+                0.0322581
+              ],
+              [
+                "highlights",
+                0.015873
+              ],
+              [
+                "clipping",
+                0.015625
+              ],
+              [
+                "brief",
+                0.0153846
+              ],
+              [
+                "chamber",
+                0.0151515
+              ],
+              [
+                "deck",
+                0.0149254
+              ],
+              [
+                "panel",
+                0.0147059
+              ],
+              [
+                "newsletter",
+                0.0144928
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1809.542,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q10",
+        "day": "2025-08-01",
+        "query": "June payrolls latest available figure",
+        "relevant": [
+          "august"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "newsletter",
+                0.6768183
+              ],
+              [
+                "deck",
+                0.6491303
+              ],
+              [
+                "brief",
+                0.6236186
+              ],
+              [
+                "clipping",
+                0.6236186
+              ],
+              [
+                "highlights",
+                0.5781727
+              ],
+              [
+                "chamber",
+                0.055864
+              ],
+              [
+                "panel",
+                0.055864
+              ],
+              [
+                "august",
+                0.0512933
+              ],
+              [
+                "july",
+                0.0512933
+              ]
+            ],
+            "first_relevant": 8,
+            "us": 20.625,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "brief",
+                0.7352664
+              ],
+              [
+                "newsletter",
+                0.7338436
+              ],
+              [
+                "clipping",
+                0.6085493
+              ],
+              [
+                "highlights",
+                0.5894715
+              ],
+              [
+                "deck",
+                0.5536763
+              ],
+              [
+                "chamber",
+                0.0274725
+              ],
+              [
+                "august",
+                0.0025646
+              ],
+              [
+                "july",
+                0.002358
+              ]
+            ],
+            "first_relevant": 7,
+            "us": 32.167,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "newsletter",
+                0.0325225
+              ],
+              [
+                "brief",
+                0.0322665
+              ],
+              [
+                "deck",
+                0.0315136
+              ],
+              [
+                "clipping",
+                0.031498
+              ],
+              [
+                "highlights",
+                0.0310096
+              ],
+              [
+                "chamber",
+                0.030303
+              ],
+              [
+                "august",
+                0.0296313
+              ],
+              [
+                "july",
+                0.0291986
+              ],
+              [
+                "panel",
+                0.0149254
+              ]
+            ],
+            "first_relevant": 7,
+            "us": 41.834,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "august",
+                1.6768183
+              ],
+              [
+                "newsletter",
+                0.6768183
+              ],
+              [
+                "deck",
+                0.6491303
+              ],
+              [
+                "brief",
+                0.6236186
+              ],
+              [
+                "clipping",
+                0.6236186
+              ],
+              [
+                "highlights",
+                0.5781727
+              ],
+              [
+                "chamber",
+                0.055864
+              ],
+              [
+                "panel",
+                0.055864
+              ],
+              [
+                "july",
+                0.0512933
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 32.584,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "july",
+                0.6756414
+              ],
+              [
+                "highlights",
+                0.643206
+              ],
+              [
+                "newsletter",
+                0.5906099
+              ],
+              [
+                "brief",
+                0.5343155
+              ],
+              [
+                "deck",
+                0.5216908
+              ],
+              [
+                "panel",
+                0.4942998
+              ],
+              [
+                "clipping",
+                0.4817204
+              ],
+              [
+                "august",
+                0.4702131
+              ],
+              [
+                "chamber",
+                0.4314248
+              ]
+            ],
+            "first_relevant": 8,
+            "us": 1717.042,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "newsletter",
+                0.0322665
+              ],
+              [
+                "deck",
+                0.0315136
+              ],
+              [
+                "highlights",
+                0.0315136
+              ],
+              [
+                "brief",
+                0.031498
+              ],
+              [
+                "july",
+                0.0308862
+              ],
+              [
+                "clipping",
+                0.0305504
+              ],
+              [
+                "panel",
+                0.0300769
+              ],
+              [
+                "chamber",
+                0.0296443
+              ],
+              [
+                "august",
+                0.0294118
+              ]
+            ],
+            "first_relevant": 9,
+            "us": 1782.208,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q11",
+        "day": "2025-09-05",
+        "query": "Second revision for June",
+        "relevant": [
+          "september"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "september",
+                3.083855
+              ],
+              [
+                "august",
+                1.5525528
+              ],
+              [
+                "chamber",
+                0.0513696
+              ],
+              [
+                "panel",
+                0.0513696
+              ],
+              [
+                "newsletter",
+                0.0492312
+              ],
+              [
+                "deck",
+                0.0472637
+              ],
+              [
+                "july",
+                0.0472637
+              ],
+              [
+                "brief",
+                0.0454474
+              ],
+              [
+                "clipping",
+                0.0454474
+              ],
+              [
+                "highlights",
+                0.0422037
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 24.083,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "august",
+                0.9917783
+              ],
+              [
+                "september",
+                0.9245522
+              ],
+              [
+                "july",
+                0.116096
+              ],
+              [
+                "deck",
+                0.0214414
+              ],
+              [
+                "brief",
+                0.0119778
+              ],
+              [
+                "panel",
+                0.0049611
+              ],
+              [
+                "clipping",
+                0.0033003
+              ],
+              [
+                "highlights",
+                0.0009514
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 31.583,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "august",
+                0.0325225
+              ],
+              [
+                "september",
+                0.0325225
+              ],
+              [
+                "july",
+                0.0307984
+              ],
+              [
+                "deck",
+                0.0307765
+              ],
+              [
+                "panel",
+                0.0307765
+              ],
+              [
+                "brief",
+                0.0300905
+              ],
+              [
+                "clipping",
+                0.0294181
+              ],
+              [
+                "highlights",
+                0.0289916
+              ],
+              [
+                "chamber",
+                0.015873
+              ],
+              [
+                "newsletter",
+                0.0153846
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 42.667,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "september",
+                3.083855
+              ],
+              [
+                "august",
+                1.5525528
+              ],
+              [
+                "chamber",
+                0.0513696
+              ],
+              [
+                "panel",
+                0.0513696
+              ],
+              [
+                "newsletter",
+                0.0492312
+              ],
+              [
+                "deck",
+                0.0472637
+              ],
+              [
+                "july",
+                0.0472637
+              ],
+              [
+                "brief",
+                0.0454474
+              ],
+              [
+                "clipping",
+                0.0454474
+              ],
+              [
+                "highlights",
+                0.0422037
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 15.583,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "august",
+                0.6000673
+              ],
+              [
+                "september",
+                0.3890007
+              ],
+              [
+                "newsletter",
+                0.2755909
+              ],
+              [
+                "deck",
+                0.2572441
+              ],
+              [
+                "july",
+                0.2558166
+              ],
+              [
+                "panel",
+                0.2403272
+              ],
+              [
+                "highlights",
+                0.2234016
+              ],
+              [
+                "chamber",
+                0.2136234
+              ],
+              [
+                "brief",
+                0.1049427
+              ],
+              [
+                "clipping",
+                0.073655
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 1675.916,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "august",
+                0.0325225
+              ],
+              [
+                "september",
+                0.0325225
+              ],
+              [
+                "newsletter",
+                0.0312576
+              ],
+              [
+                "deck",
+                0.0307765
+              ],
+              [
+                "panel",
+                0.0307765
+              ],
+              [
+                "chamber",
+                0.0305789
+              ],
+              [
+                "july",
+                0.03031
+              ],
+              [
+                "highlights",
+                0.0292111
+              ],
+              [
+                "brief",
+                0.0291986
+              ],
+              [
+                "clipping",
+                0.0287785
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 1633.666,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q12",
+        "day": "2025-09-05",
+        "query": "What was revised down by 27,000?",
+        "relevant": [
+          "september"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "september",
+                4.3409275
+              ],
+              [
+                "august",
+                3.0105783
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 21.667,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "august",
+                0.9891658
+              ],
+              [
+                "september",
+                0.9051769
+              ],
+              [
+                "july",
+                0.0685478
+              ],
+              [
+                "deck",
+                0.0150067
+              ],
+              [
+                "highlights",
+                0.0073306
+              ],
+              [
+                "brief",
+                0.0065789
+              ],
+              [
+                "panel",
+                0.0038364
+              ],
+              [
+                "clipping",
+                0.0011185
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 30.583,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "august",
+                0.0325225
+              ],
+              [
+                "september",
+                0.0325225
+              ],
+              [
+                "july",
+                0.015873
+              ],
+              [
+                "deck",
+                0.015625
+              ],
+              [
+                "highlights",
+                0.0153846
+              ],
+              [
+                "brief",
+                0.0151515
+              ],
+              [
+                "panel",
+                0.0149254
+              ],
+              [
+                "clipping",
+                0.0147059
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 41.5,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "september",
+                4.3409275
+              ],
+              [
+                "august",
+                3.0105783
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 15.667,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "august",
+                0.6513978
+              ],
+              [
+                "september",
+                0.5331754
+              ],
+              [
+                "july",
+                0.2985177
+              ],
+              [
+                "highlights",
+                0.2835444
+              ],
+              [
+                "clipping",
+                0.2509381
+              ],
+              [
+                "deck",
+                0.2238984
+              ],
+              [
+                "brief",
+                0.1690449
+              ],
+              [
+                "newsletter",
+                0.1499712
+              ],
+              [
+                "panel",
+                0.0835488
+              ],
+              [
+                "chamber",
+                0.080471
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 2081.333,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "august",
+                0.0325225
+              ],
+              [
+                "september",
+                0.0325225
+              ],
+              [
+                "july",
+                0.015873
+              ],
+              [
+                "highlights",
+                0.015625
+              ],
+              [
+                "clipping",
+                0.0153846
+              ],
+              [
+                "deck",
+                0.0151515
+              ],
+              [
+                "brief",
+                0.0149254
+              ],
+              [
+                "newsletter",
+                0.0147059
+              ],
+              [
+                "panel",
+                0.0144928
+              ],
+              [
+                "chamber",
+                0.0142857
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 2069.958,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q13",
+        "day": "2025-09-05",
+        "query": "Did US nonfarm jobs shrink in June?",
+        "relevant": [
+          "september"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "brief",
+                2.910594
+              ],
+              [
+                "clipping",
+                2.910594
+              ],
+              [
+                "highlights",
+                1.0810866
+              ],
+              [
+                "newsletter",
+                0.9951402
+              ],
+              [
+                "deck",
+                0.9553699
+              ],
+              [
+                "july",
+                0.9553699
+              ],
+              [
+                "september",
+                0.8236957
+              ],
+              [
+                "chamber",
+                0.0513696
+              ],
+              [
+                "panel",
+                0.0513696
+              ],
+              [
+                "august",
+                0.0472637
+              ]
+            ],
+            "first_relevant": 7,
+            "us": 27.792,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "brief",
+                0.9419792
+              ],
+              [
+                "clipping",
+                0.9319233
+              ],
+              [
+                "highlights",
+                0.3563693
+              ],
+              [
+                "newsletter",
+                0.2846591
+              ],
+              [
+                "july",
+                0.2512463
+              ],
+              [
+                "deck",
+                0.2298741
+              ],
+              [
+                "september",
+                0.146389
+              ],
+              [
+                "august",
+                0.0559411
+              ],
+              [
+                "chamber",
+                0.0144593
+              ]
+            ],
+            "first_relevant": 7,
+            "us": 31.833,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "brief",
+                0.0327869
+              ],
+              [
+                "clipping",
+                0.0322581
+              ],
+              [
+                "highlights",
+                0.031746
+              ],
+              [
+                "newsletter",
+                0.03125
+              ],
+              [
+                "deck",
+                0.0305361
+              ],
+              [
+                "july",
+                0.0305361
+              ],
+              [
+                "september",
+                0.0298507
+              ],
+              [
+                "chamber",
+                0.0291986
+              ],
+              [
+                "august",
+                0.0289916
+              ],
+              [
+                "panel",
+                0.0144928
+              ]
+            ],
+            "first_relevant": 7,
+            "us": 46.708,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "brief",
+                2.910594
+              ],
+              [
+                "clipping",
+                2.910594
+              ],
+              [
+                "highlights",
+                1.0810866
+              ],
+              [
+                "newsletter",
+                0.9951402
+              ],
+              [
+                "deck",
+                0.9553699
+              ],
+              [
+                "july",
+                0.9553699
+              ],
+              [
+                "september",
+                0.8236957
+              ],
+              [
+                "chamber",
+                0.0513696
+              ],
+              [
+                "panel",
+                0.0513696
+              ],
+              [
+                "august",
+                0.0472637
+              ]
+            ],
+            "first_relevant": 7,
+            "us": 19.166,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "clipping",
+                0.5921467
+              ],
+              [
+                "brief",
+                0.560739
+              ],
+              [
+                "panel",
+                0.4970886
+              ],
+              [
+                "september",
+                0.4566306
+              ],
+              [
+                "july",
+                0.4531077
+              ],
+              [
+                "highlights",
+                0.4520549
+              ],
+              [
+                "chamber",
+                0.4062397
+              ],
+              [
+                "deck",
+                0.3921572
+              ],
+              [
+                "newsletter",
+                0.3549094
+              ],
+              [
+                "august",
+                0.246319
+              ]
+            ],
+            "first_relevant": 4,
+            "us": 1997.875,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "brief",
+                0.0325225
+              ],
+              [
+                "clipping",
+                0.0325225
+              ],
+              [
+                "highlights",
+                0.0310245
+              ],
+              [
+                "september",
+                0.0305504
+              ],
+              [
+                "july",
+                0.0305361
+              ],
+              [
+                "panel",
+                0.0303658
+              ],
+              [
+                "newsletter",
+                0.0301178
+              ],
+              [
+                "deck",
+                0.0300905
+              ],
+              [
+                "chamber",
+                0.0296313
+              ],
+              [
+                "august",
+                0.0285714
+              ]
+            ],
+            "first_relevant": 4,
+            "us": 1993.584,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q14",
+        "day": "2025-09-05",
+        "query": "Which document quotes CES highlights?",
+        "relevant": [
+          "newsletter"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "highlights",
+                3.2475113
+              ],
+              [
+                "newsletter",
+                3.135903
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 22.542,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "highlights",
+                0.9715538
+              ],
+              [
+                "newsletter",
+                0.945061
+              ],
+              [
+                "chamber",
+                0.050654
+              ],
+              [
+                "august",
+                0.0436408
+              ],
+              [
+                "clipping",
+                0.0127257
+              ],
+              [
+                "july",
+                0.0122901
+              ],
+              [
+                "deck",
+                0.0104612
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 32.084,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "highlights",
+                0.0327869
+              ],
+              [
+                "newsletter",
+                0.0322581
+              ],
+              [
+                "chamber",
+                0.015873
+              ],
+              [
+                "august",
+                0.015625
+              ],
+              [
+                "clipping",
+                0.0153846
+              ],
+              [
+                "july",
+                0.0151515
+              ],
+              [
+                "deck",
+                0.0149254
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 42.417,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "highlights",
+                3.2475113
+              ],
+              [
+                "newsletter",
+                3.135903
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 16.291,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "newsletter",
+                0.2809533
+              ],
+              [
+                "highlights",
+                0.182095
+              ],
+              [
+                "august",
+                0.1254575
+              ],
+              [
+                "september",
+                0.0536008
+              ],
+              [
+                "brief",
+                0.0502351
+              ],
+              [
+                "july",
+                0.0418226
+              ],
+              [
+                "deck",
+                0.0398288
+              ],
+              [
+                "panel",
+                0.0379735
+              ],
+              [
+                "chamber",
+                0.0304861
+              ],
+              [
+                "clipping",
+                -0.0031696
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1851.708,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "highlights",
+                0.0325225
+              ],
+              [
+                "newsletter",
+                0.0325225
+              ],
+              [
+                "august",
+                0.015873
+              ],
+              [
+                "september",
+                0.015625
+              ],
+              [
+                "brief",
+                0.0153846
+              ],
+              [
+                "july",
+                0.0151515
+              ],
+              [
+                "deck",
+                0.0149254
+              ],
+              [
+                "panel",
+                0.0147059
+              ],
+              [
+                "chamber",
+                0.0144928
+              ],
+              [
+                "clipping",
+                0.0142857
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 1836.25,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q15",
+        "day": "2025-09-05",
+        "query": "Initial payroll employment release",
+        "relevant": [
+          "july"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "july",
+                3.0105783
+              ],
+              [
+                "september",
+                2.5956441
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 19.375,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "july",
+                0.9928619
+              ],
+              [
+                "september",
+                0.5483071
+              ],
+              [
+                "august",
+                0.2438954
+              ],
+              [
+                "highlights",
+                0.0647263
+              ],
+              [
+                "deck",
+                0.0326925
+              ],
+              [
+                "brief",
+                0.0170649
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 30.0,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "july",
+                0.0327869
+              ],
+              [
+                "september",
+                0.0322581
+              ],
+              [
+                "august",
+                0.015873
+              ],
+              [
+                "highlights",
+                0.015625
+              ],
+              [
+                "deck",
+                0.0153846
+              ],
+              [
+                "brief",
+                0.0151515
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 40.917,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "july",
+                3.0105783
+              ],
+              [
+                "september",
+                2.5956441
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 14.583,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "september",
+                0.5371717
+              ],
+              [
+                "july",
+                0.513173
+              ],
+              [
+                "panel",
+                0.501824
+              ],
+              [
+                "newsletter",
+                0.493573
+              ],
+              [
+                "deck",
+                0.4373752
+              ],
+              [
+                "brief",
+                0.4247772
+              ],
+              [
+                "highlights",
+                0.4176469
+              ],
+              [
+                "clipping",
+                0.4070139
+              ],
+              [
+                "chamber",
+                0.3343104
+              ],
+              [
+                "august",
+                0.2015795
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 1589.459,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "july",
+                0.0325225
+              ],
+              [
+                "september",
+                0.0325225
+              ],
+              [
+                "panel",
+                0.015873
+              ],
+              [
+                "newsletter",
+                0.015625
+              ],
+              [
+                "deck",
+                0.0153846
+              ],
+              [
+                "brief",
+                0.0151515
+              ],
+              [
+                "highlights",
+                0.0149254
+              ],
+              [
+                "clipping",
+                0.0147059
+              ],
+              [
+                "chamber",
+                0.0144928
+              ],
+              [
+                "august",
+                0.0142857
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1632.5,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q16",
+        "day": "2025-09-05",
+        "query": "Chamber survey",
+        "relevant": [
+          "chamber"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "chamber",
+                3.8361928
+              ],
+              [
+                "highlights",
+                1.3441361
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 15.542,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "chamber",
+                0.9568838
+              ],
+              [
+                "panel",
+                0.9193802
+              ],
+              [
+                "highlights",
+                0.4078445
+              ],
+              [
+                "newsletter",
+                0.2524397
+              ],
+              [
+                "july",
+                0.0335341
+              ],
+              [
+                "clipping",
+                0.031779
+              ],
+              [
+                "august",
+                0.0115079
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 29.5,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "chamber",
+                0.0327869
+              ],
+              [
+                "highlights",
+                0.032002
+              ],
+              [
+                "panel",
+                0.016129
+              ],
+              [
+                "newsletter",
+                0.015625
+              ],
+              [
+                "july",
+                0.0153846
+              ],
+              [
+                "clipping",
+                0.0151515
+              ],
+              [
+                "august",
+                0.0149254
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 36.25,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "chamber",
+                3.8361928
+              ],
+              [
+                "highlights",
+                1.3441361
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 12.209,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "chamber",
+                0.5276915
+              ],
+              [
+                "highlights",
+                0.1172318
+              ],
+              [
+                "panel",
+                0.1005382
+              ],
+              [
+                "deck",
+                0.0619063
+              ],
+              [
+                "august",
+                0.0495204
+              ],
+              [
+                "clipping",
+                0.0280404
+              ],
+              [
+                "brief",
+                0.0233389
+              ],
+              [
+                "september",
+                0.0132591
+              ],
+              [
+                "newsletter",
+                -0.0111904
+              ],
+              [
+                "july",
+                -0.0348941
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1449.375,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "chamber",
+                0.0327869
+              ],
+              [
+                "highlights",
+                0.0322581
+              ],
+              [
+                "panel",
+                0.015873
+              ],
+              [
+                "deck",
+                0.015625
+              ],
+              [
+                "august",
+                0.0153846
+              ],
+              [
+                "clipping",
+                0.0151515
+              ],
+              [
+                "brief",
+                0.0149254
+              ],
+              [
+                "september",
+                0.0147059
+              ],
+              [
+                "newsletter",
+                0.0144928
+              ],
+              [
+                "july",
+                0.0142857
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1467.875,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q17",
+        "day": "2018-02-22",
+        "query": "Canarsie Tube closure plan",
+        "relevant": [
+          "plan"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "plan",
+                0.8630462
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 7.958,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "plan",
+                1.0
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 11.125,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "plan",
+                0.0327869
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 10.041,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "plan",
+                0.8630462
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 3.625,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "plan",
+                0.595356
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1764.25,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "plan",
+                0.0327869
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1704.708,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q18",
+        "day": "2019-01-04",
+        "query": "Governor proposes an alternative to shutdown",
+        "relevant": [
+          "proposal"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "proposal",
+                1.351733
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 21.5,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "proposal",
+                0.9999519
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 22.75,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "proposal",
+                0.0327869
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 22.375,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "proposal",
+                1.351733
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 7.0,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "proposal",
+                0.3064181
+              ],
+              [
+                "plan",
+                0.2205669
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1765.958,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "proposal",
+                0.0327869
+              ],
+              [
+                "plan",
+                0.016129
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1780.5,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q19",
+        "day": "2019-01-17",
+        "query": "MTA said full closure unnecessary",
+        "relevant": [
+          "decision"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "decision",
+                4.0272106
+              ],
+              [
+                "plan",
+                0.5043941
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 13.5,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "decision",
+                0.9983092
+              ],
+              [
+                "plan",
+                0.0668781
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 23.041,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "decision",
+                0.0327869
+              ],
+              [
+                "plan",
+                0.0322581
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 22.792,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "decision",
+                4.0272106
+              ],
+              [
+                "plan",
+                0.5043941
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 7.208,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "decision",
+                0.7352891
+              ],
+              [
+                "plan",
+                0.285497
+              ],
+              [
+                "proposal",
+                0.254009
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1717.084,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "decision",
+                0.0327869
+              ],
+              [
+                "plan",
+                0.0322581
+              ],
+              [
+                "proposal",
+                0.015873
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1671.125,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q20",
+        "day": "2019-01-17",
+        "query": "Which date did the city assess traffic?",
+        "relevant": [
+          "plan"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "plan",
+                2.1051945
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 11.208,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "plan",
+                0.9988878
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 21.917,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "plan",
+                0.0327869
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 22.583,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "plan",
+                2.1051945
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 7.083,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "plan",
+                0.4838252
+              ],
+              [
+                "proposal",
+                0.2513116
+              ],
+              [
+                "decision",
+                0.1237309
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1868.167,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "plan",
+                0.0327869
+              ],
+              [
+                "proposal",
+                0.016129
+              ],
+              [
+                "decision",
+                0.015873
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1901.334,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q21",
+        "day": "2019-04-28",
+        "query": "Trains per hour on Friday evening",
+        "relevant": [
+          "service"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "service",
+                4.9908967
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 14.084,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "service",
+                0.9998874
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 28.0,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "service",
+                0.0327869
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 28.792,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "service",
+                4.9908967
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 8.333,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "service",
+                0.3966358
+              ],
+              [
+                "plan",
+                0.3132152
+              ],
+              [
+                "proposal",
+                0.2978168
+              ],
+              [
+                "decision",
+                0.0857549
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1828.625,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "service",
+                0.0327869
+              ],
+              [
+                "plan",
+                0.016129
+              ],
+              [
+                "proposal",
+                0.015873
+              ],
+              [
+                "decision",
+                0.015625
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1724.792,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q22",
+        "day": "2019-04-28",
+        "query": "What happened after construction started?",
+        "relevant": [
+          "service"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [],
+            "first_relevant": null,
+            "us": 11.667,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [],
+            "first_relevant": null,
+            "us": 26.583,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [],
+            "first_relevant": null,
+            "us": 27.041,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [],
+            "first_relevant": null,
+            "us": 7.625,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "proposal",
+                0.2910266
+              ],
+              [
+                "service",
+                0.2438012
+              ],
+              [
+                "decision",
+                0.1789777
+              ],
+              [
+                "plan",
+                0.1298708
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 1684.625,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "proposal",
+                0.0163934
+              ],
+              [
+                "service",
+                0.016129
+              ],
+              [
+                "decision",
+                0.015873
+              ],
+              [
+                "plan",
+                0.015625
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 1720.916,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q23",
+        "day": "2019-04-28",
+        "query": "Night and weekend repair proposal",
+        "relevant": [
+          "proposal"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "service",
+                1.2477242
+              ],
+              [
+                "proposal",
+                1.2182116
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 12.167,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "proposal",
+                0.7238081
+              ],
+              [
+                "service",
+                0.6976613
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 29.375,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "proposal",
+                0.0325225
+              ],
+              [
+                "service",
+                0.0325225
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 28.125,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "service",
+                1.2477242
+              ],
+              [
+                "proposal",
+                1.2182116
+              ]
+            ],
+            "first_relevant": 2,
+            "us": 7.709,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "proposal",
+                0.4063234
+              ],
+              [
+                "service",
+                0.2685949
+              ],
+              [
+                "plan",
+                0.2148606
+              ],
+              [
+                "decision",
+                0.1949336
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1664.208,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "proposal",
+                0.0325225
+              ],
+              [
+                "service",
+                0.0325225
+              ],
+              [
+                "plan",
+                0.015873
+              ],
+              [
+                "decision",
+                0.015625
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1668.125,
+            "leaked": []
+          }
+        }
+      },
+      {
+        "id": "Q24",
+        "day": "2019-04-28",
+        "query": "Agency position about shutting down two tubes",
+        "relevant": [
+          "decision"
+        ],
+        "results": {
+          "lexical": {
+            "ranking": [
+              [
+                "decision",
+                2.1787522
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 16.666,
+            "leaked": []
+          },
+          "dense": {
+            "ranking": [
+              [
+                "decision",
+                0.997907
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 26.083,
+            "leaked": []
+          },
+          "hybrid": {
+            "ranking": [
+              [
+                "decision",
+                0.0327869
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 28.792,
+            "leaked": []
+          },
+          "edition": {
+            "ranking": [
+              [
+                "decision",
+                2.1787522
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 9.041,
+            "leaked": []
+          },
+          "minilm": {
+            "ranking": [
+              [
+                "decision",
+                0.5919176
+              ],
+              [
+                "plan",
+                0.3600791
+              ],
+              [
+                "proposal",
+                0.1895609
+              ],
+              [
+                "service",
+                0.1397843
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1780.292,
+            "leaked": []
+          },
+          "bm25_minilm": {
+            "ranking": [
+              [
+                "decision",
+                0.0327869
+              ],
+              [
+                "plan",
+                0.016129
+              ],
+              [
+                "proposal",
+                0.015873
+              ],
+              [
+                "service",
+                0.015625
+              ]
+            ],
+            "first_relevant": 1,
+            "us": 1776.625,
+            "leaked": []
+          }
+        }
+      }
+    ]
+  },
+  "latency": {
+    "n": 56,
+    "p50_us": 116.145,
+    "p95_us": 331.959,
+    "p99_us": 504.375
+  },
+  "latency_raw_us": [
+    345.542,
+    504.375,
+    331.959,
+    324.75,
+    249.666,
+    236.958,
+    239.083,
+    230.333,
+    265.708,
+    256.625,
+    253.083,
+    250.75,
+    262.125,
+    248.958,
+    248.583,
+    247.833,
+    286.875,
+    277.209,
+    271.541,
+    273.292,
+    273.75,
+    278.042,
+    272.75,
+    271.166,
+    71.834,
+    55.375,
+    52.375,
+    50.333,
+    51.334,
+    50.0,
+    50.25,
+    49.667,
+    81.083,
+    75.292,
+    73.458,
+    73.416,
+    72.625,
+    72.542,
+    72.0,
+    71.958,
+    98.458,
+    94.416,
+    94.459,
+    93.25,
+    92.625,
+    91.833,
+    92.834,
+    92.416,
+    121.625,
+    117.291,
+    116.834,
+    115.75,
+    115.833,
+    116.458,
+    114.625,
+    112.583
+  ],
+  "optimization": {
+    "queries": 24,
+    "repeats": 8,
+    "method": "hybrid",
+    "identical_scores": true,
+    "cold_pass": {
+      "n": 24,
+      "p50_us": 38.459,
+      "p95_us": 781.208,
+      "p99_us": 985.125
+    },
+    "rebuild": {
+      "n": 192,
+      "p50_us": 557.479,
+      "p95_us": 977.5,
+      "p99_us": 1039.958
+    },
+    "cached": {
+      "n": 192,
+      "p50_us": 32.874,
+      "p95_us": 45.083,
+      "p99_us": 48.875
+    },
+    "uncached_cpu_hotspots": [
+      {
+        "function": "<built-in method builtins.sum>",
+        "exclusive_ms": 8.444
+      },
+      {
+        "function": "<genexpr>",
+        "exclusive_ms": 6.701
+      },
+      {
+        "function": "jacobi",
+        "exclusive_ms": 5.907
+      },
+      {
+        "function": "dot",
+        "exclusive_ms": 1.684
+      },
+      {
+        "function": "vector",
+        "exclusive_ms": 1.271
+      }
+    ],
+    "raw_us": {
+      "rebuild": [
+        580.208,
+        557.459,
+        559.666,
+        558.458,
+        555.375,
+        561.708,
+        559.625,
+        764.041,
+        750.125,
+        753.958,
+        977.125,
+        969.5,
+        975.916,
+        974.666,
+        983.375,
+        973.958,
+        28.917,
+        64.084,
+        138.542,
+        136.042,
+        239.0,
+        233.458,
+        233.958,
+        233.375,
+        575.334,
+        558.583,
+        556.708,
+        557.5,
+        552.541,
+        555.334,
+        555.375,
+        751.416,
+        747.583,
+        749.708,
+        978.083,
+        971.834,
+        966.208,
+        1067.291,
+        996.333,
+        977.5,
+        30.458,
+        72.708,
+        144.333,
+        143.458,
+        238.042,
+        232.25,
+        232.0,
+        232.583,
+        570.583,
+        555.167,
+        556.0,
+        558.0,
+        554.833,
+        555.25,
+        558.292,
+        754.458,
+        743.834,
+        747.833,
+        970.208,
+        965.25,
+        969.375,
+        962.417,
+        959.084,
+        963.75,
+        27.084,
+        63.208,
+        135.125,
+        133.708,
+        233.166,
+        232.583,
+        231.375,
+        234.25,
+        570.292,
+        559.875,
+        562.25,
+        558.834,
+        550.542,
+        554.709,
+        553.209,
+        747.417,
+        743.167,
+        751.583,
+        978.708,
+        973.25,
+        972.667,
+        958.292,
+        964.416,
+        963.084,
+        26.583,
+        62.75,
+        135.708,
+        132.958,
+        231.584,
+        232.167,
+        231.0,
+        232.584,
+        565.5,
+        554.666,
+        552.167,
+        555.375,
+        552.125,
+        553.417,
+        566.542,
+        749.708,
+        746.041,
+        748.875,
+        965.75,
+        969.375,
+        989.209,
+        979.375,
+        963.375,
+        965.625,
+        26.375,
+        64.0,
+        135.417,
+        134.0,
+        233.916,
+        235.208,
+        233.625,
+        230.75,
+        570.042,
+        556.167,
+        553.875,
+        556.416,
+        557.125,
+        563.375,
+        559.042,
+        746.375,
+        745.166,
+        757.167,
+        971.25,
+        969.708,
+        975.041,
+        968.541,
+        974.334,
+        955.041,
+        26.167,
+        62.417,
+        135.334,
+        133.042,
+        233.5,
+        230.375,
+        231.0,
+        231.958,
+        571.125,
+        552.042,
+        552.917,
+        557.958,
+        553.041,
+        552.25,
+        552.541,
+        745.916,
+        743.125,
+        746.042,
+        965.375,
+        960.542,
+        967.25,
+        960.666,
+        1039.958,
+        988.791,
+        32.042,
+        69.0,
+        140.166,
+        136.416,
+        241.791,
+        237.167,
+        236.0,
+        236.083,
+        578.416,
+        557.083,
+        556.333,
+        563.375,
+        555.833,
+        553.959,
+        556.833,
+        751.875,
+        751.334,
+        746.583,
+        963.5,
+        962.667,
+        967.084,
+        962.125,
+        961.833,
+        961.541,
+        26.667,
+        63.166,
+        135.958,
+        132.833,
+        237.917,
+        232.25,
+        232.708,
+        234.333
+      ],
+      "cached": [
+        46.75,
+        32.167,
+        30.959,
+        36.458,
+        31.292,
+        32.833,
+        32.709,
+        42.833,
+        36.709,
+        40.292,
+        43.875,
+        40.5,
+        45.375,
+        40.625,
+        37.583,
+        34.75,
+        10.209,
+        14.709,
+        21.625,
+        21.0,
+        27.167,
+        26.25,
+        26.417,
+        27.5,
+        40.167,
+        31.709,
+        30.083,
+        35.5,
+        31.75,
+        32.958,
+        32.667,
+        38.416,
+        36.417,
+        39.666,
+        40.5,
+        40.333,
+        51.417,
+        40.708,
+        37.75,
+        35.291,
+        9.208,
+        14.458,
+        21.375,
+        21.375,
+        26.875,
+        26.0,
+        26.5,
+        27.291,
+        48.667,
+        33.292,
+        31.375,
+        36.875,
+        31.042,
+        32.75,
+        32.958,
+        43.125,
+        36.459,
+        41.417,
+        44.167,
+        40.667,
+        46.042,
+        40.833,
+        38.083,
+        35.291,
+        9.875,
+        14.916,
+        22.125,
+        20.916,
+        28.667,
+        26.25,
+        26.541,
+        27.542,
+        40.0,
+        31.625,
+        30.5,
+        36.292,
+        31.125,
+        32.459,
+        32.25,
+        39.333,
+        36.333,
+        39.0,
+        40.0,
+        39.333,
+        45.958,
+        40.375,
+        37.875,
+        35.25,
+        9.041,
+        14.25,
+        21.042,
+        20.75,
+        26.708,
+        26.083,
+        26.209,
+        27.292,
+        45.5,
+        32.584,
+        31.25,
+        37.083,
+        31.75,
+        32.625,
+        33.333,
+        41.333,
+        36.958,
+        39.708,
+        41.5,
+        39.708,
+        45.083,
+        40.792,
+        37.75,
+        35.875,
+        9.667,
+        15.875,
+        21.375,
+        20.958,
+        27.542,
+        26.916,
+        26.833,
+        27.333,
+        39.75,
+        31.625,
+        30.375,
+        34.75,
+        31.0,
+        32.167,
+        32.125,
+        37.709,
+        35.708,
+        38.958,
+        39.958,
+        39.292,
+        44.291,
+        39.625,
+        38.583,
+        34.416,
+        9.0,
+        13.959,
+        20.708,
+        21.375,
+        26.75,
+        27.333,
+        26.5,
+        27.209,
+        48.875,
+        33.834,
+        32.041,
+        37.333,
+        32.042,
+        33.167,
+        32.833,
+        41.417,
+        36.708,
+        40.542,
+        42.209,
+        40.334,
+        46.083,
+        41.083,
+        38.125,
+        34.875,
+        10.041,
+        14.959,
+        21.834,
+        20.875,
+        27.5,
+        25.875,
+        26.666,
+        28.041,
+        40.5,
+        31.917,
+        30.416,
+        35.5,
+        31.5,
+        33.166,
+        32.916,
+        39.292,
+        35.833,
+        39.584,
+        39.959,
+        39.708,
+        44.625,
+        39.666,
+        37.75,
+        35.5,
+        9.208,
+        14.166,
+        21.0,
+        20.542,
+        26.083,
+        25.584,
+        26.125,
+        27.291
+      ]
+    }
+  },
+  "note": "Public curated development labels. Retrieval rank is separate from claim verification.",
+  "peak_process_rss_bytes": 153927680
+}

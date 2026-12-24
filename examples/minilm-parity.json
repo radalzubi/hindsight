@@ -1,0 +1,237 @@
+{
+  "dataset": "75c9700a89f8c00c0aef8b97592a7ac6904dad1b4dfbe7bea64edb70a8531037",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "torch": "2.15.0",
+  "transformers": "5.27.1",
+  "numpy": "2.5.5",
+  "trials": [
+    {
+      "id": "july",
+      "same_ids": true,
+      "max_abs": 1.5087425708770752e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "august",
+      "same_ids": true,
+      "max_abs": 1.5902332961559296e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "september",
+      "same_ids": true,
+      "max_abs": 1.30385160446167e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "highlights",
+      "same_ids": true,
+      "max_abs": 1.8998980522155762e-07,
+      "cosine": 1.0000001192092896
+    },
+    {
+      "id": "brief",
+      "same_ids": true,
+      "max_abs": 1.7881393432617188e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "deck",
+      "same_ids": true,
+      "max_abs": 1.043081283569336e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "newsletter",
+      "same_ids": true,
+      "max_abs": 1.2665987014770508e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "clipping",
+      "same_ids": true,
+      "max_abs": 1.210719347000122e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "panel",
+      "same_ids": true,
+      "max_abs": 1.2665987014770508e-07,
+      "cosine": 1.0000001192092896
+    },
+    {
+      "id": "chamber",
+      "same_ids": true,
+      "max_abs": 1.3783574104309082e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "plan",
+      "same_ids": true,
+      "max_abs": 1.1734664440155029e-07,
+      "cosine": 1.0000001192092896
+    },
+    {
+      "id": "proposal",
+      "same_ids": true,
+      "max_abs": 1.4901161193847656e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "decision",
+      "same_ids": true,
+      "max_abs": 1.2665987014770508e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "service",
+      "same_ids": true,
+      "max_abs": 1.564621925354004e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "Q01",
+      "same_ids": true,
+      "max_abs": 1.043081283569336e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "Q02",
+      "same_ids": true,
+      "max_abs": 1.2479722499847412e-07,
+      "cosine": 1.0000001192092896
+    },
+    {
+      "id": "Q03",
+      "same_ids": true,
+      "max_abs": 1.2665987014770508e-07,
+      "cosine": 1.0000001192092896
+    },
+    {
+      "id": "Q04",
+      "same_ids": true,
+      "max_abs": 1.0803341865539551e-07,
+      "cosine": 0.9999999403953552
+    },
+    {
+      "id": "Q05",
+      "same_ids": true,
+      "max_abs": 1.341104507446289e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "Q06",
+      "same_ids": true,
+      "max_abs": 1.4901161193847656e-07,
+      "cosine": 1.0000001192092896
+    },
+    {
+      "id": "Q07",
+      "same_ids": true,
+      "max_abs": 1.1362135410308838e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "Q08",
+      "same_ids": true,
+      "max_abs": 1.3783574104309082e-07,
+      "cosine": 0.9999999403953552
+    },
+    {
+      "id": "Q09",
+      "same_ids": true,
+      "max_abs": 1.2293457984924316e-07,
+      "cosine": 0.9999998807907104
+    },
+    {
+      "id": "Q10",
+      "same_ids": true,
+      "max_abs": 1.210719347000122e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "Q11",
+      "same_ids": true,
+      "max_abs": 1.3969838619232178e-07,
+      "cosine": 1.0000001192092896
+    },
+    {
+      "id": "Q12",
+      "same_ids": true,
+      "max_abs": 1.043081283569336e-07,
+      "cosine": 1.0000001192092896
+    },
+    {
+      "id": "Q13",
+      "same_ids": true,
+      "max_abs": 1.601874828338623e-07,
+      "cosine": 0.9999999403953552
+    },
+    {
+      "id": "Q14",
+      "same_ids": true,
+      "max_abs": 1.2776581570506096e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "Q15",
+      "same_ids": true,
+      "max_abs": 1.3783574104309082e-07,
+      "cosine": 1.0000001192092896
+    },
+    {
+      "id": "Q16",
+      "same_ids": true,
+      "max_abs": 1.4621764421463013e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "Q17",
+      "same_ids": true,
+      "max_abs": 1.1175870895385742e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "Q18",
+      "same_ids": true,
+      "max_abs": 1.2665987014770508e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "Q19",
+      "same_ids": true,
+      "max_abs": 1.2665987014770508e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "Q20",
+      "same_ids": true,
+      "max_abs": 9.220093488693237e-08,
+      "cosine": 1.0
+    },
+    {
+      "id": "Q21",
+      "same_ids": true,
+      "max_abs": 1.1920928955078125e-07,
+      "cosine": 1.0
+    },
+    {
+      "id": "Q22",
+      "same_ids": true,
+      "max_abs": 1.601874828338623e-07,
+      "cosine": 0.9999999403953552
+    },
+    {
+      "id": "Q23",
+      "same_ids": true,
+      "max_abs": 1.2852251529693604e-07,
+      "cosine": 1.0000001192092896
+    },
+    {
+      "id": "Q24",
+      "same_ids": true,
+      "max_abs": 1.043081283569336e-07,
+      "cosine": 1.0
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#112f29">
+<title>Hindsight · Evidence desk</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/desk.css">
+<script defer src="/desk.js"></script>
+</head>
+<body>
+<a class="skip" href="#review">Skip to memo</a>
+<header>
+ <div class="wrap mast">
+  <a class="wordmark" href="/" aria-label="Hindsight home"><img src="/mark.svg" alt="" width="39" height="39">Hindsight</a>
+  <nav aria-label="Case file">
+   <button type="button" id="jobs" aria-pressed="true">US payrolls</button>
+   <button type="button" id="rail" aria-pressed="false">L train</button>
+  </nav>
+  <button class="button secondary" id="open"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M10 14V2M5 7L10 2L15 7M3 12V17H17V12"/></svg>Review a memo</button>
+ </div>
+</header>
+<main class="wrap">
+ <section id="intro" class="intro">
+  <div>
+   <div class="eyebrow"><i class="live"></i><span id="kicker">Evidence desk</span></div>
+   <h1 id="question">Did US nonfarm payrolls rise in June 2025?</h1>
+  </div>
+  <div class="metric" id="metric" aria-live="polite" aria-atomic="true">
+   <div id="context" class="micro">June estimate</div>
+   <div id="figure">…</div>
+   <div id="caption"></div>
+  </div>
+ </section>
+ <div class="timebar">
+  <div class="micro clock"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6V12L16 14"/></svg>As of</div>
+  <div class="dates" id="dates" role="group" aria-label="Knowledge date, end of New York day"></div>
+  <div class="steppers">
+   <button aria-label="Earlier date" id="prev" class="round"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3M9 4L3 10L9 16"/></svg></button>
+   <button aria-label="Later date" id="next" class="round"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H17M11 4L17 10L11 16"/></svg></button>
+  </div>
+ </div>
+ <div id="railnote" class="notice" hidden>
+  <label><input type="checkbox" id="strict"> Require verified edition dates</label>
+  <span id="confidence"></span>
+ </div>
+ <div id="problem" role="alert" hidden><span id="error"></span><button class="link" id="retry">Try again</button><button class="link" id="reload">Reload</button></div>
+ <div id="pending" role="status" class="sr"></div>
+ <section id="review" class="review">
+  <article class="sheet">
+   <div class="letterhead"><span class="micro" id="filetype">Fictional memo</span><span id="written"></span></div>
+   <div class="sheetTitle"><h2 id="memo">Research note</h2><button class="link" id="edit" hidden>Edit text</button></div>
+   <div id="lines"></div>
+   <div class="decision">
+    <div class="actions"><button id="sign" class="button primary">Sign off</button><button id="return" class="button quiet">Request changes</button></div>
+    <div id="verdict" role="status"></div>
+   </div>
+  </article>
+  <aside aria-labelledby="annotate" class="evidence">
+   <div class="linehead"><div class="micro" id="focus">Sentence 01</div><button class="link" id="inspect">Inspect record ↗</button></div>
+   <h2 id="annotate">Citation trail</h2>
+   <div class="why" id="why"></div>
+   <div id="network"></div>
+   <div id="controls">
+    <div id="grouping" hidden><label><input type="checkbox" id="merge"> Treat the two surveys as one origin</label></div>
+    <div id="withdrawal"><select id="origin" aria-label="Origin to withdraw"></select><button class="button warn" id="pull">Withdraw origin</button></div>
+    <div id="impact" role="status"></div>
+   </div>
+  </aside>
+ </section>
+ <section class="index" aria-labelledby="index">
+  <div class="sectionhead">
+   <h2 id="index">Evidence ledger</h2>
+   <button class="link" id="export"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M9 1V12M4 7L9 12L14 7M2 11V16H16V11"/></svg>Export review</button>
+  </div>
+  <div class="tools">
+   <input type="search" id="query" placeholder="Search eligible records" aria-label="Search eligible records" maxlength="180" autocomplete="off">
+   <select id="method" aria-label="Search method"><option value="edition">As of · BM25</option><option value="hybrid">Hybrid</option><option value="lexical">BM25</option><option value="dense">Dense · LSA</option></select>
+   <button class="button primary" id="search">Search</button>
+   <button class="link" id="clear">Clear</button>
+  </div>
+  <p class="small" id="count" role="status"></p>
+  <div id="ledger"></div>
+  <details class="notes">
+   <summary>How this review works</summary>
+   <p>US payrolls use seasonally adjusted monthly changes from individual BLS release editions. Each date ends at midnight in New York. A later revision can weaken a claim that was defensible when written. Removing a source tests dependence. Missing evidence cannot establish that a claim is false.</p>
+   <p>Only records eligible at this date enter the index. As of mode promotes the newest eligible release for explicit requests about the latest payroll estimate. Search ranks texts by word frequency, dense latent semantic vectors fitted to this small view, or a fusion of both rankings. Rank is a reading aid. Sentence checks use typed claims, exact records and explicit citations. No model writes a verdict.</p>
+   <p>All sample memos, surveys and secondary payroll notes are fictional. Real public passages were transcribed retrospectively. The L train case reconstructs events from publication dates with less certainty. Strict mode withholds those sources. External links open today's pages and may include newer information.</p>
+   <p>Reviews stay in this tab and the local process. The export is a redacted JSON record of the current comparison, document hashes, corrections and decision. Use only redacted inputs. Downloaded files remain on disk until you remove them.</p>
+  </details>
+ </section>
+</main>
+<footer class="wrap"><span>Hindsight · Local evidence desk</span><button class="link" id="forget">Clear session</button></footer>
+<dialog id="detail" aria-labelledby="recordtitle">
+ <div class="dialoghead"><span class="micro">Evidence record</span><button class="round close" aria-label="Close record">×</button></div>
+ <div id="record"></div>
+</dialog>
+<dialog id="importer" aria-labelledby="importtitle">
+ <div class="dialoghead"><span class="micro">Local review</span><button class="round close" aria-label="Close memo editor">×</button></div>
+ <h2 id="importtitle">Check a payroll memo</h2>
+ <p>Paste up to 20 redacted claims, one per line. This parser checks June 2025 US nonfarm payroll changes in jobs. It assumes the seasonally adjusted national series. Keep the scope, quantity, month and a direct release key in brackets. Unsupported wording goes to human review.</p>
+ <label class="file" for="file">Open a text file <input id="file" type="file" accept=".txt,text/plain"></label>
+ <label class="micro" for="content">Your memo</label>
+ <textarea id="content" rows="7" maxlength="6000" spellcheck="false" autocomplete="off" placeholder="US nonfarm payrolls rose by 147,000 jobs in June 2025. [july]"></textarea>
+ <div class="small" id="hints"></div>
+ <p class="small">Your pasted draft stays visible when you change dates. Later corrections are withheld when you rewind. Editing this draft starts a new log. No remote uploads.</p>
+ <div class="actions"><button id="submit" class="button primary">Review text</button><button id="sample" class="link">Use example</button></div>
+ <div role="alert" id="importerror"></div>
+</dialog>
+<dialog id="correction" aria-labelledby="correcttitle">
+ <div class="dialoghead"><span class="micro">Human correction</span><button class="round close" aria-label="Close correction">×</button></div>
+ <h2 id="correcttitle">Correct this line</h2>
+ <label for="replacement">Replace the statement and citation</label>
+ <textarea id="replacement" rows="4" maxlength="300" spellcheck="false"></textarea>
+ <label for="reason">Correction reason</label>
+ <select id="reason"><option value="amount">Quantity</option><option value="citation">Citation</option><option value="scope">Scope or period</option><option value="interpretation">Interpretation</option></select>
+ <p class="small">The review records the reason and fingerprints of both statements. The original stays in this tab.</p>
+ <button id="correct" class="button primary">Record and recheck</button>
+ <div role="alert" id="editerror"></div>
+</dialog>
+<noscript>This interface needs local JavaScript. Use the offline Python audit for a text-only replay.</noscript>
+</body>
+</html>
