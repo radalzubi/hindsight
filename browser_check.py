@@ -7,10 +7,11 @@ def exercise(d):
     d.wait("#figure", "+147,000")
     d.capture("memo")
     d.click("#sign")
-    d.click("#next")
+    # Compact screens expose the direct date buttons instead of steppers.
+    d.click("#dates .day:nth-child(2)" if d.width <= 610 else "#next")
     d.wait("#figure", "+14,000")
     d.wait("#verdict", "line 1")
-    d.click("#next")
+    d.click("#dates .day:nth-child(3)" if d.width <= 610 else "#next")
     d.wait("#figure", "−13,000")
     d.click("#pull")
     d.wait("#figure", "No evidence")
