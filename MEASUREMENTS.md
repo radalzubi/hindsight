@@ -12,7 +12,7 @@ The 2026-12-24 run used Python 3.14.3 on Darwin arm64. These are small public de
 python3 -B audit.py
 ```
 
-This exercises 47 current regression tests and all core evaluations. The original measured run had 40 tests. Four verifier tests and three portable casebook tests were added after that run without changing its labeled outcomes. To include the optional dense neural comparison, use a local installation of NumPy and the already-downloaded model. The implementation checks exact SHA-256 hashes of the safe tensor and vocabulary files. There is no downloader. The measured run used NumPy 2.4.2 and [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41).
+This exercises 48 current regression tests and all core evaluations. The original measured run had 40 tests. Five verifier tests and three portable casebook tests were added after that run without changing its labeled outcomes. To include the optional dense neural comparison, use a local installation of NumPy and the already-downloaded model. The implementation checks exact SHA-256 hashes of the safe tensor and vocabulary files. There is no downloader. The measured run used NumPy 2.4.2 and [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41).
 
 ```sh
 python3 -B audit.py --minilm "$HOME/Developer/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41"

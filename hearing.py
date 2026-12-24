@@ -22,6 +22,7 @@ PHASES = {
     "plan": "Closure planned", "proposal": "Alternative proposed",
     "announcement": "MTA changed course", "service": "Reduced service",
 }
+FIRST_DAY = "2018-01-01"
 START = {"jobs": "2025-07-09", "rail": "2018-02-22"}
 END = {"jobs": "2025-09-05", "rail": "2019-04-28"}
 LABELS = {"ces": "BLS establishment survey", "panel": "Employer panel", "chamber": "Chamber survey",
@@ -208,7 +209,7 @@ def public_record(row, linked, original):
 def replay(*, tenant, case="jobs", day=START["jobs"], mode="strict", remove="", merged=False,
            content=None, corrections=None, corpus=CORPUS, revoked=frozenset()):
     if (case not in ("jobs", "rail") or type(merged) is not bool or not isinstance(day, str)
-            or not isinstance(remove, str) or not "2018-01-01" <= day <= END[case]
+            or not isinstance(remove, str) or not FIRST_DAY <= day <= END[case]
             or mode not in (("strict", "reconstruct") if case == "rail" else ("strict",))):
         raise ValueError("Choose an available date and reading mode.")
     if content is not None and case != "jobs":

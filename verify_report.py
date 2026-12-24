@@ -5,6 +5,7 @@ import argparse
 import json
 from local_server import decode
 from app import dispatch
+from hearing import FIRST_DAY
 from vault import close, digest
 
 
@@ -39,8 +40,8 @@ def verify(raw, *, memo=None, edits=None):
             raise ValueError("Provide the exact sequence of effective edits")
         if len(edits) != len(data["edits"]) or (edits and memo is None):
             raise ValueError("Correction log mismatch")
-        if any(close(day) > close(data["day"]) for day in dates) or dates != sorted(
-            dates
+        if dates != sorted(dates) or any(
+            not close(FIRST_DAY) <= close(day) <= close(data["day"]) for day in dates
         ):
             raise ValueError("Invalid correction date")
 

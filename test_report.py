@@ -68,6 +68,20 @@ class ReviewRecord(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify(raw(data), memo=memo, edits=edits)
 
+    def test_corrections_stay_in_the_supported_review_window(self):
+        memo = "US nonfarm payrolls rose by 147,000 jobs in June 2025. [july]"
+        edits = [
+            dict(
+                line=1,
+                reason="amount",
+                replacement="US nonfarm payrolls rose by 14,000 jobs in June 2025. [august]",
+            )
+        ]
+        data = report(day="2025-08-01", content=memo, corrections=edits)
+        for day in ("0001-01-01", "2017-12-31", "2025-02-29", "2025-08-02", None):
+            with self.subTest(day=day), self.assertRaises(ValueError):
+                verify(raw(data | {"correctionDates": [day]}), memo=memo, edits=edits)
+
     def test_empty_and_malformed_records(self):
         with self.assertRaises(ValueError):
             report(content="   ")
