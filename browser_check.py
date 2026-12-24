@@ -1,6 +1,7 @@
 """Exercise sign-off, two revisions and evidence withdrawal in Chrome."""
 
 from chrome_flow import check
+from verify_report import verify
 
 
 def exercise(d):
@@ -19,6 +20,9 @@ def exercise(d):
     d.wait("#briefBody", "2 statuses changed")
     d.capture("withdrawal")
     d.click("#briefDialog .close")
+    report = verify(d.download("#export", "hindsight-*.json"))
+    if report["changes"] != 2:
+        raise AssertionError("Unexpected exclusion result")
     d.click("#pull")
     d.wait("#figure", "−13,000")
     d.click("#rail")
