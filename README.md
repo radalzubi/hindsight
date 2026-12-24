@@ -2,6 +2,10 @@
 
 [![Verify](https://github.com/radalzubi/hindsight/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/radalzubi/hindsight/actions/workflows/check.yml)
 
+**[Try Hindsight in your browser](https://rad-alzubi.snugcactus.chatgpt.site/hindsight/)**
+
+Try the browser casebook, then [repeat the date checks on 550 months of BLS revisions](EXTERNAL.md). The interactive edition uses fixed cases and keeps the review in the tab.
+
 **Five citations. One survey. Would you sign the memo?** The July 2025 jobs release put June employment growth at +147,000. Two months later the same observation had been revised to −13,000. Step through the releases, withdraw the survey behind the memo and see exactly which sentences you can still defend.
 
 [Try the one-minute review](#the-first-minute) · [Reproduce a withdrawal](#share-and-reproduce-a-review) · [Read the evaluation](MEASUREMENTS.md)
