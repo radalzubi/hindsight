@@ -1,6 +1,7 @@
 """Exercise sign-off, two revisions and evidence withdrawal in Chrome."""
 
 from chrome_flow import check
+from portable import build
 from verify_report import verify
 
 
@@ -30,4 +31,4 @@ def exercise(d):
 
 
 if __name__ == "__main__":
-    check(8713, exercise)
+    check(8713, exercise, edition=("Hindsight", build))

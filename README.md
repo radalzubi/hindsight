@@ -1,10 +1,16 @@
 # Hindsight
 
+[![Verify](https://github.com/radalzubi/hindsight/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/radalzubi/hindsight/actions/workflows/check.yml)
+
 **Five citations. One survey. Would you sign the memo?** The July 2025 jobs release put June employment growth at +147,000. Two months later the same observation had been revised to −13,000. Step through the releases, withdraw the survey behind the memo and see exactly which sentences you can still defend.
 
 [Try the one-minute review](#the-first-minute) · [Reproduce a withdrawal](#share-and-reproduce-a-review) · [Read the evaluation](MEASUREMENTS.md)
 
 Hindsight is an offline evidence desk for reviewing a small, inspectable body of research. It contains three dated BLS releases, a separate transit history, fictional downstream materials and a constrained tool for reviewing your own redacted text. It makes no claim to archive the internet.
+
+![A July employment memo with five citations traced to a single originating survey.](docs/desktop.jpg)
+
+[Phone layout](docs/mobile.jpg) · [Browser checks](#browser-checks)
 
 ## Open it
 
@@ -113,3 +119,11 @@ For the L train, [NYC DOT on February 22, 2018](https://www.nyc.gov/html/dot/htm
 [MEASUREMENTS.md](MEASUREMENTS.md) records the frozen results, model identity, profiling, failures and reproducibility commands. The next test is a blind review of separately labeled reports outside this curated set. The [pilot worksheet](PILOT.md) tracks time, confirmed material findings and false alarms.
 
 A real bug makes a useful interview example. The first comparator accepted a September decline as a rise of less than 200,000 because a negative number is numerically below that bound. Independent review reproduced it in both directions. The fix tests the verb's sign, rejects zero, checks every cited edition, then compares the latest eligible release. The regression lives in `MemoTests.test_less_than_must_preserve_verb_at_both_cutoffs`.
+
+## Browser checks
+
+Chrome signs the July memo, steps through both revisions, withdraws and restores the originating survey, reproduces the downloaded report and opens the L train case.
+
+Run `python3 -B -S browser_check.py` in an isolated checkout with Chrome and a matching ChromeDriver on your path. Stop any previous instance first. The test starts its own loopback process, checks 1440 and 390 pixel viewports and saves captures under `dist/browser/`. A phone viewport in headless Chrome does not establish physical device compatibility.
+
+The same flow runs again from `dist/Hindsight.html` with Chrome offline. The [Verify workflow](https://github.com/radalzubi/hindsight/actions/workflows/check.yml) keeps this self-contained file as a downloadable artifact for 14 days after a passing run. Alternatively, build it locally with `python3 -B portable.py > Hindsight.html`.
