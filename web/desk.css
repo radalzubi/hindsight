@@ -156,3 +156,29 @@ details .tiny{overflow-wrap:anywhere}
 }
 @media(max-width:360px){.wordmark{font-size:24px}.stamp{font-size:8px}.lineText{font-size:17px}.button{padding-inline:11px}.metric #figure{font-size:37px}.node{font-size:11px}.day{padding-inline:7px}.tools .link{padding-inline:0}.tools select{font-size:14px}.sectionhead h2{font-size:22px}}
 @media(prefers-reduced-motion:no-preference){.animate{animation:arrive .23s ease-out}@keyframes arrive{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}
+.briefActions{display:flex;gap:18px;align-items:center}
+#briefDialog{width:min(650px,94vw)}
+#briefBody{margin:10px 0 20px}
+#briefBody p,#briefBody h3,#briefBody button{margin:6px 0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#briefBody .briefHead{font:normal 23px/1.25 var(--serif);margin:14px 0;color:var(--ink)}
+#briefBody .briefLabel{border-top:1px solid var(--rule);padding-top:13px;margin-top:16px;color:var(--green);font:500 11px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+#briefBody .briefNote{font-size:12px;color:var(--hint)}
+#briefBody .briefID{font:11px/1.45 var(--mono);color:var(--hint)}
+#briefBody button{text-align:left;display:block;white-space:normal;width:100%;min-height:44px}
+#briefDialog .actions{flex-wrap:wrap;gap:8px}
+#briefDialog .actions button{flex:auto}
+#copyStatus{margin-top:10px}
+#briefText{width:100%;margin-top:8px}
+#copyStatus:empty,#printOnly{display:none}
+@media(max-width:610px){.sectionhead:has(.briefActions){align-items:flex-start;flex-direction:column;gap:12px}.briefActions{width:100%;justify-content:space-between}}
+@media print{
+ @page{margin:17mm}
+ html,body{background:white;color:#111}
+ body>*,body>dialog[open],dialog::backdrop{display:none!important}
+ body>#printOnly{display:block!important;line-height:1.35;font-size:10pt}
+ #printOnly h2{font-size:26pt}
+ #printOnly h3{break-after:avoid;font:600 10pt/1.4 var(--mono);border-top:1px solid #777;padding-top:7pt;margin:12pt 0 5pt}
+ #printOnly p{margin:4pt 0;overflow-wrap:anywhere;break-inside:avoid}
+ #printOnly .briefHead{font:normal 16pt/1.25 var(--serif)}
+ #printOnly .briefNote,#printOnly .briefID{font-size:8pt}
+}

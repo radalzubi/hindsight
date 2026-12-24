@@ -1,6 +1,8 @@
 # Hindsight
 
-**Would you sign the July jobs memo?** Read the original note, make the call and move the knowledge date. Then withdraw the underlying survey. See which sentences still have evidence and which merely have citations.
+**Five citations. One survey. Would you sign the memo?** The July 2025 jobs release put June employment growth at +147,000. Two months later the same observation had been revised to −13,000. Step through the releases, withdraw the survey behind the memo and see exactly which sentences you can still defend.
+
+[Try the one-minute review](#the-first-minute) · [Reproduce a withdrawal](#share-and-reproduce-a-review) · [Read the evaluation](MEASUREMENTS.md)
 
 Hindsight is an offline evidence desk for reviewing a small, inspectable body of research. It contains three dated BLS releases, a separate transit history, fictional downstream materials and a constrained tool for reviewing your own redacted text. It makes no claim to archive the internet.
 
@@ -20,13 +22,21 @@ Run the full deterministic regression and measurement suite with one command. JS
 python3 -B audit.py
 ```
 
+For a public casebook that works without a server, run the following command and open the generated HTML file in a current browser.
+
+```sh
+python3 -B portable.py > Hindsight.html
+```
+
+The file contains all 39 public comparisons, including every date, mode, allowed grouping and withdrawal. Each view searches only its admitted records using literal text. All comparisons are physically present in the file. Use the Python desk for memo imports, human corrections and ranked retrieval.
+
 Use `python3 -B -m unittest -v` for individual tests and `python3 -B engine.py --as-of 2025-08-01` for the preserved [original experiment](REFERENCE.md). That experiment keeps the kit's original single survey fixture and CLI names. The desk adds a second independent synthetic survey and a separate set of keys.
 
 ## The first minute
 
 1. **0–10 seconds.** On July 9, select the first line. Open the release and read its exact passage, location and observation month. Five citations trace to one verified origin and a clipping with uncertain provenance. Sign off or request changes. This is a local decision exercise.
 2. **10–25 seconds.** Press the right arrow while a date has focus, or tap August 1. The best estimate dropped below 100,000. The sign is still positive. Advance to September 5. The second line now needs revision too. The July wording stays in place.
-3. **25–40 seconds.** Withdraw the BLS establishment survey. The status becomes **No support**. This does not mean the original claim was false. Export the redacted review and restore the survey.
+3. **25–40 seconds.** Withdraw the BLS establishment survey. The status becomes **No support**. This does not mean the original claim was false. Open **Review brief**, select a changed line and restore the survey.
 4. **40–50 seconds.** Select the last sentence. Withdraw one fictional survey. The other still supports the claim. Restore it, group the surveys and withdraw the group. The result changes. Uncheck the grouping to split them again.
 5. **50–60 seconds.** Open **L train** and try the four dates. The city plan, proposed alternative, agency announcement and reported service are distinct. Toggle the verified-edition requirement. These copies were read later, and this case cannot prove their page versions at those historical cutoffs.
 
@@ -46,6 +56,36 @@ Supported scope is the national, seasonally adjusted June 2025 change in US tota
 Select a sentence, then **Correct line**. Try the first sentence from [august-correction.txt](examples/august-correction.txt) on August 1. Record a reason. Stepping back to July withholds the August edit. A new draft replaces the in-tab correction log. Pasted text is always untrusted user input, even when it refers to a later date.
 
 The export contains line numbers, status, current citations, verified groups, references, before/after changes, version fingerprints, correction reasons and text hashes. The optional in-tab decision and correction dates accompany the server report. The report hash identifies the deterministic comparison, excluding these browser annotations. It identifies a replay and does not authenticate a signature. A reviewer with the original redacted draft can reproduce it. See the [worked exclusion review](PILOT.md) and [machine-readable example](examples/withdraw-ces.json).
+
+## Share and reproduce a review
+
+**Review brief** lists the current date, what changed since sign-off, the consequence of the selected withdrawal, checked editions and effective corrections. Select a line to return to its evidence. The brief distinguishes an unchanged verdict with a lost citation path from a claim that has lost support. Copy, save as plain text or print. Imported wording and replacement text are omitted. Case, dates, outcomes, public source identifiers and a replay fingerprint remain visible. Protect those details if the review itself is sensitive.
+
+**Export review** saves a separate JSON record with the same evidence ID. Verify a downloaded JSON file by substituting its path in this example.
+
+```sh
+python3 -B verify_report.py examples/withdraw-ces.json
+```
+
+The example reproduces three claims and two changed lines. The verifier rebuilds the admissible source set, checks every claim against it and reproduces the earlier evidence view if a decision accompanies the export. A changed source edition or unsupported result fails verification even if someone recalculates the file's own fingerprint. The ID covers the comparison. The reviewer's identity, intent and edit timestamps remain unauthenticated.
+
+For imported text, keep the original redacted memo separately and supply it with `--memo`. If you recorded corrections, pass the effective edits in chronological order with `--edits`. Each edit contains a one-based line number, the exact replacement and the selected reason. Omit redundant edits and corrections after the knowledge date. The exported JSON intentionally excludes these replacements.
+
+```sh
+python3 -B verify_report.py review.json --memo examples/july-memo.txt --edits corrections.json
+```
+
+For example, after correcting the first statement on August 1, the corresponding private `corrections.json` could contain the following record.
+
+```json
+{
+  "corrections": [{
+    "line": 1,
+    "reason": "amount",
+    "replacement": "US nonfarm payrolls rose by 14,000 jobs in June 2025. [august]"
+  }]
+}
+```
 
 ## Reading the evidence
 
@@ -70,6 +110,6 @@ For the L train, [NYC DOT on February 22, 2018](https://www.nyc.gov/html/dot/htm
 
 ## Measurements and limits
 
-[MEASUREMENTS.md](MEASUREMENTS.md) records the frozen results, model identity, profiling, failures and reproducibility commands.
+[MEASUREMENTS.md](MEASUREMENTS.md) records the frozen results, model identity, profiling, failures and reproducibility commands. The next test is a blind review of separately labeled reports outside this curated set. The [pilot worksheet](PILOT.md) tracks time, confirmed material findings and false alarms.
 
 A real bug makes a useful interview example. The first comparator accepted a September decline as a rise of less than 200,000 because a negative number is numerically below that bound. Independent review reproduced it in both directions. The fix tests the verb's sign, rejects zero, checks every cited edition, then compares the latest eligible release. The regression lives in `MemoTests.test_less_than_must_preserve_verb_at_both_cutoffs`.

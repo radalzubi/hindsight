@@ -12,13 +12,13 @@ The 2026-12-24 run used Python 3.14.3 on Darwin arm64. These are small public de
 python3 -B audit.py
 ```
 
-This exercises the 40 regression tests and all core evaluations. To include the optional dense neural comparison, use a local installation of NumPy and the already-downloaded model. The implementation checks exact SHA-256 hashes of the safe tensor and vocabulary files. There is no downloader. The measured run used NumPy 2.4.2 and [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41).
+This exercises 47 current regression tests and all core evaluations. The original measured run had 40 tests. Four verifier tests and three portable casebook tests were added after that run without changing its labeled outcomes. To include the optional dense neural comparison, use a local installation of NumPy and the already-downloaded model. The implementation checks exact SHA-256 hashes of the safe tensor and vocabulary files. There is no downloader. The measured run used NumPy 2.4.2 and [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41).
 
 ```sh
 python3 -B audit.py --minilm "$HOME/Developer/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
 ```
 
-The optional development check `node check_ui.cjs` needs jsdom 25 installed separately. It runs the shipped interface against Python dispatch, including inert HTML in the memo, signoff, correction rewind, origin merge, withdrawal and restoration. It emulates browser APIs and cannot assess layout, network behavior, accessibility or touch fidelity.
+The optional development checks `node check_ui.cjs` and `node check_ui.cjs --portable` need jsdom 25 installed separately. The full and portable runs both exercise brief redaction, withdrawal differences, print content, clipboard fallback and independent verification of exported evidence. Add `DOM_AXE=1` to the full run for structural accessibility checks with axe-core and @napi-rs/canvas installed separately. The full check runs the shipped interface against Python dispatch, including inert HTML in the memo, signoff, correction rewind, origin merge, withdrawal and restoration. It emulates browser APIs and cannot assess layout, network behavior, accessibility or touch fidelity.
 
 ## Findings
 

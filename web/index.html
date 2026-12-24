@@ -72,7 +72,10 @@
  <section class="index" aria-labelledby="index">
   <div class="sectionhead">
    <h2 id="index">Evidence ledger</h2>
+   <div class="briefActions">
+   <button class="button secondary" id="briefOpen" disabled>Review brief</button>
    <button class="link" id="export"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M9 1V12M4 7L9 12L14 7M2 11V16H16V11"/></svg>Export review</button>
+   </div>
   </div>
   <div class="tools">
    <input type="search" id="query" placeholder="Search eligible records" aria-label="Search eligible records" maxlength="180" autocomplete="off">
@@ -92,6 +95,15 @@
  </section>
 </main>
 <footer class="wrap"><span>Hindsight · Local evidence desk</span><button class="link" id="forget">Clear session</button></footer>
+<dialog id="briefDialog" aria-labelledby="briefTitle">
+ <div class="dialoghead"><span class="micro">Hindsight · Redacted</span><button class="round close" aria-label="Close review brief">×</button></div>
+ <h2 id="briefTitle">Review brief</h2>
+ <div id="briefBody"></div>
+ <div class="actions"><button class="button primary" id="briefCopy">Copy text</button><button class="button quiet" id="briefSave">Save text</button><button class="button quiet" id="briefPrint">Print brief</button></div>
+ <p class="small" role="status" id="copyStatus"></p>
+ <textarea id="briefText" rows="6" aria-label="Redacted brief for manual copying" readonly hidden></textarea>
+</dialog>
+<article id="printOnly" aria-hidden="true"></article>
 <dialog id="detail" aria-labelledby="recordtitle">
  <div class="dialoghead"><span class="micro">Evidence record</span><button class="round close" aria-label="Close record">×</button></div>
  <div id="record"></div>

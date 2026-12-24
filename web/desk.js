@@ -82,6 +82,8 @@ $("reload").onclick = () => location.reload();
 async function read(changes = {}, {fresh = false, focus = false, dialog = ""} = {}) {
   const id = ++sequence;
   ++searchSeq;
+  setReviewReady(false);
+  resetBrief();
   const next = {...(fresh ? {} : state), ...changes};
   $("problem").hidden = true;
   $("pending").textContent = "Checking eligible evidence…";
@@ -110,6 +112,7 @@ async function read(changes = {}, {fresh = false, focus = false, dialog = ""} = 
     }
   } finally {
     if (id === sequence) {
+      setReviewReady(Boolean(snapshot));
       $("pending").textContent = "";
       document.querySelector("main").removeAttribute("aria-busy");
     }
@@ -145,8 +148,8 @@ function timeline() {
   $("dates").classList.toggle("four", rail());
   $("dates").replaceChildren(...days.map(d => {
     const node = button(dateLabel(d, false), "day", () => go(d));
-    if (rail()) node.append(el("span", d.slice(0,4)));
-    node.setAttribute("aria-label", "As of " + dateLabel(d));
+    if (rail()) node.append(el("span", " " + d.slice(0,4)));
+    node.setAttribute("aria-label", "As of " + dateLabel(d).replace(",", ""));
     node.setAttribute("aria-pressed", d === state.day);
     return node;
   }));
@@ -458,18 +461,149 @@ $("correct").onclick = () => {
 document.querySelectorAll(".close").forEach(b => b.onclick = () => b.closest("dialog").close());
 $("importer").onclose = () => { $("content").value = ""; $("file").value = ""; };
 $("correction").onclose = () => { $("replacement").value = ""; };
-$("export").onclick = () => {
-  if (!snapshot) return;
+function setReviewReady(ready) {
+  for (const id of ["briefOpen","export","sign","return"]) $(id).disabled = !ready;
+}
+function currentReport() {
+  // Only the visible view can contribute evidence, corrections or an earlier decision.
   const reviewed = decision && decision.day <= state.day ? decision : null;
-  const report = {...snapshot.report, decision:reviewed,
-    correctionDates: effectiveEdits(state).map(e => e.day)};
-  const blob = new Blob([JSON.stringify(report,null,2) + "\n"], {type:"application/json"});
+  return {...snapshot.report, decision:reviewed,
+    correctionDates:effectiveEdits(state).map(e => e.day)};
+}
+function saveReview(text, type, suffix) {
   const anchor = el("a");
-  anchor.download = "hindsight-" + state.day + "-" + report.replay.slice(0,8) + ".json";
-  anchor.href = URL.createObjectURL(blob);
+  anchor.download = "hindsight-" + state.day + "-" + snapshot.report.replay.slice(0,8) + suffix;
+  anchor.href = URL.createObjectURL(new Blob([text], {type}));
   anchor.click();
   setTimeout(() => URL.revokeObjectURL(anchor.href), 30000);
+}
+$("export").onclick = () => {
+  if (snapshot) saveReview(JSON.stringify(currentReport(), null, 2) + "\n", "application/json", ".json");
 };
+
+// The text, print and copy views share one deliberately restricted field list.
+// Never copy imported statements, search terms, edit text or arbitrary HTML.
+function briefLines() {
+  const r = currentReport();
+  const out = [];
+  const add = (text, style = "", jump = 0) => out.push({text,style,jump});
+  const section = title => add(title, "briefLabel");
+  const originName = key => snapshot.sources.find(o => o.key === key)?.label || "Unknown";
+  const open = r.claims.filter(c => c.status !== "supported");
+  const changed = r.changes.filter(c => c.before !== c.after);
+  const refs = new Set();
+  add(r.basis + " · " + dateLabel(r.day) + " · end of day in New York", "briefNote");
+  add(open.length ? "Recheck " + open.length + (open.length === 1 ? " line" : " lines") + " before delivery." :
+      "All " + r.claims.length + " lines have support in this view.", "briefHead");
+  add(questions[r.case] + "  " + snapshot.title +
+      (!rail() && typeof snapshot.value === "number" ? " jobs" : "") + ".");
+  if (rail()) add(r.mode === "strict" ? "Verified editions only. No eligible records in this case." :
+    "Reconstruction from later copies. Their historical page versions remain unverified.", "briefNote");
+  else add("The BLS estimates refer to June 2025. Surveys of hiring intentions are fictional.", "briefNote");
+  if (r.decision) {
+    const signed = r.decision;
+    const changes = r.claims.filter(c => signed.at[c.line - 1] !== c.status);
+    add(signLabels[signed.kind] + " on " + dateLabel(signed.day) + ". " +
+      (changes.length ? "Status changed since that decision on " +
+        (changes.length === 1 ? "line " : "lines ") + changes.map(c => c.line).join(", ") + "." :
+       signed.evidence === r.replay ? "Same evidence view." : "Evidence changed. Statuses are unchanged."));
+  } else add("No decision recorded by this date.");
+  if (r.merged) add("The two fictional surveys count as one origin.");
+  if (r.removed) {
+    section("Withdrawing " + originName(r.removed));
+    add(r.excluded.length + (r.excluded.length === 1 ? " record withdrawn. " : " records withdrawn. ") + changed.length +
+      (changed.length === 1 ? " status changed." : " statuses changed."));
+    for (const c of r.changes) {
+      const n = c.origins_after.length;
+      const result = c.before !== c.after ? badges[c.before] + " → " + badges[c.after] :
+        badges[c.after] + " unchanged";
+      add("Line " + c.line + " · " + result + " · " + c.origins_before.length +
+        " → " + n + (n === 1 ? " origin" : " origins"));
+    }
+    add("Loss of support does not establish falsity.", "briefNote");
+  }
+  section("Line checks");
+  for (const c of r.claims) {
+    const ids = c.checked.filter(key => Object.hasOwn(r.references,key));
+    ids.forEach(key => refs.add(key));
+    const counts = c.citations.length + (c.citations.length === 1 ? " citation" : " citations") +
+      " · " + c.origins.length + (c.origins.length === 1 ? " origin" : " origins");
+    // Only the public checklist and fictional memo may quote a sentence here.
+    const text = r.basis === "User memo" ? "" : snapshot.rows[c.line - 1].text + " ";
+    add("Line " + c.line + " · " + badges[c.status] + " · " + text + counts +
+      (ids.length ? " · " + ids.map(k => "[" + k + "]").join(" ") : ""), "", c.line);
+  }
+  if (refs.size) {
+    section("Checked editions");
+    for (const key of refs) {
+      const ref = r.references[key];
+      add("[" + key + "] " + dateLabel(ref.published.slice(0,10)) + " · " + ref.edition);
+    }
+  }
+  if (r.edits.length) {
+    section("Human corrections");
+    r.edits.forEach((edit,i) => add(dateLabel(r.correctionDates[i]) + " · Line " + edit.line + " · " + edit.reason));
+  }
+  if (r.basis === "User memo") add("Imported text and replacements are withheld. Use line numbers to check the original.", "briefNote");
+  section("Evidence replay");
+  add(r.replay, "briefID");
+  add("Match this ID to the JSON review. It checks the evidence. Reviewer identity remains unverified.", "briefNote");
+  return out;
+}
+
+function briefText() {
+  return ["Hindsight · Review brief", ...briefLines().map(item => item.text)].join("\n") + "\n";
+}
+function renderBrief(root, print = false) {
+  root.replaceChildren();
+  if (print) root.append(el("h2","Hindsight · Review brief"));
+  for (const {text,style,jump} of briefLines()) {
+    if (!print && jump) {
+      const link = button(text,"link", () => {
+        $("briefDialog").close();
+        chooseLine(jump - 1);
+        $("lines").children[jump - 1].focus();
+      });
+      root.append(link);
+    } else root.append(el(style === "briefLabel" ? "h3" : "p",text,style));
+  }
+}
+function resetBrief() {
+  $("briefBody").replaceChildren();
+  $("printOnly").replaceChildren();
+  $("copyStatus").textContent = "";
+  $("briefText").hidden = true;
+  $("briefText").value = "";
+}
+$("briefOpen").onclick = () => {
+  resetBrief();
+  renderBrief($("briefBody"));
+  $("briefDialog").showModal();
+};
+$("briefDialog").onclose = resetBrief;
+$("briefSave").onclick = () => saveReview(briefText(), "text/plain;charset=utf-8", "-brief.txt");
+$("briefCopy").onclick = async () => {
+  const text = briefText(), id = sequence;
+  const active = () => id === sequence && $("briefDialog").open;
+  try {
+    await navigator.clipboard.writeText(text);
+    if (active()) $("copyStatus").textContent = "Copied the redacted brief.";
+  } catch {
+    if (!active()) return;
+    $("briefText").value = text;
+    $("briefText").hidden = false;
+    $("briefText").select();
+    $("copyStatus").textContent = "Clipboard unavailable. Copy the selected text or save a file.";
+  }
+};
+function preparePrint() {
+  const root = $("printOnly");
+  if (!$("briefOpen").disabled && snapshot) renderBrief(root, true);
+  else root.replaceChildren(el("p", "Finish loading this review before printing."));
+}
+window.addEventListener("beforeprint", preparePrint);
+window.addEventListener("afterprint", () => $("printOnly").replaceChildren());
+$("briefPrint").onclick = () => { preparePrint(); window.print(); };
 $("forget").onclick = async () => {
   try { await post("revoke", {}); location.replace("/"); }
   catch (err) { problem(err, null); }
