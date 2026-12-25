@@ -1,8 +1,12 @@
 # Hindsight
 
+**[Run Hindsight →](https://radalzubi.github.io/radalzubi/hindsight/index.html)** · [All six experiments](https://radalzubi.github.io/radalzubi/)
+
+Would you expand hiring on the first August 2024 payroll report? Check your decision against two revisions, then withdraw a release.
+
 [![Verify](https://github.com/radalzubi/hindsight/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/radalzubi/hindsight/actions/workflows/check.yml)
 
-**[Try Hindsight in your browser](https://rad-alzubi.snugcactus.chatgpt.site/hindsight/)**
+**[Open the original Hindsight demo](https://rad-alzubi.snugcactus.chatgpt.site/hindsight/)**
 
 Try the browser casebook, then [repeat the date checks on 550 months of BLS revisions](EXTERNAL.md). The interactive edition uses fixed cases and keeps the review in the tab.
 
