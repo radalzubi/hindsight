@@ -59,7 +59,7 @@ function VintageChart($,stamp,format,selectRelease) {
       last=null;
     }
     state=data;
-    const {month,frame,cutoff,threshold,slot,dates,vote,call,blind}=data;
+    const {month,frame,cutoff,threshold,slot,dates,votes,call,blind}=data;
     const dated=Boolean(dates.length);
     const focus=frame.find(p=>p.month===month);
     $('revision').hidden=false;
@@ -84,12 +84,12 @@ function VintageChart($,stamp,format,selectRelease) {
     for(const [index,b] of [...$('ticks').children].entries()) {
       b.setAttribute('aria-pressed',slot===index+1);
     }
-    $('pinned').textContent=vote ?
-      'Locked · '+stamp(vote.month)+' · '+vote.vote+' at '+format(vote.jobs) :
-      blind ? 'Lock a vote to play the revisions.' : 'Exploring without a vote';
+    $('pinned').textContent=votes.length ?
+      'Saved · '+stamp(votes[0].month)+' · '+votes.map(v=>'R'+v.edition+' '+v.vote+' at '+format(v.jobs)).join(' / ') :
+      blind ? '' : 'Exploring without a vote';
     const delta=focus.revision;
     $('revisionNow').textContent=blind?'':stamp(month)+' · '+(call ?
-      format(call.jobs)+' · '+(call.expand?'Expand':'Hold')+
+      format(call.jobs)+' · Rule '+focus.readings.map(r=>r.jobs>threshold?'Expand':'Hold').join(' → ')+
       (delta!==null&&call.edition!==1?' · '+format(delta)+' since R1':'') :
       'No eligible estimate');
     const issue=dated?cutoff.day:slot;

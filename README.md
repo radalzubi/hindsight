@@ -2,7 +2,7 @@
 
 **[Run Hindsight →](https://radalzubi.github.io/radalzubi/hindsight/index.html)** · [All six experiments](https://radalzubi.github.io/radalzubi/)
 
-Would you expand hiring on the first August 2024 payroll report? Check your decision against two revisions, then withdraw a release.
+Would you expand hiring on the first July 2024 payroll report? Make a second call when the estimate changes, then compare the two decisions with the third estimate across [550 months](LAB.md).
 
 [![Verify](https://github.com/radalzubi/hindsight/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/radalzubi/hindsight/actions/workflows/check.yml)
 

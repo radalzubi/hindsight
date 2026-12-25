@@ -19,17 +19,18 @@
 <main>
   <div class="intro">
     <div>
-      <div class="type">01 / Decision desk &nbsp; · &nbsp; US payrolls</div>
-      <h1>Would you expand<br>the hiring plan?</h1>
-      <p>A fictional team hires more if US nonfarm payrolls grow by <strong>more than</strong> <label><input id="threshold" aria-label="Hiring threshold in jobs" type="number" value="100000" step="1000" min="-99999000" max="99999000" required> jobs</label> in a month.</p>
+      <div class="type">01 / Fictional hiring team &nbsp; · &nbsp; BLS data</div>
+      <h1>Expand hiring or hold?</h1>
+      <p>Expand if US nonfarm payrolls grow by <strong>more than</strong> <label><input id="threshold" aria-label="Hiring threshold in jobs" type="number" value="100000" step="1000" min="-99999000" max="99999000" required> jobs</label>.</p>
       <div id="ballot">
-        <strong id="compact"></strong>
-        <label>Vote at <select id="ballotSlot"><option value="1">First release</option><option value="2">Second release</option></select></label>
-        <div class="decisions"><button id="expand">Lock expand</button><button id="hold">Lock hold</button></div>
+        <strong id="compact" aria-live="polite"></strong>
+        <div id="prior" hidden></div>
+        <div class="type" id="stage" tabindex="-1"></div>
+        <div class="decisions"><button id="expand">Expand hiring</button><button id="hold">Hold steady</button></div>
       </div>
       <div id="saved" hidden>
         <strong id="record"></strong>
-        <div class="decisions"><button id="download">Save vote ↓</button><button id="restart">New round</button></div>
+        <div class="decisions"><button id="download">Save decisions ↓</button><button id="restart">New round</button></div>
       </div>
       <p id="decision" aria-live="polite"></p>
     </div>
@@ -108,18 +109,22 @@
   </section>
   <section id="history" hidden>
     <div class="type">02 / Policy backtest &nbsp; · &nbsp; 1979 – 2024</div>
-    <h2>How often did the call flip?</h2>
-    <p>Apply the rule at a fixed release for each month. Score it against the third estimate only once that estimate is available. Revisions can continue afterward.</p>
+    <h2>Does waiting help?</h2>
+    <p>Compare the rule at the first and second releases with the third. That estimate can change again. Agreement measures stability and says nothing about whether hiring paid off.</p>
     <div class="filters">
-      <label>Make the call at <select id="slot"><option value="1">First release</option><option value="2">Second release</option><option value="3">Third (control)</option></select></label>
       <label>Score using <select id="scope"><option value="dated">Calendar through cutoff</option><option value="full">All 550 months · retrospective</option></select></label>
     </div>
+    <p id="delta" aria-live="polite"></p>
+    <div id="groups" role="group" aria-label="Review a month in each outcome group"></div>
+    <p id="partition"></p>
     <table id="paired">
       <caption>Reversals on the same scored months</caption>
       <thead><tr><th>Above</th><th>R1 vs R3</th><th>R2 vs R3</th></tr></thead>
       <tbody id="levels"></tbody>
     </table>
-    <p id="delta"></p>
+    <h3>Replay one decision time</h3>
+    <p>This ledger uses the latest eligible estimate at your chosen release. It can fall back to R1 if R2 is withdrawn.</p>
+    <label>Make the call at <select id="slot"><option value="1">First release</option><option value="2">Second release</option><option value="3">Third (control)</option></select></label>
     <div id="totals" aria-live="polite"></div>
     <div id="grid" aria-hidden="true"></div>
     <p class="legend"><span class="up">↑ Hold to expand</span><span class="down">↓ Expand to hold</span><span class="same">· Same</span><span class="pending">? Pending</span><span class="abstain">× Abstain</span></p>

@@ -17,6 +17,7 @@ const folder=process.argv[2]||resolve(__dirname,'lab');
       const metrics=await page.evaluate(()=>{
         const started=performance.now();
         document.querySelector('#expand').click();
+        if(!document.querySelector('#ballot').hidden) document.querySelector('#hold').click();
         const scope=document.querySelector('#scope');
         scope.value='full';
         scope.dispatchEvent(new Event('change'));
