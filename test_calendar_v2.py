@@ -48,9 +48,19 @@ until 8:30 a.m. (EST) Friday, January 9, 2015
 <span class="datavalue">999</span><span class="datavalue">261</span>
 <span class="datavalue">353</span><span class="datavalue">252</span></tr></table>"""
         self.assertEqual(list(extract(html, "2015-01-09"))[-1][3], 252000)
-        for bad in ("8:30", "January 9", "USDL", "until"):
+        for bad in ("8:30", "EST", "January 9", "USDL", "until"):
             with self.assertRaises(ValueError):
                 list(extract(html.replace(bad,"omitted"), "2015-01-09"))
         links = [f'<a href="/news.release/archives/empsit_{x}.htm">'
                  for x in ("01082010","02052010","10222013","03062015","04032015")]
         self.assertEqual(release_days("".join(links)), ["2010-02-05","2013-10-22","2015-03-06"])
+
+    def test_browser_cutoffs_and_historical_loss(self):
+        import os
+        from pathlib import Path
+        import shutil
+        import subprocess
+        if not shutil.which("node") and not os.environ.get("CI"):
+            self.skipTest("Node required to exercise browser logic")
+        subprocess.run(["node", "calendar_v2.test.cjs"], cwd=Path(__file__).parent,
+                       check=True, capture_output=True)

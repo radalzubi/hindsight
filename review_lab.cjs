@@ -91,6 +91,56 @@ const probes=facts.filter(row=>row.month==='2024-07');
       await page.fill('#threshold','100000');
       assert.match(await text('#compact'),/Aug 2024/);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      await activate('#changeCalendar');
+      await page.waitForURL('**/index.html?calendar=v2');
+      assert.equal(await page.inputValue('#month'),'2011-08');
+      assert.equal(await text('#number'),'0');
+      assert.equal(await text('#blindDate a'),'USDL-11-1277');
+      await activate('#hold');
+      assert.equal(await text('#number'),'+57,000');
+      // Same-button double taps intentionally cannot commit both votes.
+      if(width<700) await page.waitForTimeout(650);
+      await activate('#hold');
+      assert.equal(await text('#number'),'+104,000');
+      assert.match(await text('#decision'),/Hold → Hold → Expand/);
+      assert.match(await text('#waitResult'),/added 0.20/);
+      assert.equal(await page.getAttribute('#editions a','href'),
+        'https://www.bls.gov/news.release/archives/empsit_09022011.htm#ces_table10');
+      if(width===390){
+        const extra=readFileSync('examples/press-extension-v2.csv','utf8').trim().split(/\r?\n/).slice(1);
+        const linked=await page.evaluate(()=>payroll.filter(row=>row.month<'2015-01').flatMap(row=>
+          row.dates.map((day,i)=>{
+            const a=sourceLink(row.month,day,i+1);
+            return [day,a.textContent,row.month,row.values[i],a.href].join(',');
+          })));
+        assert.deepEqual(linked.sort(),extra.sort());
+        const download=page.waitForEvent('download');
+        await page.click('#download');
+        const saved=JSON.parse(readFileSync(await (await download).path(),'utf8'));
+        assert.equal(saved.calendar.version,'CES-calendar-v2');
+        assert.equal(saved.decisions[0].jobs,0);
+        assert.equal(saved.decisions[0].releaseId,'USDL-11-1277');
+      }
+      await page.selectOption('#scope','dated');
+      await page.fill('#day','2011-09-01');
+      assert.equal(await text('#number'),'Unknown');
+      await page.fill('#day','2011-09-02');
+      assert.equal(await text('#number'),'0');
+      await page.selectOption('#issue','2011-09-02');
+      assert.equal(await text('#number'),'Unknown');
+      await activate('#restore');
+      await page.fill('#day','2025-03-07');
+      assert.match(await text('#partition'),/180 eligible/);
+      await activate('#share');
+      const replay=await page.inputValue('#link');
+      assert.equal(new URL(replay).search,'?calendar=v2');
+      await page.goto(replay);
+      await page.reload();
+      assert.match(await text('#partition'),/180 eligible/);
+      assert.equal(await text('#number'),'+104,000');
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      await page.goto(replay.replace('?calendar=v2',''));
+      assert.match(await text('#decision'),/Calendar mismatch/);
       assert.deepEqual(errors,[]);
       await page.close();
       console.log(width+'px publication and interaction boundaries passed');

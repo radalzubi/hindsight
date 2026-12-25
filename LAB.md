@@ -2,6 +2,8 @@
 
 Open [lab/index.html](lab/index.html) from a checkout. Keep its sibling files together. No server or network connection is required. The [original evidence desk](lab/casebook.html) retains all 39 fixed comparisons, including the L train history. Click the Hindsight wordmark there to return to the replay.
 
+The examples below use calendar v1 unless explicitly labeled. [Calendar v2](#five-more-years-of-history) adds earlier dates without changing the 550 monthly triples.
+
 ## Try to reverse a decision
 
 Try **Expand hiring** for July 2024. The fictional team expands when the monthly increase in US nonfarm payrolls exceeds 100,000. On August 2 the estimate is +114,000. Your choice locks before the September 6 estimate of +89,000 appears. Try **Hold steady** to see the October 4 estimate of +144,000. The same rule flips twice, from expand to hold and back. You can choose either action at either stage. The third estimate can change again.
@@ -132,3 +134,22 @@ Run `node waiting.test.cjs` for an independent calculation from press-release ro
 ### Audit the browser cutoff
 
 Run `CHROME_BIN=/usr/bin/chromium node review_lab.cjs` with Playwright installed and adjust the browser path to suit your machine. The [offline cross-check](review_lab.cjs) compares 360 generated issue links, source IDs and job values to the press CSV. It traps future reads during both blind decisions and when changing observations under a fixed cutoff. It also checks rewinds, stale mobile source labels and the difference between a change in agreement and relative growth. Previously pinned votes survive rewinds as historical annotations. Selecting full archive intentionally shows future scores separately.
+
+## Five more years of history
+
+Under **Check the work**, choose **Try calendar v2**. This starts a separate round at `index.html?calendar=v2`. Existing replay addresses keep v1. Share the whole v2 address so the query and fragment agree. A mismatched calendar opens a fresh ballot with a warning. The JSON download records the extension version and digest alongside the original panel digest.
+
+August 2011 first reported zero payroll growth. After two decisions, set **Known by** to September 1, 2011. The result is unknown. Advance one day for a published zero. Withdrawing September 2 removes that evidence. The November 4 reading of +104,000 crosses the strict 100,000-job rule. See the [BLS issues](EXTERNAL.md#calendar-v2).
+
+The two calendars use identical job changes. At the March 7, 2025 cutoff v2 scores 180 dated observations. Both R1 and R2 disagree with R3 eight times at 100,000 jobs. The 550-month retrospective comparison is unchanged.
+
+The longer history changes which revision patterns the model can use. Hold the test window fixed at the same 84 months in 2018–2024, with no withdrawals. At July 2024, v2 has 172 eligible earlier patterns. Thirty would help and twelve would hurt. The table uses a cost of 0.05 per wait.
+
+| History available | Adaptive waits | Adaptive disagreements | Adaptive loss | Act immediately |
+| --- | ---: | ---: | ---: | ---: |
+| v1 from 2015 | 5 | 3 | 3.25 | 2.00 |
+| v2 from 2010 | 4 | 2 | 2.20 | 2.00 |
+
+More history reduces this measured loss at the selected cost, yet immediate action still wins. At 0.10 the ranking between histories reverses, with v1 at 3.20 and v2 at 3.30. This retrospective sensitivity check uses overlapping history and the same public outcomes. It supplies no fresh validation sample.
+
+The [independent test](calendar_v2.test.cjs) reconstructs all four policy scores from the issue CSVs. The [browser audit](review_lab.cjs) exercises both calendars, restores a shared v2 view and verifies the earlier sources and zero reading. The [Python checks](test_calendar_v2.py) exercise each added date at 08:29:59 and 08:30:00 New York time.

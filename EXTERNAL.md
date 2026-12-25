@@ -48,3 +48,27 @@ python3 -B -S verify_editions.py --check-public dist/issues
 ```
 
 The first two checks run offline. The last command caches archive HTML under the specified directory. Use an empty directory to fetch anew. Changes to public content or page structure should be reviewed before regenerating the CSV and issue index with `--write`.
+
+## Calendar v2
+
+The original ten-year release calendar, CSV and archived records remain unchanged. **CES-calendar-v2** overlays a [separate CSV](examples/press-extension-v2.csv) for January 2010 through December 2014. All 180 earlier cells matched the revision table in release order. Each was independently extracted from a release before comparison. Their 62 dated issues include February and March 2015, which also occur in v1. Together the two files cover **540 estimates from 182 distinct releases** for 180 consecutive observation months. The other 370 observations still use release order only.
+
+The [index of Employment Situation releases](https://www.bls.gov/bls/news-release/empsit.htm) supplies candidate issue dates. The [collector](calendar_v2.py) checks the archive heading for the release identifier, date and 08:30 Eastern embargo. Older layouts wrap that identifier between “embargoed” and “until”. The [table parser](verify_editions.py) checks the adjustment, units, observation headers and Total nonfarm series. Each month must have three successive issues with overlapping dates at adjacent observations, including the December 2014 handoff to v1. For example the September 2013 observation was released [October 22](https://www.bls.gov/news.release/archives/empsit_10222013.htm#ces_table10). Assigning the first Friday would give the wrong cutoff.
+
+These are printed embargo dates. The archive cannot establish when a reader received a report, whether an archived page was subsequently corrected, or whether the estimates were accurate. Release dates and values come from the same agency.
+
+| August 2011 | Release | Payroll change in jobs |
+| --- | --- | ---: |
+| September 2 | [USDL-11-1277](https://www.bls.gov/news.release/archives/empsit_09022011.htm#ces_table10) | 0 |
+| October 7 | [USDL-11-1441](https://www.bls.gov/news.release/archives/empsit_10072011.htm#ces_table10) | +57,000 |
+| November 4 | [USDL-11-1576](https://www.bls.gov/news.release/archives/empsit_11042011.htm#ces_table10) | +104,000 |
+
+Run the first three checks offline. The last two commands optionally check the [full archive](#independent-release-check) and extension against public HTML. They share a cache and fetch one missing file at a time, pausing between requests. An empty cache requires roughly 140 MiB. For a fresh check use an empty directory. Check any changed sources before using the extension generator’s optional `--write` flag with `--check-public`.
+
+```sh
+python3 -B -S calendar_v2.py
+python3 -B -S -m unittest test_calendar_v2
+node calendar_v2.test.cjs
+python3 -B -S verify_editions.py --check-public dist/issues
+python3 -B -S calendar_v2.py --check-public dist/issues
+```

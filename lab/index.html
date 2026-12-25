@@ -8,6 +8,7 @@
 <script defer src="panel.js"></script>
 <script defer src="replay.js"></script>
 <script defer src="editions.js"></script>
+<script defer src="extended.js"></script>
 <script defer src="wait.js"></script>
 <script defer src="trace.js"></script>
 <script defer src="vintage.js"></script>
@@ -22,7 +23,7 @@
 <main>
   <div class="intro">
     <div>
-      <div class="type">01 / Fictional hiring team &nbsp; · &nbsp; BLS data</div>
+      <div class="type" id="runTitle">01 / Fictional hiring team &nbsp; · &nbsp; BLS data</div>
       <h1>Expand hiring or hold?</h1>
       <p>Expand if US nonfarm payrolls grow by <strong>more than</strong> <label><input id="threshold" aria-label="Hiring threshold in jobs" type="number" value="100000" step="1000" min="-99999000" max="99999000" required> jobs</label>.</p>
       <div id="ballot">
@@ -163,7 +164,7 @@
         <a href="https://github.com/radalzubi/hindsight/blob/main/LAB.md#can-we-tell-when-to-wait">Method</a>
         <a href="https://github.com/radalzubi/hindsight/blob/df16c440cafa8d5b8f544e72ba72234ab6d46120/lab/wait.js#L6-L65">Timing rule</a>
         <a href="https://github.com/radalzubi/hindsight/blob/df16c440cafa8d5b8f544e72ba72234ab6d46120/waiting.test.cjs#L15-L75">Independent test</a>
-        <a href="https://github.com/radalzubi/hindsight/blob/main/EXTERNAL.md#independent-release-check">122 BLS releases</a>
+        <a href="https://github.com/radalzubi/hindsight/blob/main/EXTERNAL.md#independent-release-check" id="archiveCount">122 BLS releases</a>
         <a href="#revision">Back to chart ↑</a>
       </nav>
     </section>
@@ -184,7 +185,8 @@
   </section>
   <footer>
     <h2>Check the work</h2>
-    <p>Frozen <a href="https://www.bls.gov/web/empsit/cesnaicsrev.htm">BLS Current Employment Statistics</a> panel. The 120 observations from 2015 onward use scheduled dates. Earlier observations use release order only. March and April 2003 lack comparable revisions. All figures ship in this offline copy. The rule reads eligible releases only. The exercise measures decision sensitivity, without inferring hiring outcomes.</p>
+    <p>Frozen <a href="https://www.bls.gov/web/empsit/cesnaicsrev.htm">BLS Current Employment Statistics</a> panel. <span id="calendarNote">The 120 observations from 2015 onward use scheduled dates.</span> Earlier observations use release order only. March and April 2003 lack comparable revisions. All figures ship in this offline copy. The rule reads eligible releases only. The exercise measures decision sensitivity, without inferring hiring outcomes.</p>
+    <p><a id="changeCalendar" href="index.html?calendar=v2">Try calendar v2 · Start a new round with 2010–2014 dates →</a></p>
     <nav aria-label="Implementation"><a href="https://github.com/radalzubi/hindsight/blob/main/examples/bls-revisions.csv">Frozen CSV</a><a href="https://github.com/radalzubi/hindsight/blob/main/EXTERNAL.md">Data notes</a><a href="https://github.com/radalzubi/hindsight/blob/main/lab/replay.js">Rule</a><a href="https://github.com/radalzubi/hindsight/blob/main/replay.test.cjs">Failure tests</a><a href="https://github.com/radalzubi/hindsight/blob/main/LAB.md">Reproduce</a></nav>
   </footer>
 </main>

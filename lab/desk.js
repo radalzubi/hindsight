@@ -1,5 +1,21 @@
 'use strict';
 const $ = id => document.getElementById(id);
+// The original snapshot remains untouched unless the URL requests the extension.
+// Set the schedule once, before building the publication picker or any chart.
+const extendedCalendar=new URLSearchParams(location.search).get('calendar')==='v2';
+if(extendedCalendar) {
+  for(const row of payroll) {
+    if(extension.months[row.month]) row.dates=extension.months[row.month];
+  }
+  Object.assign(pressIssues,extension.issues);
+  $('day').min='2010-01-01';
+  $('runTitle').textContent+=' · Calendar v2';
+  $('calendarNote').textContent='Calendar v2 uses dated BLS reports for 180 observations from 2010 onward.';
+  $('changeCalendar').href='index.html';
+  $('changeCalendar').textContent='Return to calendar v1 · Start a new round with dates from 2015 →';
+  $('archiveCount').href='https://github.com/radalzubi/hindsight/blob/main/EXTERNAL.md#calendar-v2';
+  $('archiveCount').textContent='182 BLS releases';
+}
 const jobsFormat = new Intl.NumberFormat('en-US', {signDisplay:'exceptZero'});
 const format = value => jobsFormat.format(value);
 const action = call => call ? (call.expand ? 'Expand' : 'Hold') : 'Abstain';
@@ -141,8 +157,9 @@ function render() {
   $('calendar').hidden=!selected.dates.length;
   if(selected.dates.length){
     const year=selected.dates[(call?.edition||slot||1)-1].slice(0,4);
-    $('calendar').href='https://www.bls.gov/schedule/'+year+'/home.htm';
-    $('calendar').textContent=year+' BLS calendar';
+    $('calendar').href=year<'2015'?'https://www.bls.gov/bls/news-release/empsit.htm':
+      'https://www.bls.gov/schedule/'+year+'/home.htm';
+    $('calendar').textContent=year<'2015'?'BLS release archive':year+' BLS calendar';
   }
   const trail=releases.map(r=>r.jobs>threshold?'Expand':'Hold');
   const flips=trail.slice(1).filter((s,i)=>s!==trail[i]).length;
@@ -301,6 +318,7 @@ $('download').onclick=()=>{
   const decisions=votes.map(v=>({...v,releaseId:pressIssues[v.scheduled]||null,
     releaseURL:sourceLink(v.month,v.scheduled,v.edition).href}));
   const record={schema:'hindsight.round.v2',decisions};
+  if(extendedCalendar) record.calendar={version:extension.version,extensionSha256:extension.digest};
   a.download='hindsight-'+votes[0].month+'-decisions.json';
   a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
   a.click();
@@ -313,18 +331,27 @@ $('share').onclick=()=>{
     remove:boxes.filter(b=>b.checked).map(b=>b.value).join(','),
     scope:$('scope').value, slot:$('slot').value,cost:$('cost').value
   };
+  if(extendedCalendar) state.calendar='v2';
   if(votes.length) state.vote=votes.map(v=>[v.month,v.edition,v.threshold,v.vote].join(',')).join(';');
   const url=new URL(location.href);
   url.hash=new URLSearchParams(state);
   $('linkBox').hidden=false;
   $('link').value=url.href;
   $('link').select();
-  $('linkNote').textContent=(url.protocol==='file:'?'Use this fragment with a hosted copy. Local file paths work here only. ':
+  const transfer=extendedCalendar?'Copy the query and fragment, starting at ?calendar=v2, to a hosted copy. ':
+    'Use this fragment with a hosted copy. Local file paths work here only. ';
+  $('linkNote').textContent=(url.protocol==='file:'?transfer:
     'Copy the selected address to replay this view. ')+(votes.length?'Includes your saved decisions.':'');
 };
 function restoreView(){
   const params=new URLSearchParams(location.hash.slice(1));
-  if(!params.has('month')) return start('2024-07');
+  if(!params.has('month')) return start(extendedCalendar?'2011-08':'2024-07');
+  // A copied fragment must never silently replay on a different history.
+  if(params.get('calendar')!==(extendedCalendar?'v2':null)){
+    start(extendedCalendar?'2011-08':'2024-07');
+    $('decision').textContent='Calendar mismatch. Use the full replay address, including the calendar version.';
+    return;
+  }
   function check(ok){if(!ok) throw Error('Invalid replay')}
   function threshold(value){
     check(/^-?\d{1,8}$/.test(value)&&Number(value)%1000===0);
@@ -375,7 +402,7 @@ function restoreView(){
     if(row.dates.length) choose(row.month,undefined,at);
     else choose(row.month,Number(at));
   } catch {
-    start('2024-07');
+    start(extendedCalendar?'2011-08':'2024-07');
     $('decision').textContent='Invalid replay link. Starting a fresh vote.';
   }
 }

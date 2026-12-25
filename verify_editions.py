@@ -38,7 +38,7 @@ def extract(html, day):
     # In older layouts the release ID sits between "embargoed" and "until".
     # Remove only the matched identifier, keeping the time and date checks intact.
     text = html.replace(release[0], "", 1) if release else html
-    if not release or not re.search(r"embargoed\s+until.{0,120}8:30 a\.m\..{0,30}"+date_pattern, text, re.I|re.S):
+    if not release or not re.search(r"embargoed\s+until.{0,120}8:30 a\.m\.\s+\(E[DS]?T\).{0,30}"+date_pattern, text, re.I|re.S):
         raise ValueError(f"{day} missing release ID or issue date")
     serial = "USDL-" + "-".join(release.groups())
     table = re.search(r'<table [^>]*id="ces_table10".*?</table>', html, re.S)[0]
