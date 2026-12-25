@@ -175,6 +175,8 @@ function render() {
 }
 function validate() {
   if(!$('threshold').checkValidity() || (selected.dates.length && !$('day').checkValidity())){
+    // A hidden desktop print must not leave a stale mobile quote or citation.
+    for(const id of ['compact','blindDate','stage']) $(id).replaceChildren();
     $('number').textContent='—';
     $('vintage').textContent='Check threshold or date';
     $('decision').textContent='Use a whole thousand and a valid date in the panel.';
@@ -187,7 +189,9 @@ function validate() {
 }
 function score(threshold,removed) {
   const through=$('scope').value==='dated'?$('day').value:null;
-  compareWaiting(payroll,threshold,removed,through,selected.month);
+  // Full-archive totals are retrospective. A selected-month outcome must
+  // stay off the current desk until its third estimate is available.
+  compareWaiting(payroll,threshold,removed,through,slot===3?selected.month:null);
   const vintage=Number($('slot').value);
   const levels=Replay.paired(payroll,threshold,removed,through);
   $('levels').replaceChildren(...levels.map(level=>{
@@ -209,7 +213,7 @@ function score(threshold,removed) {
     button.append(element('strong',months.length),element('span',name),element('span',groupNotes[key]),
       element('span',example?stamp(example)+' →':'No example'));
     button.onclick=()=>{
-      choose(example,3);
+      choose(example,3,through);
       $('play').focus({preventScroll:true});
       $('revision').scrollIntoView({block:'start'});
     };
@@ -262,7 +266,12 @@ function applyDate(){
   render();
 }
 $('day').onchange=applyDate;
-$('month').onchange=()=>choose($('month').value);
+$('month').onchange=()=>{
+  const month=$('month').value;
+  const dated=payroll.find(row=>row.month===month).dates.length>0;
+  const keepDay=!blind && dated && $('scope').value==='dated' && $('day').checkValidity();
+  choose(month,1,keepDay?$('day').value:null);
+};
 $('next').onclick=()=>setSlot(slot%3+1);
 $('threshold').oninput=render;
 for(const node of [...boxes,$('slot'),$('scope'),$('issue'),$('cost')]) node.onchange=render;

@@ -132,7 +132,7 @@ function VintageChart($,stamp,format,selectRelease) {
     const span=Math.max(high-low,100000);
     // A huge custom threshold must not flatten a small monthly series.
     const include=threshold>=low-span*.4&&threshold<=high+span*.4;
-    $('ruleLabel').textContent='Above '+threshold.toLocaleString('en-US')+
+    $('ruleLabel').textContent='Above '+threshold.toLocaleString('en-US')+' jobs'+
       (!include&&values.length?' (off scale)':'');
     const floor=include?Math.min(low,threshold):low;
     const ceil=include?Math.max(high,threshold):high;

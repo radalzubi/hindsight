@@ -28,7 +28,7 @@
       <div id="ballot">
         <strong id="compact" aria-live="polite"></strong>
         <div id="prior" hidden></div>
-        <div class="type" id="stage" tabindex="-1"></div>
+        <div class="type" id="stage" tabindex="-1" aria-describedby="number blindDate"></div>
         <div class="decisions"><button id="expand">Expand hiring</button><button id="hold">Hold steady</button></div>
       </div>
       <div id="saved" hidden>
@@ -44,7 +44,7 @@
       <div class="type">Change in jobs · seasonally adjusted</div>
       <p id="blindDate"></p>
       <div class="dates" id="dates"></div>
-      <label class="line" id="dateRow">Known by <input type="date" id="day" min="2015-01-01" max="2025-03-07" required></label>
+      <label class="line" id="dateRow">Known by <input type="date" id="day" aria-describedby="timing" min="2015-01-01" max="2025-03-07" required></label>
       <small id="timing"></small>
     </section>
   </div>

@@ -89,8 +89,8 @@ function editionTrace(month,dates,releases,threshold,slot,blind) {
     }
     $('editions').append(column);
   }
-  $('locator').textContent=dates.length?'BLS table B · Total nonfarm · '+name:
-    'BLS revisions · '+name+' · seasonally adjusted 1st–3rd columns';
+  $('locator').textContent=dates.length?'BLS table B · Total nonfarm · '+name+' · multiply by 1,000 for jobs':
+    'BLS revisions · '+name+' · seasonally adjusted 1st–3rd columns · multiply by 1,000 for jobs';
 }
 
 // The fixed test window shares the desk's threshold, exclusions and scoring
@@ -108,7 +108,7 @@ function compareWaiting(rows,threshold,removed,through,month){
     'Using past revisions '+(Math.abs(diff)<.001?'tied acting at R1.':
       (diff>0?'added ':'saved ')+Math.abs(diff).toFixed(2)+' loss units compared with acting at R1.'):
     'No complete months remain.';
-  $('waitSample').textContent=cases.length+' of 84 months scored · '+pending+' pending · '+
+  $('waitSample').textContent=(through?'Through '+through:'Full retrospective archive')+' · '+cases.length+' of 84 months scored · '+pending+' pending · '+
     withdrawn+' excluded · '+future+' before R1';
   const waits=cases.filter(c=>c.policy.wait);
   const select=$('deferred');
@@ -126,13 +126,13 @@ function compareWaiting(rows,threshold,removed,through,month){
   if(!item)return;
   const {policy,now,later,target}=item;
   const {help,harm,sample,wait,last}=policy;
-  const gain=sample?((help-harm)*100/sample).toFixed(1)+'%':'unavailable';
+  const gain=sample?((help-harm)*100/sample).toFixed(1)+' percentage points':'unavailable';
   const effect=now===later?'The timing made no difference to agreement.':
     now===target?'Waiting moved the rule away from R3.':'Waiting brought the rule into agreement with R3.';
   const lead=stamp(month)+' · '+(wait?'Wait for R2':'Act at R1');
   $('teaser').textContent=(wait?'Model said wait':'Model said act now')+'. Test the rule →';
   $('waitExample').append(element('strong',lead),
     element('p','At '+format(policy.first)+' jobs, '+help+' of '+sample+' earlier patterns would have helped and '+
-      harm+' would have hurt. Estimated net gain from waiting was '+gain+'. '+(last?'History ends '+last+'. ':'')+
+      harm+' would have hurt. Estimated change in agreement was '+gain+'. '+(last?'History ends '+last+'. ':'')+
       (sample<24?'Fewer than 24 examples force an immediate call. ':'')+effect));
 }

@@ -14,7 +14,7 @@ In **Policy backtest**, select **All 550 months** to inspect all first-to-third 
 
 The three columns show successive estimates for one month. The dashed line is your threshold. Distances from it share one linear scale within the current view. A missing edition breaks the line. The printed difference compares adjacent surviving editions only when both were present. Links labeled with release IDs open the [actual issue](EXTERNAL.md#independent-release-check) at BLS Summary table B. Look for the Total nonfarm row and the chart’s observation month in the column headings. Earlier observations link to the corresponding year in the revisions table. The link for a report in a frozen decision stays in the exported JSON after withdrawal.
 
-Select **Test the rule** below the chart to inspect an [experiment using earlier revisions](#can-we-tell-when-to-wait). Change the delay cost or choose a month under **Inspect a wait** to see the rule's failures as well as agreements. The cost travels with a shared link. Links made before this experiment load with 0.05.
+Once all three estimates are admitted for a month in the 2018–2024 test, select **Test the rule** below the chart to inspect an [experiment using earlier revisions](#can-we-tell-when-to-wait). Change the delay cost or choose a month under **Inspect a wait** to see the rule's failures as well as agreements. The cost travels with a shared link. Links made before this experiment load with 0.05.
 
 ### Watch earlier months change
 
@@ -31,6 +31,8 @@ With the August 2024 ballot locked at +142,000 and a threshold of 100,000, watch
 | 2024-11-01 | +144,000 | +78,000 | +223,000 | +12,000 |
 
 The November issue revises August by −81,000 from R2. The cumulative change from R1 is −64,000. Withdraw November 1 and all three affected readings revert. The ballot remains a historical annotation even if you rewind the chart or withdraw its source. Its value never enters the current policy calculation or plot scale.
+
+In **Calendar through cutoff**, changing to another dated observation or inspecting a group keeps the same knowledge date. A later observation may have no eligible report. The explicit release controls and reversal selector change the date. The selected-month waiting verdict is hidden until R3 is available, even when the separate backtest uses the full retrospective archive. The BLS tables and chart axes express changes in thousands of jobs. The policy, edition values and threshold use jobs.
 
 The [frame builder](lab/replay.js) applies one calendar cutoff across eight neighboring dated observations. The [renderer](lab/vintage.js) receives only admitted readings for the plot. Forward steps animate when scales match. Rewinds replace the plot immediately so later values do not linger in a transition. Reduced motion disables interpolation. Playback requires a user action and stops when the tab is hidden. The backtest below the chart retains its own explicit choice of full retrospective archive or calendar cutoff.
 
@@ -113,7 +115,7 @@ The [waiting policy](lab/wait.js) is a deliberately fallible walk-forward experi
 
 For each eligible historical triple `(a,b,c)`, imagine that its revision pattern recurs on today's first estimate `x`. Compare the hiring rule on `x`, `x + (b − a)` and `x + (c − a)`. Count how often waiting would remove a disagreement with R3 and how often it would introduce one. Defer to the actual R2 only if the historical net fraction exceeds the chosen delay cost. Act at R1 on ties or with fewer than 24 complete examples. Cost is measured in units of one disagreement. It is a scenario assumption without a dollar interpretation.
 
-At 100,000 jobs on August 2, 2024, 25 of 112 historical patterns would have helped and 6 would have hurt. The estimated net advantage of waiting was 19/112, or 17%. At a cost of 0.05 the rule waited. In July's actual sequence R1 and R3 both said expand, while R2 said hold. That wait increased loss by 1.05.
+At 100,000 jobs on August 2, 2024, 25 of 112 historical patterns would have helped and 6 would have hurt. The estimated change in agreement was 19/112, or 17 percentage points. At a cost of 0.05 the rule waited. In July's actual sequence R1 and R3 both said expand, while R2 said hold. That wait increased loss by 1.05.
 
 | Delay cost | R1 loss | R2 loss | Adaptive loss | Adaptive waits | Adaptive disagreements |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -125,3 +127,8 @@ At 100,000 jobs on August 2, 2024, 25 of 112 historical patterns would have help
 All policies are scored on the same complete triples. Loss is the number of disagreements with R3 plus the number of waits times cost. Changing the threshold or removing an issue reruns history. The selected scoring cutoff excludes incomplete targets. Missing releases can therefore change the evaluated sample. The 550-month archive comparison includes decades outside this dated evaluation. The apparent improvement from waiting there does not transfer to this shorter test. There are few reversals and successive months share releases. The historical fraction assumes revision patterns transfer over time, including across the pandemic. It is a diagnostic, not a calibrated probability of hiring success.
 
 Run `node waiting.test.cjs` for an independent calculation from press-release rows in threshold-margin space, 20 combinations of cutoff and cost, tests that mutate or block future evidence, and July's before/after decision.
+
+
+### Audit the browser cutoff
+
+Run `CHROME_BIN=/usr/bin/chromium node review_lab.cjs` with Playwright installed and adjust the browser path to suit your machine. The [offline cross-check](review_lab.cjs) compares 360 generated issue links, source IDs and job values to the press CSV. It traps future reads during both blind decisions and when changing observations under a fixed cutoff. It also checks rewinds, stale mobile source labels and the difference between a change in agreement and relative growth. Previously pinned votes survive rewinds as historical annotations. Selecting full archive intentionally shows future scores separately.
