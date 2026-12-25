@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const {admit,decide,backtest,byDate} = require('./lab/replay.js');
+const {admit,decide,backtest,byDate,commit,paired} = require('./lab/replay.js');
 const rows = require('node:vm').runInNewContext(
   require('node:fs').readFileSync(__dirname+'/lab/panel.js','utf8')+'\npayroll');
 const at = (month) => rows.find(r=>r.month===month);
@@ -47,6 +47,36 @@ for(const row of rows){
   }
 }
 assert.equal(boundaries,360);
+const levels=paired(rows,100000);
+assert.equal(levels[1].first,42);
+for(const {threshold,first,second,scored} of levels) {
+  assert.equal(scored,550);
+  assert.equal(first,550-score(backtest(rows,threshold,1),'same'));
+  assert.equal(second,550-score(backtest(rows,threshold,2),'same'));
+}
+assert.equal(paired(rows,100000,['ces'])[1].scored,0);
+assert.equal(paired(rows,100000,[2])[1].second,42);
+assert.equal(paired(rows,100000,[],'2024-09-06')[1].scored,114);
+assert.equal(score(backtest(rows,100000,1,['2024-11-01']),'pending'),1);
+assert.equal(score(backtest(rows,100000,1,['2024-11-01']),'abstain'),1);
+assert.equal(admit(at('2024-09'),{slot:2},['2024-11-01']).length,1);
+assert.throws(()=>commit(aug,100000,3,'hold'));
+assert.throws(()=>commit(aug,100000,1,'maybe'));
+for(const row of rows) {
+  for(const edition of [1,2]) {
+    const mutated={...row,values:row.values.map((value,i)=>i>=edition?999999999-value:value)};
+    const record=commit(row,100000,edition,'hold');
+    assert.ok(Object.isFrozen(record));
+    assert.deepEqual(commit(mutated,100000,edition,'hold'),record);
+    const run=r=>backtest([r],100000,edition)[0];
+    assert.deepEqual(run(row).call,run(mutated).call);
+    if(row.dates.length){
+      const asOf=r=>backtest([r],100000,edition,[],row.dates[edition-1]);
+      assert.deepEqual(asOf(row),asOf(mutated));
+    }
+  }
+}
+console.log(levels);
 const runs=100;
 const bench=performance.now();
 for(let i=0;i<runs;i++) backtest(rows,100000);
