@@ -72,7 +72,7 @@ function reveal(key) {
   $('play').focus({preventScroll:true});
   $('revision').scrollIntoView({block:'start'});
 }
-function choose(month, edition=1) {
+function choose(month, edition=1, asOf=null) {
   selected=payroll.find(row=>row.month===month);
   $('month').value=month;
   $('row').href='https://github.com/radalzubi/hindsight/blob/main/examples/bls-revisions.csv?plain=1#L'+(payroll.indexOf(selected)+2);
@@ -89,7 +89,12 @@ function choose(month, edition=1) {
     return button;
   });
   $('dates').replaceChildren(...controls);
-  setSlot(edition);
+  // Restore the actual cutoff in a single render. Even one intermediate
+  // render at R1 would read a later release for a pre-publication link.
+  if(asOf!==null) {
+    $('day').value=asOf;
+    applyDate();
+  } else setSlot(edition);
 }
 function setSlot(n) {
   slot=n;
@@ -248,10 +253,11 @@ function renderLedger(){
   $('rows').replaceChildren(ledger);
 }
 $('ledger').ontoggle=renderLedger;
-$('day').onchange=()=>{
+function applyDate(){
   slot=selected.dates.filter(day=>day<=$('day').value).length;
   render();
-};
+}
+$('day').onchange=applyDate;
 $('month').onchange=()=>choose($('month').value);
 $('next').onclick=()=>setSlot(slot%3+1);
 $('threshold').oninput=render;
@@ -281,7 +287,7 @@ $('download').onclick=()=>{
 $('share').onclick=()=>{
   const state={
     month:selected.month, at:selected.dates.length?$('day').value:slot,
-    threshold:$('threshold').value, issue:$('issue').value,
+    threshold:$('threshold').valueAsNumber, issue:$('issue').value,
     remove:boxes.filter(b=>b.checked).map(b=>b.value).join(','),
     scope:$('scope').value, slot:$('slot').value
   };
@@ -341,11 +347,8 @@ function restoreView(){
     $('slot').value=params.get('slot');
     $('scope').value=params.get('scope');
     mode();
-    choose(row.month,row.dates.length?1:Number(at));
-    if(row.dates.length) {
-      $('day').value=at;
-      $('day').onchange();
-    }
+    if(row.dates.length) choose(row.month,undefined,at);
+    else choose(row.month,Number(at));
   } catch {
     start('2024-07');
     $('decision').textContent='Invalid replay link. Starting a fresh vote.';

@@ -83,9 +83,14 @@ const Replay = (() => {
       }
       const visible=admit(row,{slot:3},withdrawn);
       if(visible.length!==3){withdrawnCount++;continue}
-      const [a,b,c]=visible.map(r=>r.jobs>threshold);
-      const key=a===c ? (b===c?'both':'hurt') : (b===c?'helped':'neither');
-      groups[key].push(row.month);
+      const [initial,revised,third]=visible.map(r=>r.jobs>threshold);
+      const initialMatches=initial===third;
+      const revisedMatches=revised===third;
+      // "Helped" and "hurt" refer only to agreement with R3.
+      if(initialMatches && revisedMatches) groups.both.push(row.month);
+      else if(initialMatches) groups.hurt.push(row.month);
+      else if(revisedMatches) groups.helped.push(row.month);
+      else groups.neither.push(row.month);
     }
     const scored=Object.values(groups).reduce((n,g)=>n+g.length,0);
     const first=groups.helped.length+groups.neither.length;

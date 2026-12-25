@@ -145,6 +145,32 @@ const {resolve}=require('node:path');
     await page.fill('#day','2024-09-05');
     assert.match(await readings(aug),/No eligible estimate/);
     await value('Unknown');
+    if(width===1440){
+      // A dated link must never read the first report before its day.
+      await page.selectOption('#scope','dated');
+      await page.fill('#threshold','1e5');
+      await page.click('#share');
+      const replay=await page.inputValue('#link');
+      assert.equal(new URLSearchParams(new URL(replay).hash.slice(1)).get('threshold'),'100000');
+      const reads=await page.evaluate(url=>{
+        const row=payroll.find(r=>r.month==='2024-08');
+        const original=row.values;
+        let accesses=0;
+        row.values=new Proxy(original,{get(values,key){accesses++;return values[key]}});
+        try{
+          history.replaceState({},'',url);
+          restoreView();
+          return accesses;
+        }finally{
+          row.values=original;
+        }
+      },replay);
+      assert.equal(reads,0);
+      await value('Unknown');
+      assert.equal(await page.inputValue('#day'),'2024-09-05');
+      assert.equal(await page.inputValue('#scope'),'dated');
+      assert.equal(await page.textContent('#pinned'),pin);
+    }
     await page.tap('#next');
     await value('+142,000');
     await page.selectOption('#scope','full');

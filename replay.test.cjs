@@ -191,3 +191,5 @@ for(const edition of [1,2]) {
   assert.equal(lock(edition===1?[]:firstLock,guarded,100000,'hold').length,edition);
   assert.equal(partition([guarded],100000,[],july.dates[edition-1]).pending,1);
 }
+
+require('./reference.test.cjs');
