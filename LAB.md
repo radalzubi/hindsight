@@ -100,3 +100,22 @@ node bench_lab.cjs
 ```
 
 The nearest threshold control changes only the policy cutoff. For a strict comparison it rounds the admitted value up to the next grid point (including equality) to hold, or moves one grid step below that point to expand. The test checks both sides of each boundary across all available releases.
+
+## Can we tell when to wait?
+
+The [waiting policy](lab/wait.js) is a deliberately fallible walk-forward experiment. It uses only dated observations. January 2015 through December 2017 supply initial history. Each of the 84 months in 2018–2024 gets a fresh decision at R1. No past example enters the decision unless its third estimate was published **strictly before** today's issue. This excludes revisions released in the same batch. The policy can learn from earlier evaluation months as their R3 arrives. The study is retrospective and was designed with knowledge of July 2024. No prospective validation is claimed.
+
+For each eligible historical triple `(a,b,c)`, imagine that its revision pattern recurs on today's first estimate `x`. Compare the hiring rule on `x`, `x + (b − a)` and `x + (c − a)`. Count how often waiting would remove a disagreement with R3 and how often it would introduce one. Defer to the actual R2 only if the historical net fraction exceeds the chosen delay cost. Act at R1 on ties or with fewer than 24 complete examples. Cost is measured in units of one disagreement. It is a scenario assumption without a dollar interpretation.
+
+At 100,000 jobs on August 2, 2024, 25 of 112 historical patterns would have helped and 6 would have hurt. The estimated net advantage of waiting was 19/112, or 17%. At a cost of 0.05 the rule waited. In July's actual sequence R1 and R3 both said expand, while R2 said hold. That wait increased loss by 1.05.
+
+| Delay cost | R1 loss | R2 loss | Adaptive loss | Adaptive waits | Adaptive disagreements |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 2 | 2 | 2 | 33 | 2 |
+| 0.05 | 2 | 6.20 | 3.25 | 5 | 3 |
+| 0.10 | 2 | 10.40 | 3.20 | 2 | 3 |
+| 0.25 | 2 | 23.00 | 2.25 | 1 | 2 |
+
+All policies are scored on the same complete triples. Loss is the number of disagreements with R3 plus the number of waits times cost. Changing the threshold or removing an issue reruns history. The selected scoring cutoff excludes incomplete targets. Missing releases can therefore change the evaluated sample. The 550-month archive comparison includes decades outside this dated evaluation. The apparent improvement from waiting there does not transfer to this shorter test. There are few reversals and successive months share releases. The historical fraction assumes revision patterns transfer over time, including across the pandemic. It is a diagnostic, not a calibrated probability of hiring success.
+
+Run `node waiting.test.cjs` for an independent calculation from press-release rows in threshold-margin space, 20 combinations of cutoff and cost, tests that mutate or block future evidence, and July's before/after decision.

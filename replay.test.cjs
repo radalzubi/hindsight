@@ -193,3 +193,4 @@ for(const edition of [1,2]) {
 }
 
 require('./reference.test.cjs');
+require('./waiting.test.cjs');
