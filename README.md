@@ -1,10 +1,12 @@
 # Hindsight
 
-**[Make the hiring decision](https://radalzubi.github.io/radalzubi/hindsight/index.html)** · [All six experiments](https://radalzubi.github.io/radalzubi/)
+**[Read the July example](https://radalzubi.github.io/radalzubi/hindsight/index.html)** · [All six experiments](https://radalzubi.github.io/radalzubi/)
 
-A hiring team has to decide when the first jobs report comes out. Later revisions can make a reasonable decision look wrong.
+A hiring team expands when the monthly U.S. jobs gain exceeds 100,000. The Bureau of Labor Statistics estimated a gain of **114,000 jobs** for July 2024 on August 2. In this exercise, the team locks its decision to expand. September’s estimate for July fell to 89,000. October’s rose to 144,000. The recommendation changed twice.
 
-On August 2, 2024, the U.S. Bureau of Labor Statistics reported 114,000 new jobs for July. In this exercise, your team expands hiring above 100,000. Lock your decision, then decide again after the revision. Both choices stay with the dates and estimates you used.
+Hindsight keeps the month measured separate from the publication date. Its [as-of join](lab/replay.js#L9-L45) uses only reports available by the decision date. [Remove September’s report](replay.test.cjs#L198-L206) and the September 6 decision still uses August’s figure. A missing third report leaves the comparison pending. Even the third report is an estimate.
+
+[Replay July one report at a time](https://radalzubi.github.io/radalzubi/hindsight/index.html?replay=1) or [try August 2011 without seeing the revisions](https://radalzubi.github.io/radalzubi/hindsight/index.html?calendar=v2).
 
 <details>
 <summary>Check the reports, run the tests or replay offline</summary>

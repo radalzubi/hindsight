@@ -18,12 +18,30 @@ const probes=facts.filter(row=>row.month==='2024-07');
       page.setDefaultTimeout(5000);
       const errors=[];
       page.on('pageerror',e=>errors.push(e.message));
-      await page.route('https://offline.test/*',route=>{
+      const local=route=>{
         const name=new URL(route.request().url()).pathname.slice(1);
         return /^[a-z]+\.(js|html|css)$/.test(name)?
           route.fulfill({path:resolve('lab',name)}):route.fulfill({status:204});
-      });
-      await page.goto('https://offline.test/index.html');
+      };
+      // Read the static article without the app. Use the press CSV as the oracle.
+      const article=await browser.newPage({offline:true,javaScriptEnabled:false,viewport:{width,height:900}});
+      await article.route('https://offline.test/*',local);
+      await article.goto('https://offline.test/index.html');
+      assert.ok(await article.isVisible('#caseStudy'));
+      assert.ok(await article.isHidden('#desk'));
+      assert.ok(await article.isHidden('#openReplay'));
+      assert.equal(await article.evaluate(()=>document.documentElement.scrollWidth),width);
+      assert.deepEqual(await article.locator('#julyTrace a').evaluateAll(nodes=>nodes.map(a=>a.href)),probes.map(r=>r.url));
+      assert.deepEqual(await article.locator('#julyTrace b').allTextContents(),
+        probes.map(r=>'+'+r.value.toLocaleString('en-US')));
+      assert.match(await article.innerText('.locked'),/August 2 · Expand hiring/);
+      const source=readFileSync('lab/replay.js','utf8').split('\n')[16];
+      const spaces=str=>str.trim().replace(/\s+/g,' ');
+      assert.equal(spaces(await article.innerText('.excerpt code')),spaces(source));
+      if(process.env.CAPTURE) await article.screenshot({path:'dist/noscript-'+width+'.png',fullPage:true});
+      await article.close();
+      await page.route('https://offline.test/*',local);
+      await page.goto('https://offline.test/index.html?replay=1');
       const text=q=>page.textContent(q);
       const activate=q=>width<700?page.tap(q):page.press(q,'Enter');
       // Check every link the browser constructs against the archived source rows.

@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hindsight · Hiring on the first jobs report</title>
 <link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="study.css">
+<script>
+  // Hide the worked answer before the first paint on direct exercise links.
+  function directReplay() {
+    const query=new URLSearchParams(location.search);
+    return query.has('replay') || query.get('calendar')==='v2' ||
+      new URLSearchParams(location.hash.slice(1)).has('month');
+  }
+  document.documentElement.classList.add('interactive');
+  if(directReplay()) document.documentElement.classList.add('direct');
+</script>
 <script defer src="panel.js"></script>
 <script defer src="replay.js"></script>
 <script defer src="editions.js"></script>
@@ -15,12 +27,71 @@
 <script defer src="desk.js"></script>
 </head>
 <body>
-<header>
-  <a href="https://radalzubi.github.io/radalzubi/">All labs</a>
-  <strong><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M2 20Q20 -6 38 20Q20 46 2 20Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="7"/></svg>Hindsight</strong>
-  <nav aria-label="Experiments"><button id="explore">Skip to reports</button> <a href="casebook.html">Memo and L train</a></nav>
-</header>
+<header class="byline"><a href="https://radalzubi.github.io/radalzubi/">Rad AlZubi</a><span>Engineering / 02</span></header>
 <main>
+<p class="loading" role="status">Loading the replay…</p>
+<article id="caseStudy">
+  <div class="eyeline">Hindsight / U.S. jobs reports</div>
+  <h1>What the hiring team knew in August</h1>
+  <p class="lead">September’s jobs report can make an August hiring decision look wrong. Hindsight reconstructs the evidence available on the day the team decided.</p>
+
+  <figure id="julyTrace">
+    <figcaption>July 2024 · U.S. nonfarm jobs added, seasonally adjusted</figcaption>
+    <p>In this example, the team expands hiring above 100,000 new jobs and holds steady otherwise.</p>
+    <div class="issues">
+      <div><a href="https://www.bls.gov/news.release/archives/empsit_08022024.htm#ces_table10">Aug 2</a><b>+114,000</b>Expand</div>
+      <div><a href="https://www.bls.gov/news.release/archives/empsit_09062024.htm#ces_table10">Sep 6</a><b>+89,000</b>Hold</div>
+      <div><a href="https://www.bls.gov/news.release/archives/empsit_10042024.htm#ces_table10">Oct 4</a><b>+144,000</b>Expand</div>
+    </div>
+    <div class="slope" aria-hidden="true">
+      <svg viewBox="0 0 600 80" preserveAspectRatio="none">
+        <path d="M0 50H600" stroke-dasharray="5 4" stroke="currentColor" vector-effect="non-scaling-stroke"/>
+        <path d="M100 36L300 61L500 6" stroke="#00685f" stroke-width="2.5" fill="none" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <i></i><i></i><i></i><span>100k</span>
+    </div>
+    <p class="locked"><strong>Locked August 2 · Expand hiring.</strong> The first estimate cleared the cutoff by 14,000 jobs. The recommendation changed twice, but the team’s original decision stays attached to +114,000.</p>
+  </figure>
+  <section class="explanation">
+    <div>
+      <h2>Keep two dates</h2>
+      <p>July is the month measured. August 2 is when the first estimate became public. Hindsight matches each month to the latest available report published on or before the decision date. This is an <strong>as-of join</strong>.</p>
+      <p>If the September report is missing on September 6, July still reads +114,000. Pulling in October’s +144,000 would leak future data. Before August 2, July has no estimate. A missing report doesn’t mean zero growth.</p>
+    </div>
+    <div>
+      <h2>When waiting helps</h2>
+      <p>Across 550 months, the first recommendation differed from the third in 42 months. Waiting one report reduced that count to 29. It resolved 25 disagreements and introduced 12, including July 2024.</p>
+      <p>A missing third report leaves the comparison pending. Even when available, the third report is still an estimate. These counts cannot tell us whether hiring paid off.</p>
+    </div>
+  </section>
+  <section class="excerpt" aria-label="Demo code">
+    <a href="https://github.com/radalzubi/hindsight/blob/254fb52dc24589011ef1f2f25f6554160bb08d0a/lab/replay.js#L17">Demo code · replay.js, line 17</a>
+    <pre><code>if (cutoff.day !== undefined
+    ? row.dates[i] &gt; cutoff.day
+    : i &gt;= cutoff.slot) break;</code></pre>
+    <p>The loop stops before it reads a later estimate. It compares dates when available and report order otherwise. Without this check, September’s revision could enter the August decision.</p>
+  </section>
+  <nav class="references" aria-label="Check the analysis">
+    <a href="https://github.com/radalzubi/hindsight/blob/254fb52dc24589011ef1f2f25f6554160bb08d0a/lab/replay.js#L9-L45">As-of join and scoring</a>
+    <a href="https://github.com/radalzubi/hindsight/blob/254fb52dc24589011ef1f2f25f6554160bb08d0a/replay.test.cjs#L30-L49">Test for future reads</a>
+    <a href="https://github.com/radalzubi/hindsight/blob/254fb52dc24589011ef1f2f25f6554160bb08d0a/replay.test.cjs#L142-L159">July lock test</a>
+    <a href="https://github.com/radalzubi/hindsight/blob/254fb52dc24589011ef1f2f25f6554160bb08d0a/EXTERNAL.md#independent-release-check">BLS sources</a>
+  </nav>
+  <nav class="experiments" aria-label="Run an experiment">
+    <a id="openReplay" href="index.html?replay=1">Replay July one report at a time</a>
+    <a href="index.html?calendar=v2">Try August 2011 without seeing the revisions</a>
+    <a href="casebook.html">Original memo and L train</a>
+  </nav>
+  <noscript><p>Enable JavaScript to run the replays. The dates above link to the original Bureau of Labor Statistics reports.</p></noscript>
+  <a class="following" href="https://radalzubi.github.io/radalzubi/imprint/index.html">Next · Imprint</a>
+</article>
+<div id="desk" hidden>
+  <nav class="deskNav" aria-label="Replay navigation">
+    <a href="index.html">Worked example</a>
+    <a href="casebook.html">Memo and rail</a>
+    <a id="reset" href="index.html?replay=1">Reset replay</a>
+    <button id="explore">Skip to reports</button>
+  </nav>
   <div class="intro">
     <div>
       <div class="type" id="runTitle">U.S. jobs report · Exercise</div>
@@ -195,6 +266,7 @@
     <nav aria-label="Implementation"><a href="https://github.com/radalzubi/hindsight/blob/main/examples/bls-revisions.csv">Payroll data (CSV)</a><a href="https://github.com/radalzubi/hindsight/blob/main/EXTERNAL.md">Data notes</a><a href="https://github.com/radalzubi/hindsight/blob/main/lab/replay.js">Rule</a><a href="https://github.com/radalzubi/hindsight/blob/main/replay.test.cjs">Failure tests</a><a href="https://github.com/radalzubi/hindsight/blob/main/LAB.md">Reproduce</a></nav>
     </details>
   </footer>
+</div>
 </main>
 </body>
 </html>

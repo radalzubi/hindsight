@@ -1,0 +1,59 @@
+:root{--lime:#aff0e4;--red:var(--rust)}
+.loading,.direct #caseStudy,html:not(.interactive) .experiments{display:none}
+.direct main:has(#desk[hidden]) .loading{display:block}
+#caseStudy{padding:32px 0}
+#caseStudy .lead{font:normal clamp(19px,2.2vw,22px)/1.45 var(--serif);max-width:74ch;margin:12px 0 22px}
+#julyTrace{margin:0;padding:16px 0 0;border-top:1px solid var(--ink)}
+#julyTrace figcaption{font:600 14px/1.45 var(--mono);color:var(--muted)}
+#julyTrace p{max-width:none;margin:6px 0 14px}
+.issues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;color:var(--teal);font-weight:600}
+.issues div:nth-child(2){color:var(--rust)}
+.issues b{display:block;font:normal clamp(20px,4.1vw,42px)/1.18 var(--serif);letter-spacing:-.025em}
+.issues a{display:inline-block;padding:6px 0;color:var(--ink);font:14px var(--mono)}
+.slope{position:relative;height:clamp(85px,10vw,116px);margin:8px 0;color:var(--muted)}
+.slope svg{width:100%;height:100%}
+.slope i{position:absolute;width:13px;height:13px;background:var(--teal);border:2px solid var(--paper);border-radius:50%;transform:translate(-50%,-50%);top:45%;left:calc(100%/6)}
+.slope i:nth-of-type(2){top:76.25%;left:50%;background:var(--rust)}
+.slope i:last-of-type{top:7.5%;left:calc(500%/6)}
+.slope span{position:absolute;left:0;top:62.5%;background:var(--paper);padding-right:4px;font:13px var(--mono);transform:translateY(-50%)}
+.locked{background:var(--wash);padding:12px 16px;border-left:3px solid var(--teal)}
+.explanation{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.explanation h2{margin:12px 0}
+.explanation p{margin:8px 0 16px}
+.references,.experiments,.deskNav{font-size:15px;padding:14px 0;gap:12px 24px;border-top:1px solid var(--rule)}
+.deskNav{border:0;border-bottom:1px solid var(--rule)}
+.deskNav button{margin-left:auto}
+.experiments{font-weight:600}
+.following{display:block;text-align:right;margin-top:12px;font-size:15px}
+#desk .print a{color:var(--lime)}
+#desk .print small{color:#deeceb}
+#desk .print #number,#desk #editions strong{font-weight:400}
+#desk .print #number{font-size:clamp(38px,5vw,58px)}
+#desk #revision h2{font-size:clamp(26px,3vw,32px)}
+#desk button,#desk input,#desk select{border-radius:2px}
+#desk #expand:not(:hover),#desk #play{background:var(--teal);color:white}
+#desk #play:hover{background:var(--ink)}
+#desk .type{color:var(--teal)}
+#desk .print .type{color:var(--paper)}
+#desk #groups button:hover strong{color:var(--paper)}
+@media(max-width:780px){
+  #caseStudy{padding:20px 0}
+  .explanation{display:block}
+  .issues a{padding:12px 0}
+  .references,.experiments,.deskNav{gap:8px 15px;font-size:14px}
+  .deskNav{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+  .deskNav button{margin-left:0}
+  .locked{padding:9px 12px}
+}
+@media print{.experiments,.following,.deskNav{display:none}#julyTrace{break-inside:avoid}#caseStudy{padding:12px 0}}
+
+.excerpt{border-top:1px solid var(--rule);display:grid;grid-template-columns:40% 1fr;column-gap:5%;padding:14px 0 18px}
+.excerpt a{font:14px/1.5 var(--mono)}
+.excerpt pre{margin:8px 0 0}
+.excerpt code{font:15px/1.6 var(--mono)}
+.excerpt p{grid-column:2;grid-row:1/3;margin:auto 0}
+@media(max-width:780px){
+  .excerpt{display:block}
+  .excerpt pre{margin:10px 0}
+  .excerpt code{font-size:14px}
+}

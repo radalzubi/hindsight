@@ -151,12 +151,12 @@ function VintageChart($,stamp,format,selectRelease) {
       !motion.matches && last.top===top && last.bottom===bottom;
     svg.replaceChildren();
     svg.setAttribute('viewBox','0 0 '+width+' '+h);
-    shape('rect',{x:x(active)-spacing*.45,y:4,width:spacing*.9,height:h-6,fill:'#e3f2bf'});
+    shape('rect',{x:x(active)-spacing*.45,y:4,width:spacing*.9,height:h-6,fill:'#e8f1ed'});
     if(!values.length){
       shape('text',{x:width/2,y:h/2,'text-anchor':'middle'},'No reports available');
     }
     for(let value=bottom;values.length&&value<=top;value+=step) {
-      shape('line',{x1:left,x2:width,y1:y(value),y2:y(value),stroke:value===0?'#8a9d91':'#d3d9c9'});
+      shape('line',{x1:left,x2:width,y1:y(value),y2:y(value),stroke:value===0?'#8a9d91':'#cbd4d4'});
       shape('text',{x:left-8,y:y(value)+4,'text-anchor':'end'},value/1000);
     }
     if(include&&values.length) {
@@ -177,7 +177,7 @@ function VintageChart($,stamp,format,selectRelease) {
     for(const key of ['initial','current']) {
       const path=positions.map((p,i)=>p[key]===undefined?'':(
         (positions[i-1]?.[key]===undefined?'M':'L')+p.x+' '+p[key])).join(' ');
-      const node=shape('path',{d:path,fill:'none',stroke:key==='initial'?'#657d71':'#103a30',
+      const node=shape('path',{d:path,fill:'none',stroke:key==='initial'?'#485e69':'#00685f',
         'stroke-width':key==='initial'?2:3,'stroke-dasharray':key==='initial'?'2 5':'none',
         'stroke-linecap':'round','stroke-linejoin':'round'});
       if(animate&&key==='current'&&path) {
@@ -190,13 +190,13 @@ function VintageChart($,stamp,format,selectRelease) {
     if(!keep) controls.replaceChildren();
     for(const [i,p] of positions.entries()) {
       const point=frame[i], current=p.current;
-      if(p.initial!==undefined) shape('circle',{cx:p.x,cy:p.initial,r:5,stroke:'#54695f',fill:'#f8f5ea','stroke-width':2});
+      if(p.initial!==undefined) shape('circle',{cx:p.x,cy:p.initial,r:5,stroke:'#54695f',fill:'#faf9f6','stroke-width':2});
       if(current===undefined&&values.length){
         shape('text',{x:p.x,y:h-55,'text-anchor':'middle'},point.missing?'×':'—');
       }
       if(current!==undefined) {
-        const dot=shape('circle',{cx:p.x,cy:current,r:active===i?7:5,stroke:'#103a30',
-          fill:active===i?'#d5f58a':'#103a30','stroke-width':3});
+        const dot=shape('circle',{cx:p.x,cy:current,r:active===i?7:5,stroke:'#00685f',
+          fill:active===i?'#9ddacf':'#00685f','stroke-width':3});
         if(animate) {
           const dy=(last.positions[i].current??current)-current;
           dot.animate([{transform:'translateY('+dy+'px)'},{transform:'translateY(0)'}],

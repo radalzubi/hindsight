@@ -1,6 +1,8 @@
 # The payroll replay
 
-Open [lab/index.html](lab/index.html) from a checkout. Keep its sibling files together. No server or network connection is required. The [original evidence desk](lab/casebook.html) retains all 39 fixed comparisons, including the L train history. Click the Hindsight wordmark there to return to the replay.
+Open [lab/index.html](lab/index.html) from a checkout. Keep its sibling files together. No server or network connection is required. The [original evidence desk](lab/casebook.html) retains all 39 fixed comparisons, including the L train history. Click the Hindsight wordmark there to return to the worked example.
+
+The July article works with JavaScript disabled. To run the interactive exercise, choose **Replay July one report at a time** or open `index.html?replay=1`. The alternate calendar opens at `index.html?calendar=v2`. Both direct paths skip the worked answer, as do existing links with a saved month. **Reset replay** returns to that calendar’s starting month and default cutoff. The prior article shows all three July estimates, so use the August 2011 link for a fresh example.
 
 The examples below use calendar v1 unless explicitly labeled. [Calendar v2](#five-more-years-of-history) adds earlier dates without changing the 550 monthly triples.
 
@@ -133,7 +135,7 @@ Run `node waiting.test.cjs` for an independent calculation from press-release ro
 
 ### Audit the browser cutoff
 
-Run `CHROME_BIN=/usr/bin/chromium node review_lab.cjs` with Playwright installed and adjust the browser path to suit your machine. The [offline cross-check](review_lab.cjs) compares 360 generated issue links, source IDs and job values to the press CSV. It traps future reads during both blind decisions and when changing observations under a fixed cutoff. It also checks rewinds, stale mobile source labels and the difference between a change in agreement and relative growth. Previously pinned votes survive rewinds as historical annotations. Selecting full archive intentionally shows future scores separately.
+Run `CHROME_BIN=/usr/bin/chromium node review_lab.cjs` with Playwright installed and adjust the browser path to suit your machine. The [offline cross-check](review_lab.cjs) verifies the three July estimates and their BLS links with JavaScript disabled. It then compares 360 generated issue links, source IDs and job values to the press CSV. It traps future reads during both blind decisions and when changing observations under a fixed cutoff. It also checks rewinds, stale mobile source labels and the difference between a change in agreement and relative growth. Previously pinned votes survive rewinds as historical annotations. Selecting full archive intentionally shows future scores separately.
 
 ## Five more years of history
 

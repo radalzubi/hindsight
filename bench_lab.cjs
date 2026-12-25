@@ -13,7 +13,7 @@ const folder=process.argv[2]||resolve(__dirname,'lab');
     });
     const loads=[],edits=[];
     for(let i=0;i<7;i++){
-      await page.goto('https://offline.test/index.html');
+      await page.goto('https://offline.test/index.html?replay=1');
       const metrics=await page.evaluate(()=>{
         const started=performance.now();
         document.querySelector('#expand').click();

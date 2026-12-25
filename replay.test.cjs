@@ -194,3 +194,13 @@ for(const edition of [1,2]) {
 
 require('./reference.test.cjs');
 require('./waiting.test.cjs');
+
+// Worked example. A missing September publication cannot make October visible.
+const absentSeptember={...july,values:new Proxy(july.values,{get(target,key){
+  if(Number(key)>0) throw Error('Read a missing or future release');
+  return target[key];
+}})};
+const snapshot=day=>decide(admit(absentSeptember,byDate(day),['2024-09-06']),100000);
+assert.equal(snapshot('2024-08-01'),null);
+assert.deepEqual(snapshot('2024-09-06'),{edition:1,jobs:114000,expand:true});
+assert.equal(backtest([july],100000,1,['2024-10-04'],'2024-10-04')[0].outcome,'pending');

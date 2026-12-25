@@ -10,7 +10,8 @@ if(extendedCalendar) {
   Object.assign(pressIssues,extension.issues);
   $('day').min='2010-01-01';
   $('calendarNote').textContent='Report dates cover 180 months from 2010 through 2024.';
-  $('changeCalendar').href='index.html';
+  $('changeCalendar').href='index.html?replay=1';
+  $('reset').href='index.html?calendar=v2';
   $('changeCalendar').textContent='Use dates from 2015 and try July 2024';
   $('archiveCount').href='https://github.com/radalzubi/hindsight/blob/main/EXTERNAL.md#calendar-v2';
   $('archiveCount').textContent='182 BLS releases';
@@ -419,5 +420,17 @@ function restoreView(){
   }
 }
 $('teaser').onclick=()=>{ $('walk').open=true; };
-restoreView();
-window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#month=')) restoreView()});
+function enterReplay(){
+  $('caseStudy').hidden=true;
+  $('desk').hidden=false;
+  restoreView();
+}
+if(directReplay()) enterReplay();
+window.addEventListener('hashchange',()=>{
+  if(new URLSearchParams(location.hash.slice(1)).has('month')) enterReplay();
+  else if(!location.hash&&!directReplay()) {
+    $('desk').hidden=true;
+    $('caseStudy').hidden=false;
+    document.documentElement.classList.remove('direct');
+  }
+});
