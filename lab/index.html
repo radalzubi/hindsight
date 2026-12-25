@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hindsight · The payroll replay</title>
+<link rel="stylesheet" href="desk.css">
+<script defer src="panel.js"></script>
+<script defer src="replay.js"></script>
+<script defer src="desk.js"></script>
+</head>
+<body>
+<header>
+  <strong><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M2 20Q20 -6 38 20Q20 46 2 20Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="7"/></svg>Hindsight</strong>
+  <nav aria-label="Experiments"><a href="#history">Backtest ↓</a> <a href="casebook.html">Memo &amp; L train →</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <div>
+      <div class="type">01 / Decision desk &nbsp; · &nbsp; US payrolls</div>
+      <h1>Would you expand<br>the hiring plan?</h1>
+      <p>A fictional team hires more if US nonfarm payrolls grow by <strong>more than</strong> <label><input id="threshold" aria-label="Hiring threshold in jobs" type="number" value="100000" step="1000" min="-99999000" max="99999000" required> jobs</label> in a month.</p>
+      <div class="decisions"><button id="expand" aria-pressed="false">Expand</button><button id="hold" aria-pressed="false">Hold</button></div>
+      <p id="decision" aria-live="polite"></p>
+    </div>
+    <section class="print" aria-label="Latest known value">
+      <div class="line"><label for="month">Observation</label><select id="month"></select></div>
+      <div class="type" id="vintage"></div>
+      <div id="number" aria-live="polite"></div>
+      <div class="type">Change in jobs · seasonally adjusted</div>
+      <div class="dates" id="dates"></div>
+      <label class="line" id="dateRow">Known by <input type="date" id="day" min="2015-01-01" max="2025-03-07" required></label>
+      <small id="timing"></small>
+    </section>
+  </div>
+  <section class="trace">
+    <div class="line">
+      <h2>Trace the call</h2>
+      <button id="next">Next release →</button>
+    </div>
+    <div id="path"></div>
+    <div class="withdraw">
+      <strong>Withdraw evidence</strong>
+      <label><input type="checkbox" value="ces"> Entire CES survey</label>
+      <label><input type="checkbox" value="1"> First release</label>
+      <label><input type="checkbox" value="2"> Second</label>
+      <label><input type="checkbox" value="3"> Third</label>
+      <button id="restore">Restore all</button>
+    </div>
+    <p id="effect" aria-live="polite"></p>
+    <p>See the original <a href="casebook.html">evidence desk</a> to follow a memo’s citations back to one survey, withdraw independent reports or reconstruct the L train debate.</p>
+  </section>
+  <section id="history">
+    <div class="type">02 / Policy backtest &nbsp; · &nbsp; 1979 – 2024</div>
+    <h2>How often did the call flip?</h2>
+    <p>Apply the rule at a fixed release for each month. Score it against the third estimate only once that estimate is available. Revisions can continue afterward.</p>
+    <div class="filters">
+      <label>Make the call at <select id="slot"><option value="1">First release</option><option value="2">Second release</option><option value="3">Third (control)</option></select></label>
+      <label>Score using <select id="scope"><option value="dated">Calendar through cutoff</option><option value="full">All 550 months · retrospective</option></select></label>
+    </div>
+    <div id="totals" aria-live="polite"></div>
+    <div id="grid" aria-hidden="true"></div>
+    <p class="legend"><span class="up">↑ Hold to expand</span><span class="down">↓ Expand to hold</span><span class="same">· Same</span><span class="pending">? Pending</span><span class="abstain">× Abstain</span></p>
+    <p id="coverage"></p>
+    <div class="line"><label for="flip">Inspect a reversal</label><select id="flip"></select></div>
+    <details>
+      <summary>Read every monthly decision</summary>
+      <div class="ledger" tabindex="0" role="region" aria-label="Monthly decisions">
+        <table><thead><tr><th>Month</th><th>Call at release</th><th>Third estimate</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+    </details>
+  </section>
+  <footer>
+    <h2>Check the work</h2>
+    <p>Frozen <a href="https://www.bls.gov/web/empsit/cesnaicsrev.htm">BLS Current Employment Statistics</a> panel. The 120 observations from 2015 onward use scheduled dates. Earlier observations use release order only. March and April 2003 lack comparable revisions. All figures ship in this offline copy. The rule reads eligible releases only. The exercise measures decision sensitivity, without inferring hiring outcomes.</p>
+    <nav aria-label="Implementation"><a href="https://github.com/radalzubi/hindsight/blob/main/EXTERNAL.md">Data notes</a><a href="https://github.com/radalzubi/hindsight/blob/main/lab/replay.js">Rule</a><a href="https://github.com/radalzubi/hindsight/blob/main/replay.test.cjs">Failure tests</a><a href="https://github.com/radalzubi/hindsight/blob/main/LAB.md">Reproduce</a></nav>
+  </footer>
+</main>
+</body>
+</html>

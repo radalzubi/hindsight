@@ -1,0 +1,74 @@
+:root{--ink:#102f28;--paper:#f8f5ea;--lime:#d5f58a;--rule:#b7bdae;--red:#a33c24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.48 system-ui,sans-serif}
+header,main{width:min(1080px,92%);margin:auto}
+header,nav,.line,.decisions,.filters,.withdraw,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
+header,.line{justify-content:space-between}
+header{padding:22px 0;border-bottom:3px double}
+header strong{font: bold 30px Georgia;letter-spacing:-1px;display:flex;align-items:center;gap:10px}
+header svg{width:38px;fill:currentColor}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;font-weight:600}
+input,select,button{font:inherit;color:inherit;background:transparent;border:1px solid;border-radius:4px;padding:7px 10px;max-width:100%;min-height:44px}
+input[type=checkbox]{min-height:0;width:19px;height:19px;accent-color:var(--ink);vertical-align:middle}
+input[type=number]{width:119px;font-weight:bold;border:0;border-bottom:2px solid;padding:2px}
+button,summary,select,label:has(input[type=checkbox]){cursor:pointer}
+button{font-weight:600}
+button:hover,button[aria-pressed=true]{background:var(--ink);color:var(--lime)}
+button:disabled{opacity:.58;cursor:default}
+:focus-visible{outline:3px solid #d16322;outline-offset:4px}
+[hidden]{display:none!important}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:48px 0;align-items:center}
+h1,h2{font:normal clamp(40px,5.4vw,68px)/1.03 Georgia,serif;letter-spacing:-.05em;text-wrap:balance;margin:18px 0}
+h2{font-size:clamp(32px,4.4vw,51px)}
+p{max-width:69ch}
+.type,.legend,.line label,.print,.filters,#path,table,.withdraw,#decision{font:15px/1.5 ui-monospace,'Courier New',monospace}
+.type{letter-spacing:.09em;text-transform:uppercase;font-weight:bold;font-size:13px}
+.decisions button{min-width:124px;padding:10px 20px}
+#expand:not([aria-pressed=true]):not(:hover){background:var(--lime)}
+#decision{min-height:45px}
+.print{padding:clamp(18px,3vw,36px);background:var(--ink);color:var(--paper);box-shadow:5px 6px 0 #bcc6a5;position:relative}
+.print:before{position:absolute;content:'';inset:0 0 auto;height:5px;background:repeating-linear-gradient(90deg,var(--lime) 0 2px,transparent 2px 8px)}
+.print .line{margin-bottom:20px}
+.print select,.print input,.dates button[aria-pressed=true],.dates button:hover{background:var(--paper);color:var(--ink)}
+#number{font:bold clamp(36px,6.2vw,77px)/1.28 Georgia;letter-spacing:-.04em;color:var(--lime);overflow-wrap:anywhere}
+.dates{display:flex;gap:6px;margin:20px 0;padding-top:18px;border-top:1px dashed}
+.dates button{flex:1;padding:7px 2px;font-size:14px}
+.dates button[aria-pressed=true]{background:var(--lime)}
+small{display:block;font-size:14px;color:#c2d4c9}
+.trace,footer{border-top:1px solid;padding:22px 0 38px}
+#path{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px dashed;margin:16px 0 24px}
+#path div{position:relative;padding:20px 14px 20px 0}
+#path div+div{padding-left:24px;border-left:1px solid var(--rule)}
+#path div+div:before{content:'→';position:absolute;left:-8px;background:var(--paper)}
+#path strong{display:block;font-size:18px}
+#history{border-top:3px double;padding:44px 0}
+.filters{margin:26px 0}
+.filters select{display:block;margin-top:6px}
+#totals{font:24px Georgia;letter-spacing:-.02em}
+#totals b{font-size:40px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16px,1fr));gap:3px;margin-top:16px}
+#grid i{text-align:center;font:bold 14px/19px monospace}
+.legend span{padding:3px 6px}
+.up{background:#b4e37a}.down{background:#f5b191}.same{background:#d4ded4}.abstain{background:#e4decb}.pending{background:white}
+#history .line{justify-content:start}
+details{margin-top:24px;border-top:1px solid var(--rule);padding-top:16px}
+.ledger{max-height:420px;overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:10px 6px;border-bottom:1px solid var(--rule)}
+th{position:sticky;top:0;background:var(--paper)}
+@media(max-width:780px){
+  .intro{display:flex;flex-direction:column;gap:16px;padding:20px 0}
+  .intro>div,.print{width:100%}
+  h1{font-size:clamp(36px,9.5vw,60px);margin:12px 0}
+  #number{font-size:clamp(42px,12vw,60px)}
+  #decision{min-height:0;margin:8px 0}
+  #path{display:block}
+  #path div+div{border:none;padding:8px 0}
+  #path div+div:before{content:none}
+  #path div{padding:8px 0}
+  header{padding:12px 0}
+  .filters label{max-width:100%}
+  nav,table{font-size:15px}
+  .dates button{font-size:12px}
+  .line{gap:8px}
+}
