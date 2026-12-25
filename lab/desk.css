@@ -224,3 +224,7 @@ summary{display:list-item;padding-top:10px}
   #stage{font-size:12px}
   .decisions button{font-size:15px}
 }
+#revision.preview #auditCall a:not(:last-child){display:none}
+#auditCall a:last-child{margin-left:auto}
+#auditCall,#history nav{gap:4px 18px;font-size:15px}
+#history nav{margin-bottom:12px}

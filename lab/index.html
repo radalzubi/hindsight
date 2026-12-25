@@ -80,6 +80,12 @@
       </div>
     </div>
     <p id="seriesNote"></p>
+    <nav id="auditCall" aria-label="Inspect this decision">
+      <a href="https://github.com/radalzubi/hindsight/blob/06dd0b8dea2e263c85d99e835de4b08a01cdcb51/lab/replay.js#L8-L31">Decision rule</a>
+      <a href="https://github.com/radalzubi/hindsight/blob/06dd0b8dea2e263c85d99e835de4b08a01cdcb51/replay.test.cjs#L142-L157">July reversal test</a>
+      <a href="#history">All outcomes ↓</a>
+      <a href="https://radalzubi.github.io/radalzubi/imprint/index.html">Next experiment · Imprint →</a>
+    </nav>
   </section>
   <section class="trace" hidden>
     <h2>Trace the call</h2>
@@ -117,6 +123,10 @@
     <p id="delta" aria-live="polite"></p>
     <div id="groups" role="group" aria-label="Review a month in each outcome group"></div>
     <p id="partition"></p>
+    <nav aria-label="Verify the groups">
+      <a href="https://github.com/radalzubi/hindsight/blob/06dd0b8dea2e263c85d99e835de4b08a01cdcb51/lab/replay.js#L71-L104">How groups are counted</a>
+      <a href="https://github.com/radalzubi/hindsight/blob/06dd0b8dea2e263c85d99e835de4b08a01cdcb51/reference.test.cjs#L13-L79">Independent CSV check</a>
+    </nav>
     <table id="paired">
       <caption>Reversals on the same scored months</caption>
       <thead><tr><th>Above</th><th>R1 vs R3</th><th>R2 vs R3</th></tr></thead>
@@ -141,7 +151,6 @@
     <h2>Check the work</h2>
     <p>Frozen <a href="https://www.bls.gov/web/empsit/cesnaicsrev.htm">BLS Current Employment Statistics</a> panel. The 120 observations from 2015 onward use scheduled dates. Earlier observations use release order only. March and April 2003 lack comparable revisions. All figures ship in this offline copy. The rule reads eligible releases only. The exercise measures decision sensitivity, without inferring hiring outcomes.</p>
     <nav aria-label="Implementation"><a href="https://github.com/radalzubi/hindsight/blob/main/examples/bls-revisions.csv">Frozen CSV</a><a href="https://github.com/radalzubi/hindsight/blob/main/EXTERNAL.md">Data notes</a><a href="https://github.com/radalzubi/hindsight/blob/main/lab/replay.js">Rule</a><a href="https://github.com/radalzubi/hindsight/blob/main/replay.test.cjs">Failure tests</a><a href="https://github.com/radalzubi/hindsight/blob/main/LAB.md">Reproduce</a></nav>
-    <p><a href="https://radalzubi.github.io/radalzubi/imprint/index.html">Next experiment · Imprint →</a></p>
   </footer>
 </main>
 </body>

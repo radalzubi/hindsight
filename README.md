@@ -2,7 +2,9 @@
 
 **[Run Hindsight →](https://radalzubi.github.io/radalzubi/hindsight/index.html)** · [All six experiments](https://radalzubi.github.io/radalzubi/)
 
-Would you expand hiring on the first July 2024 payroll report? Make a second call when the estimate changes, then compare the two decisions with the third estimate across [550 months](LAB.md).
+Would you expand hiring on the first July 2024 payroll report? Decide again after one revision. Then see how often a fixed hiring rule at each release agrees with the third estimate across [550 months](LAB.md). The third estimate can change again.
+
+Open [lab/index.html](lab/index.html) in a local checkout for the offline replay. Keep the `lab/` files together. [Review the decision rule](lab/replay.js#L26-L31), [inspect the July reversal test](replay.test.cjs#L142-L157) or [check the counts independently](reference.test.cjs). The separate memo and L train casebook is available from the header.
 
 [![Verify](https://github.com/radalzubi/hindsight/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/radalzubi/hindsight/actions/workflows/check.yml)
 
@@ -22,7 +24,7 @@ Hindsight is an offline evidence desk for reviewing a small, inspectable body of
 
 ## Open it
 
-From this directory, use Python 3.10+ with the system IANA time zone database, as provided on macOS.
+To run the original evidence desk from this directory, use Python 3.10+ with the system IANA time zone database, as provided on macOS.
 
 ```sh
 python3 -B app.py
