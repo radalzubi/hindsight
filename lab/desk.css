@@ -72,3 +72,33 @@ th{position:sticky;top:0;background:var(--paper)}
   .dates button{font-size:12px}
   .line{gap:8px}
 }
+#explore{font-size:15px}
+.decisions{margin-top:14px}
+#saved strong{display:block;border-left:4px solid #639d33;padding-left:14px;font-size:16px}
+#blindDate{border-top:1px dashed;padding-top:18px;color:var(--lime)}
+#issueNote{font-size:15px}
+#paired{max-width:670px}
+#paired caption{text-align:left;font-weight:bold}
+#paired th{position:static}
+#paired tr:nth-child(2){background:var(--lime);font-weight:bold}
+#paired td{overflow-wrap:anywhere}
+#linkBox{margin-top:16px}
+#link{display:block;width:100%}
+.withdraw label,summary,nav a{display:flex;align-items:center;min-height:44px}
+summary{display:list-item;padding-top:10px}
+@media(max-width:780px){
+  #explore{font-size:14px;padding:6px}
+  header nav{gap:10px}
+  .decisions{gap:8px}
+  .decisions button{padding:9px 10px}
+  #paired{font-size:14px}
+  #paired td,#paired th{padding:8px 3px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+
+#compact{display:none}
+@media(max-width:780px){
+  #compact{display:block;padding:8px;background:var(--ink);color:var(--lime);margin-bottom:12px}
+}
