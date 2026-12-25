@@ -46,7 +46,11 @@ Against R3 on all 550 observations with all releases available, compare the same
 | 100,000 | 42 | 29 |
 | 125,000 | 54 | 29 |
 
-The comparison requires both calls and R3. A withdrawn R2 can make the second call fall back to R1. Waiting has no modeled cost here. The table measures revision exposure only.
+The paired comparison requires R1, R2 and R3. A withdrawn R2 excludes the observation here. The separate single-policy ledger can still fall back to an earlier release when necessary.
+
+At 100,000 jobs the 550 eligible months form four disjoint groups. Both R1 and R2 match R3 in 496. Waiting removes a disagreement in 25, introduces one in 12 and leaves both calls differing from R3 in 17. That makes 42 disagreements at R1 and 29 at R2, a net decline of 13. The third estimate is a later comparison point subject to further revision.
+
+Calendar scoring excludes undated observations, then separates dates before R1 and months awaiting R3, then excludes withdrawn editions among mature months. Only the remaining complete triples enter the four-way comparison. Waiting has no modeled cost here. The table measures revision exposure only.
 
 ## Audit the model
 

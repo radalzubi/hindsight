@@ -55,7 +55,7 @@ for(const {threshold,first,second,scored} of levels) {
   assert.equal(second,550-score(backtest(rows,threshold,2),'same'));
 }
 assert.equal(paired(rows,100000,['ces'])[1].scored,0);
-assert.equal(paired(rows,100000,[2])[1].second,42);
+assert.equal(paired(rows,100000,[2])[1].scored,0);
 assert.equal(paired(rows,100000,[],'2024-09-06')[1].scored,114);
 assert.equal(score(backtest(rows,100000,1,['2024-11-01']),'pending'),1);
 assert.equal(score(backtest(rows,100000,1,['2024-11-01']),'abstain'),1);
@@ -76,7 +76,7 @@ for(const row of rows) {
     }
   }
 }
-console.log(levels);
+console.table(levels.map(({threshold,first,second,scored,net})=>({threshold,first,second,scored,net})));
 const runs=100;
 const bench=performance.now();
 for(let i=0;i<runs;i++) backtest(rows,100000);
@@ -137,3 +137,57 @@ for(const row of dated){
   }
 }
 assert.equal(frames,720);
+
+
+// July 2024 changed sides twice. An R1-versus-R3 ledger alone misses it.
+const {partition,lock}=require('./lab/replay.js');
+const july=at('2024-07');
+assert.equal(july.dates.join(','),'2024-08-02,2024-09-06,2024-10-04');
+assert.equal(july.values.join(','),'114000,89000,144000');
+const firstLock=lock([],july,100000,'expand');
+const bothLocks=lock(firstLock,july,100000,'hold');
+assert.equal(firstLock.length,1);
+assert.equal(firstLock[0],bothLocks[0]);
+assert.ok(Object.isFrozen(bothLocks)&&bothLocks.every(Object.isFrozen));
+assert.deepEqual(bothLocks.map(v=>v.policy),['expand','hold']);
+assert.equal(decide(admit(july,{slot:3}),100000).expand,true);
+assert.throws(()=>lock(bothLocks,july,100000,'expand'));
+assert.throws(()=>lock(firstLock,aug,100000,'hold'));
+assert.throws(()=>lock(firstLock,july,110000,'hold'));
+assert.equal(lock(firstLock,july,100000,'expand')[1].vote,'expand');
+const four=partition(rows,100000);
+assert.deepEqual(Object.values(four.groups).map(g=>g.length),[496,25,12,17]);
+assert.equal(four.net,13);
+assert.ok(four.groups.hurt.includes('2024-07'));
+assert.ok(four.groups.neither.includes('2024-08'));
+assert.ok(four.groups.helped.includes('2021-01'));
+assert.ok(four.groups.both.includes('2024-12'));
+for(const day of [null,'2015-01-01','2024-08-02','2024-09-06','2024-10-04','2025-03-07']){
+  for(const removed of [[],[1],[2],[3],['ces'],['2024-09-06']]){
+    for(const threshold of [-100000,0,89000,100000,114000,144000,99999000]){
+      const p=partition(rows,threshold,removed,day);
+      const allMonths=Object.values(p.groups).flat();
+      assert.equal(allMonths.length,p.scored);
+      assert.equal(new Set(allMonths).size,p.scored);
+      assert.equal(p.scored+p.pending+p.withdrawn+p.undated+p.future,550);
+      assert.equal(p.net,p.groups.helped.length-p.groups.hurt.length);
+      for(const [key,months] of Object.entries(p.groups)) for(const month of months){
+        const row=at(month);
+        if(day) assert.ok(row.dates.length&&row.dates[2]<=day);
+        const [x,y,z]=row.values.map(n=>n>threshold);
+        const expected=x===y?(y===z?'both':'neither'):x===z?'hurt':'helped';
+        assert.equal(key,expected);
+      }
+    }
+  }
+}
+assert.equal(partition(rows,100000,[],'2024-09-06').pending,2);
+assert.equal(partition(rows,100000,['2024-09-06']).withdrawn,3);
+for(const edition of [1,2]) {
+  const guarded={...july,values:new Proxy(july.values,{get(target,key){
+    if(Number(key)>=edition) throw Error('Future ballot read');
+    return target[key];
+  }})};
+  assert.equal(lock(edition===1?[]:firstLock,guarded,100000,'hold').length,edition);
+  assert.equal(partition([guarded],100000,[],july.dates[edition-1]).pending,1);
+}
