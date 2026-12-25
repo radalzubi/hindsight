@@ -27,3 +27,24 @@ The [test](test_external_vintages.py) calls the same `eligible`, `withdraw`, `me
 - For the final 120 months, the schedule fields use the first three successive Employment Situation releases at 08:30 New York time. Each pair checks one second before and exactly at the scheduled time. Calendars come from BLS for [2015](https://www.bls.gov/schedule/2015/home.htm), [2016](https://www.bls.gov/schedule/2016/home.htm), [2017](https://www.bls.gov/schedule/2017/home.htm), [2018](https://www.bls.gov/schedule/2018/home.htm), [2019](https://www.bls.gov/schedule/2019/home.htm), [2020](https://www.bls.gov/schedule/2020/home.htm), [2021](https://www.bls.gov/schedule/2021/home.htm), [2022](https://www.bls.gov/schedule/2022/home.htm), [2023](https://www.bls.gov/schedule/2023/home.htm), [2024](https://www.bls.gov/schedule/2024/home.htm) and [2025](https://www.bls.gov/schedule/2025/home.htm). These are scheduled times, with no claim of observing the publication servers.
 - Earlier observations use three ordered test slots. Blank calendar cells mean exact release times were outside the experiment. Each month gets an isolated case so the desk's June 2025 input restriction remains intact.
 - This retrospective test checks evidence selection and structured comparisons. It does not measure free-text extraction, real-time ingestion, independent analyst agreement or user outcomes. The data are external. The checks were authored for this project.
+
+## Independent release check
+
+Each row of [press-releases.csv](examples/press-releases.csv) is one job change in one dated BLS issue. These 360 cells were extracted from 122 archived Employment Situation releases using **Summary table B → Total nonfarm → Over-the-month change, in thousands**. The column heading gives the observation month. The first numeric column is a year earlier and is skipped. The same issue can revise earlier months and introduce a new observation.
+
+| July 2024 | BLS issue | Change in jobs |
+| --- | --- | ---: |
+| Aug 2 | [USDL-24-1571](https://www.bls.gov/news.release/archives/empsit_08022024.htm#ces_table10) | +114,000 |
+| Sep 6 | [USDL-24-1817](https://www.bls.gov/news.release/archives/empsit_09062024.htm#ces_table10) | +89,000 |
+| Oct 4 | [USDL-24-2052](https://www.bls.gov/news.release/archives/empsit_10042024.htm#ces_table10) | +144,000 |
+
+The [extractor](verify_editions.py) checks the embargo date and 08:30 time, collects the release ID, verifies series and units, and joins on publication day and observation month. The panel's values are used only for comparison. All 360 dated values matched. A separate check of the [revision table](https://www.bls.gov/web/empsit/cesnaicsrev.htm) matched all 1,650 estimates including the 430 months with no date fields. For those months, use the year's seasonally adjusted 1st, 2nd and 3rd columns. No archive timestamp is asserted. Both views come from one survey. Agreement checks transcription and alignment, and says nothing about the underlying sampling error. Current copies of archive pages cannot establish their exact historical contents or delivery times.
+
+```sh
+python3 -B -S verify_editions.py
+python3 -B -S -m unittest test_editions
+# Optional public refresh check. An empty cache downloads about 120 MB.
+python3 -B -S verify_editions.py --check-public dist/issues
+```
+
+The first two checks run offline. The last command caches archive HTML under the specified directory. Use an empty directory to fetch anew. Changes to public content or page structure should be reviewed before regenerating the CSV and issue index with `--write`.
