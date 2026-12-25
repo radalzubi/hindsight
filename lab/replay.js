@@ -87,6 +87,32 @@ const Replay = (() => {
     const cut=Math.ceil(call.jobs/1000)*1000-(call.expand?0:1000);
     return Math.abs(cut)<=99999000 ? cut : null;
   }
-  return {boundary,byDate,admit,decide,backtest,commit,paired};
+  // Fixed observation positions prevent new publications shifting past months.
+  // Use the same day's cutoff across dated rows. Never invent dates before 2015.
+  function vintage(rows, month, cutoff, withdrawn=[]) {
+    const anchor=rows.find(row=>row.month===month);
+    if (!anchor || Boolean(anchor.dates.length)!==(cutoff.day!==undefined))
+      throw Error('Observation and cutoff use different schedules');
+    const dated=Boolean(anchor.dates.length);
+    const monthly=rows.filter(row=>Boolean(row.dates.length)===dated);
+    const serial=key=>Number(key.slice(0,4))*12+Number(key.slice(5))-1;
+    const start=dated ? Math.max(serial(monthly[0].month),
+      Math.min(serial(month)-5,serial(monthly.at(-1).month)-7)) :
+      Math.max(serial(monthly[0].month),serial(month)-7);
+    const frame=[];
+    for(let t=start;t<start+8 && (dated || t<=serial(month));t++){
+      const key=Math.floor(t/12)+'-'+String(t%12+1).padStart(2,'0');
+      const row=monthly.find(r=>r.month===key);
+      const readings=row ? admit(row,cutoff,withdrawn).map(r=>({
+        ...r, day:row.dates[r.edition-1]||null
+      })) : [];
+      const first=readings.find(r=>r.edition===1);
+      const latest=readings.at(-1);
+      frame.push({month:key, readings, missing:!row,
+        revision:first&&latest ? latest.jobs-first.jobs : null});
+    }
+    return frame;
+  }
+  return {boundary,byDate,admit,decide,backtest,commit,paired,vintage};
 })();
 if (typeof module !== 'undefined') module.exports = Replay;

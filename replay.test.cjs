@@ -93,3 +93,47 @@ for(const row of rows) for(const slot of [1,2,3]){
   assert.notEqual(decide(seen,cut).expand,call.expand)
   assert.equal(decide(seen,cut+(call.expand?-1000:1000)).expand,call.expand)
 }
+
+// Guard the entire chart frame, including neighboring months and scale inputs.
+const {vintage}=require('./lab/replay.js');
+const chart=(day,removed=[])=>vintage(rows,'2024-08',byDate(day),removed);
+const monthJobs=frame=>frame.map(r=>r.readings.at(-1)?.jobs);
+assert.deepEqual(monthJobs(chart('2024-09-06')),
+  [310000,108000,216000,118000,89000,142000,undefined,undefined]);
+assert.deepEqual(monthJobs(chart('2024-10-04')),
+  [310000,108000,216000,118000,144000,159000,254000,undefined]);
+assert.deepEqual(monthJobs(chart('2024-11-01')),
+  [310000,108000,216000,118000,144000,78000,223000,12000]);
+assert.deepEqual(chart('2024-11-01',['2024-11-01']),chart('2024-10-04'));
+assert.equal(chart('2024-11-01')[5].revision,-64000);
+assert.equal(chart('2024-11-01',[1])[5].revision,null);
+assert.ok(chart('2024-11-01',['ces']).every(r=>!r.readings.length));
+assert.throws(()=>vintage(rows,'2024-08',{slot:1}));
+assert.throws(()=>vintage(rows,'2002-01',byDate('2024-09-06')));
+const gap=vintage(rows,'2003-06',{slot:2});
+assert.deepEqual(gap.filter(r=>r.missing).map(r=>r.month),['2003-03','2003-04']);
+assert.ok(gap.every(row=>row.readings.every(r=>r.day===null&&r.edition<=2)));
+assert.equal(vintage(rows,'1979-01',{slot:1}).length,1);
+const dated=rows.filter(row=>row.dates.length);
+let frames=0;
+for(const row of dated){
+  for(const release of row.dates){
+    const prior=new Date(Date.parse(release)-86400000).toISOString().slice(0,10);
+    for(const day of [prior,release]){
+      const guard=dated.map(r=>({...r,values:new Proxy(r.values,{get(values,key){
+        if(r.dates[key]>day) throw Error('Chart accessed future estimate');
+        return values[key];
+      }})}));
+      const before=vintage(guard,row.month,byDate(day));
+      assert.equal(before.length,8);
+      for(const item of before){
+        const raw=at(item.month);
+        const eligible=raw.dates.filter(d=>d<=day).length;
+        assert.equal(item.readings.length,eligible);
+        assert.equal(item.readings.at(-1)?.jobs,raw.values[eligible-1]);
+      }
+      frames++;
+    }
+  }
+}
+assert.equal(frames,720);
