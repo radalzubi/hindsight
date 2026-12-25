@@ -56,7 +56,8 @@ function reveal(key) {
   $('scope').value='full';
   $('dateRow').hidden=!selected.dates.length;
   render();
-  $('next').focus({preventScroll:true});
+  $('play').focus({preventScroll:true});
+  $('revision').scrollIntoView({block:'start'});
 }
 function choose(month, edition=1) {
   selected=payroll.find(row=>row.month===month);
@@ -82,9 +83,13 @@ function setSlot(n) {
   if(selected.dates.length) $('day').value=selected.dates[n-1];
   render();
 }
+const chart=VintageChart($,stamp,format,n=>setSlot(n));
 function render() {
   $('linkBox').hidden=true;
-  if (!validate()) return;
+  if (!validate()) {
+    chart.clear();
+    return;
+  }
   const threshold=$('threshold').valueAsNumber;
   const cutoff=selected.dates.length ? Replay.byDate($('day').value) : {slot};
   const removed=boxes.filter(box=>box.checked).map(box=>box.value==='ces'?'ces':Number(box.value));
@@ -97,6 +102,10 @@ function render() {
   $('next').textContent=slot===3?'First release ↺':'Next release →';
   $('expand').disabled=$('hold').disabled=!call;
   $('explore').disabled=!call;
+  chart.render({
+    frame:Replay.vintage(payroll,selected.month,cutoff,removed),
+    month:selected.month, dates:selected.dates, cutoff, threshold, slot, vote, blind, call
+  });
   if(blind){
     $('compact').textContent=stamp(selected.month)+' · R'+slot+' · '+format(call.jobs)+' jobs';
     $('blindDate').textContent=selected.dates.length?'Scheduled '+selected.dates[slot-1]:'Ordinal release '+slot;

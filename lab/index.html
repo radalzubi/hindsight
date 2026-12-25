@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="desk.css">
 <script defer src="panel.js"></script>
 <script defer src="replay.js"></script>
+<script defer src="vintage.js"></script>
 <script defer src="desk.js"></script>
 </head>
 <body>
@@ -43,11 +44,44 @@
       <small id="timing"></small>
     </section>
   </div>
-  <section class="trace" hidden>
+  <section id="revision" aria-labelledby="revisionTitle">
     <div class="line">
-      <h2>Trace the call</h2>
-      <button id="next">Next release →</button>
+      <div>
+        <div class="type" id="asOf"></div>
+        <h2 id="revisionTitle">How payrolls changed</h2>
+      </div>
+      <div id="transport" hidden>
+        <button id="play" type="button">Play revisions</button>
+        <button id="next" type="button">Next release →</button>
+      </div>
     </div>
+    <div class="recordLine" id="voteBar">
+      <div id="pinned"></div>
+      <div id="revisionNow" role="status"></div>
+    </div>
+    <div class="plotLegend">
+      <b>Thousands of jobs</b>
+      <span class="initial">First</span>
+      <span class="latest">Latest</span>
+      <span class="cutoff" id="ruleLabel"></span>
+    </div>
+    <div id="plot">
+      <svg id="curve" aria-hidden="true"></svg>
+      <div id="observations" role="group" aria-label="Inspect observations"></div>
+    </div>
+    <div id="updates"></div>
+    <div id="readout" aria-live="polite"></div>
+    <div id="scrub" hidden>
+      <label for="releaseSlider" id="scrubLabel">Release</label>
+      <div>
+        <input type="range" min="1" max="3" value="1" step="1" id="releaseSlider">
+        <div id="ticks"></div>
+      </div>
+    </div>
+    <p id="seriesNote"></p>
+  </section>
+  <section class="trace" hidden>
+    <h2>Trace the call</h2>
     <div id="path"></div>
     <button id="boundary">Reverse the call</button>
     <div class="line">

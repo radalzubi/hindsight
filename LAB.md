@@ -8,6 +8,26 @@ Select **Lock expand** on the September 6 release for August 2024. The hypotheti
 
 In **Policy backtest**, select **All 550 months** to inspect all first-to-third reversals. With the default strict threshold there are 26 changes from hold to expand, 16 in the other direction and 508 unchanged decisions. Choose a reversal to reopen its decision vintage. At threshold zero, September 2017 moves from −33,000 to +18,000 to +38,000. Equality is a hold. Your vote never trains or changes the policy.
 
+### Watch earlier months change
+
+After voting, press **Play revisions**. The selected observation stays highlighted and your original ballot stays pinned. **Pause replay**, step with **Next release**, use the slider with arrow keys or choose a dated tick. The chart follows the observation and knowledge date on the desk. Select any plotted month to inspect it without changing the ballot or the desk's observation. The month buttons also respond to the left and right arrows.
+
+The dotted trace is the first estimate still admitted for each observation, specifically R1. The solid trace is the latest admitted estimate. Each vertical connector measures the gap between them. The green strip identifies the desk observation and the underline identifies the month being inspected. A dash marks an unavailable reading. A cross marks a missing comparison in the original table. The threshold line disappears when it falls far outside the plotted range. Plot labels use thousands of jobs. The readout, threshold and changes use jobs.
+
+With the August 2024 ballot locked at +142,000 and a threshold of 100,000, watch each scheduled issue update several months together.
+
+| Knowledge date | July | August | September | October |
+| --- | ---: | ---: | ---: | ---: |
+| 2024-09-06 | +89,000 | +142,000 | — | — |
+| 2024-10-04 | +144,000 | +159,000 | +254,000 | — |
+| 2024-11-01 | +144,000 | +78,000 | +223,000 | +12,000 |
+
+The November issue revises August by −81,000 from R2. The cumulative change from R1 is −64,000. Withdraw November 1 and all three affected readings revert. The ballot remains a historical annotation even if you rewind the chart or withdraw its source. Its value never enters the current policy calculation or plot scale.
+
+The [frame builder](lab/replay.js) applies one calendar cutoff across eight neighboring dated observations. The [renderer](lab/vintage.js) receives only admitted readings for the plot. Forward steps animate when scales match. Rewinds replace the plot immediately so later values do not linger in a transition. Reduced motion disables interpolation. Playback requires a user action and stops when the tab is hidden. The backtest below the chart retains its own explicit choice of full retrospective archive or calendar cutoff.
+
+Before 2015, each month has its own ordered releases. The chart compares the same release stage for up to eight observations through the selected month. It cannot reconstruct a common publication day. Missing March and April 2003 break the traces. The [tests](replay.test.cjs) guard 720 dated frames, checking the day before and day of each scheduled publication, including neighboring observations. A read of any later estimate throws. Browser checks cover the pinned vote, playback, reduced motion, release selection, source withdrawal, month drilldown and late revisions.
+
 ### Commit and share
 
 The ballot initially hides later estimates, the trace and reversal counts. You may advance to the second release before voting. In that case you cannot step back to vote on the first in the same round. **Explore without voting** skips the commitment. **New round** chooses another month. Both opinions and ledger state are local. Previously viewed data, the downloadable panel and source links make this an educational blind reveal, unsuitable for controlled experiments.
@@ -52,7 +72,7 @@ The optional [browser check](check_lab.cjs) needs Playwright and Chromium. With 
 
 ### Browser measurements
 
-The [benchmark](bench_lab.cjs) uses the same 1024 × 900 offline fixture on each version. It discards one warmup, samples six navigations through the first scripted evaluation and measures 60 threshold edits with the full archive selected, the detailed ledger collapsed and layout forced. Rendering the detailed ledger only when open, caching the month formatter and updating changed marks reduced the measured work. Timings include browser and host variability.
+These measurements compare the original static desk with the ballot release at 6fd8f57, before the chart was added. The [benchmark](bench_lab.cjs) uses the same 1024 × 900 offline fixture on each version. It discards one warmup, samples six navigations through the first scripted evaluation and measures 60 threshold edits with the full archive selected, the detailed ledger collapsed and layout forced. Rendering the detailed ledger only when open, caching the month formatter and updating changed marks reduced the measured work. Timings include browser and host variability.
 
 | Chromium 156 Linux sample | Before median / p95 (ms) | After median / p95 (ms) |
 | --- | ---: | ---: |
@@ -64,7 +84,10 @@ The earlier page computed an initial calendar backtest. The new ballot delays th
 ```sh
 mkdir -p dist/before
 git archive 461e875 lab | tar -x -C dist/before
+mkdir -p dist/ballot
+git archive 6fd8f57 lab | tar -x -C dist/ballot
 node bench_lab.cjs dist/before/lab
+node bench_lab.cjs dist/ballot/lab
 node bench_lab.cjs
 ```
 

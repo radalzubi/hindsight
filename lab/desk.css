@@ -102,3 +102,80 @@ summary{display:list-item;padding-top:10px}
 @media(max-width:780px){
   #compact{display:block;padding:8px;background:var(--ink);color:var(--lime);margin-bottom:12px}
 }
+#revision{border-top:3px double;padding:26px 0 32px}
+#revision h2{margin:8px 0 14px}
+#transport,.plotLegend,.recordLine,#scrub{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#play{background:var(--ink);color:var(--lime)}
+.recordLine{background:var(--ink);color:var(--paper);padding:12px 18px;justify-content:space-between}
+#revisionNow{color:var(--lime);font-weight:bold}
+.recordLine,.plotLegend,#readout,#scrub,#seriesNote{font:15px/1.45 ui-monospace,'Courier New',monospace}
+.plotLegend{margin:15px 0;gap:8px 22px}
+.plotLegend span:before{content:'';display:inline-block;width:30px;vertical-align:middle;margin-right:9px;border-top:3px solid}
+.plotLegend .initial:before{border-top:3px dotted #657d71}
+.plotLegend .cutoff:before{border-top:2px dashed var(--red)}
+#plot{position:relative}
+#curve{width:100%;height:268px;display:block}
+#curve text{font:13px ui-monospace,monospace;fill:var(--ink)}
+#curve .value{font-weight:bold;paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+#observations button{position:absolute;top:0;height:100%;border:0;padding:0 0 4px;display:flex;align-items:end;justify-content:center;font:15px ui-monospace,monospace;color:var(--ink);background:transparent}
+#observations button[aria-pressed=true]{font-weight:bold;box-shadow:inset 0 -3px var(--ink)}
+#observations button:hover{background:#102f280c}
+#readout{padding:12px 0;border-bottom:1px solid var(--rule)}
+#scrub{margin-top:14px}
+#scrub>div{flex:1 0 250px}
+#releaseSlider{width:100%;padding:0;accent-color:var(--ink);margin:0;cursor:pointer}
+#ticks{display:flex;justify-content:space-between}
+#seriesNote{max-width:none;color:#41594f}
+@media(max-width:700px){
+  #transport{margin-bottom:12px;gap:5px}
+  #transport button{font-size:15px;padding:8px}
+  #observations button{font-size:12px}
+  #curve{height:224px}
+  #curve text{font-size:11px}
+  .recordLine,.plotLegend,#readout,#scrub,#seriesNote{font-size:14px}
+  .recordLine{gap:4px;padding:10px}
+}
+#ticks button{border:0;padding:0 4px;font-weight:normal;min-width:0}
+#ticks button[aria-pressed=true]{font-weight:bold;text-decoration:underline;text-underline-offset:4px;background:transparent;color:var(--ink)}
+#updates,#readout{display:flex;flex-wrap:wrap;align-items:center;gap:5px 22px}
+#updates{margin-top:16px;padding:12px 0;border-top:1px dashed var(--rule);font-size:16px}
+#updates span{flex:1 0 auto}
+#readout span{white-space:nowrap}
+#revision.preview .line{display:inline-flex}
+#revision.preview .plotLegend{float:right;margin-top:18px}
+#revision.preview #plot{clear:both}
+@media(min-width:940px){
+  .intro{padding:32px 0}
+  header{padding:14px 0}
+  #decision{min-height:0;margin-bottom:0}
+  #revision.preview h2{font-size:40px}
+}
+@media(max-width:1090px){
+  #revision.preview .plotLegend{float:none;margin-top:2px}
+}
+@media(max-width:640px){
+  .plotLegend{gap:6px 12px;font-size:13px}
+  .plotLegend span:before{width:15px;margin-right:4px}
+  #updates,#readout{flex-direction:column;align-items:flex-start;font-size:14px;gap:4px}
+  #updates span{white-space:normal}
+  #scrub{gap:0}
+  #ticks button{font-size:13px}
+  #revision h2{font-size:29px}
+  #transport button{font-size:14px}
+  #revision .type{letter-spacing:.04em;font-size:12px}
+}
+
+.plotLegend b{letter-spacing:.03em;font-size:13px}
+#updates:before{content:attr(data-kind);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:bold}
+#updates{gap:4px 20px}
+#scrub.before #ticks{padding-left:24%}
+#revision .plotLegend{row-gap:4px}
+@media(max-width:750px){
+  .plotLegend b{flex-basis:100%}
+  #scrub.before #ticks{padding-left:0}
+  #scrub.before #releaseSlider{display:none}
+}
+@media(min-width:1091px){
+  #revision.preview .plotLegend b{flex-basis:100%;text-align:right}
+  #revision.preview .plotLegend{max-width:54%;justify-content:end}
+}
