@@ -47,6 +47,7 @@ function start(month) {
   clearEvidence();
   $('scope').value='dated';
   $('slot').value='1';
+  $('cost').value='5';
   $('ledger').open=false;
   $('rows').replaceChildren();
   mode();
@@ -124,9 +125,11 @@ function render() {
     frame:Replay.vintage(payroll,selected.month,cutoff,removed),
     month:selected.month, dates:selected.dates, cutoff, threshold, slot, votes, blind, call
   });
+  editionTrace(selected.month,selected.dates,releases,threshold,slot,blind);
   if(blind){
     $('compact').textContent=stamp(selected.month)+' · R'+slot+' · '+format(call.jobs)+' jobs';
     $('blindDate').textContent=selected.dates.length?'Scheduled '+selected.dates[slot-1]:'Ordinal release '+slot;
+    if(selected.dates.length) $('blindDate').append(' · ',sourceLink(selected.month,selected.dates[slot-1],slot));
     $('stage').textContent='Decision '+slot+' of 2 · '+(slot===1?'Initial report':'Revised report');
     $('decision').textContent=slot===1?'Choose once to lock your decision and reveal the second estimate.':
       'Lock a second decision to reveal the third estimate. Your first choice stays saved.';
@@ -184,6 +187,7 @@ function validate() {
 }
 function score(threshold,removed) {
   const through=$('scope').value==='dated'?$('day').value:null;
+  compareWaiting(payroll,threshold,removed,through,selected.month);
   const vintage=Number($('slot').value);
   const levels=Replay.paired(payroll,threshold,removed,through);
   $('levels').replaceChildren(...levels.map(level=>{
@@ -261,9 +265,16 @@ $('day').onchange=applyDate;
 $('month').onchange=()=>choose($('month').value);
 $('next').onclick=()=>setSlot(slot%3+1);
 $('threshold').oninput=render;
-for(const node of [...boxes,$('slot'),$('scope'),$('issue')]) node.onchange=render;
+for(const node of [...boxes,$('slot'),$('scope'),$('issue'),$('cost')]) node.onchange=render;
 $('restore').onclick=()=>{ clearEvidence(); render() };
 for(const key of ['expand','hold']) $(key).onclick=event=>{if(event.detail<=1)reveal(key)};
+$('deferred').onchange=()=>{
+  if(!$('deferred').value) return;
+  const cutoff=$('scope').value==='dated'?$('day').value:null;
+  choose($('deferred').value,3,cutoff);
+  $('play').focus({preventScroll:true});
+  $('revision').scrollIntoView({block:'start'});
+};
 $('flip').onchange=()=>{
   if(!$('flip').value) return;
   choose($('flip').value,Number($('slot').value));
@@ -278,7 +289,9 @@ $('restart').onclick=()=>{
 };
 $('download').onclick=()=>{
   const a=document.createElement('a');
-  const record={schema:'hindsight.round.v2',decisions:votes};
+  const decisions=votes.map(v=>({...v,releaseId:pressIssues[v.scheduled]||null,
+    releaseURL:sourceLink(v.month,v.scheduled,v.edition).href}));
+  const record={schema:'hindsight.round.v2',decisions};
   a.download='hindsight-'+votes[0].month+'-decisions.json';
   a.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
   a.click();
@@ -289,7 +302,7 @@ $('share').onclick=()=>{
     month:selected.month, at:selected.dates.length?$('day').value:slot,
     threshold:$('threshold').valueAsNumber, issue:$('issue').value,
     remove:boxes.filter(b=>b.checked).map(b=>b.value).join(','),
-    scope:$('scope').value, slot:$('slot').value
+    scope:$('scope').value, slot:$('slot').value,cost:$('cost').value
   };
   if(votes.length) state.vote=votes.map(v=>[v.month,v.edition,v.threshold,v.vote].join(',')).join(';');
   const url=new URL(location.href);
@@ -344,6 +357,9 @@ function restoreView(){
     $('threshold').value=cut;
     $('issue').value=issue;
     for(const box of boxes) box.checked=remove.includes(box.value);
+    const delay=params.get('cost')??'5';
+    check(['0','5','10','25'].includes(delay));
+    $('cost').value=delay;
     $('slot').value=params.get('slot');
     $('scope').value=params.get('scope');
     mode();

@@ -10,6 +10,12 @@ In **Does waiting help?**, select any of the four groups to inspect a real examp
 
 In **Policy backtest**, select **All 550 months** to inspect all first-to-third reversals. With the default strict threshold there are 26 changes from hold to expand, 16 in the other direction and 508 unchanged decisions. Choose a reversal to reopen its decision vintage. At threshold zero, September 2017 moves from −33,000 to +18,000 to +38,000. Equality is a hold. Your vote never trains or changes the policy.
 
+### Verify each change
+
+The three columns show successive estimates for one month. The dashed line is your threshold. Distances from it share one linear scale within the current view. A missing edition breaks the line. The printed difference compares adjacent surviving editions only when both were present. Links labeled with release IDs open the [actual issue](EXTERNAL.md#independent-release-check) at BLS Summary table B. Look for the Total nonfarm row and the chart’s observation month in the column headings. Earlier observations link to the corresponding year in the revisions table. The link for a report in a frozen decision stays in the exported JSON after withdrawal.
+
+Select **Test the rule** below the chart to inspect an [experiment using earlier revisions](#can-we-tell-when-to-wait). Change the delay cost or choose a month under **Inspect a wait** to see the rule's failures as well as agreements. The cost travels with a shared link. Links made before this experiment load with 0.05.
+
 ### Watch earlier months change
 
 After voting, press **Play revisions**. The selected observation stays highlighted and your original ballot stays pinned. **Pause replay**, step with **Next release**, use the slider with arrow keys or choose a dated tick. The chart follows the observation and knowledge date on the desk. Select any plotted month to inspect it without changing the ballot or the desk's observation. The month buttons also respond to the left and right arrows.

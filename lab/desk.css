@@ -228,3 +228,46 @@ summary{display:list-item;padding-top:10px}
 #auditCall a:last-child{margin-left:auto}
 #auditCall,#history nav{gap:4px 18px;font-size:15px}
 #history nav{margin-bottom:12px}
+
+/* Three successive estimates of one observation. The center line is the rule. */
+#sheet{background:#10372d;color:var(--paper);padding:18px 0 14px}
+#editions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+#editions>div{display:flex;flex-direction:column;align-items:center}
+#editions>div+div{border-left:1px dotted #648777}
+#editions span,#editions a,#sheet .line{font:14px/1.5 ui-monospace,monospace;color:#d3e2d7}
+#editions strong{font:bold clamp(24px,4.7vw,56px)/1.2 Georgia,serif;letter-spacing:-.03em}
+#editions b{font-size:18px;margin:2px auto}
+#editions a{display:flex;align-items:center;min-height:44px;text-decoration-color:#a1c59a}
+#editions a:hover{color:white}
+#sheet .gain{color:var(--lime)}
+#sheet .loss{color:#ffa48c}
+#swing{height:138px;position:relative;margin:8px 0 14px;background:linear-gradient(to bottom,#d5f58a12 50%,#f79a7c0a 50%)}
+#swing:before{position:absolute;top:50%;left:0;right:0;border-top:2px dashed #f9d9ae;content:''}
+#swing svg{position:absolute;width:100%;height:100%;stroke:#f8f5ea;stroke-width:4}
+#swing i{position:absolute;transform:translate(-50%,-50%);width:19px;height:19px;border-radius:50%;background:currentColor;border:3px solid #10372d;box-shadow:0 0 0 2px currentColor}
+#sheet .line{justify-content:space-between;padding:0 18px}
+#cutLabel:before{content:'';display:inline-block;width:26px;border-top:2px dashed #f9d9ae;vertical-align:middle;margin-right:8px}
+#verdict{margin:10px 0;max-width:64ch}
+#teaser{font-size:15px;display:flex;align-items:center;min-height:44px}
+#context{font:normal 30px Georgia;letter-spacing:-.04em;margin-bottom:10px}
+#walk{border-block:3px double;padding:24px 0;margin-top:32px}
+#walk table,#waitExample{max-width:720px}
+#waitExample{border-left:5px solid #74954d;padding:14px 18px;background:#e3efca}
+#waitExample p{font-size:16px;margin:4px 0}
+#waitTable tr:last-child{background:#e3efca;font-weight:bold}
+#waitResult{font-weight:bold}
+#waitSample{font:14px/1.5 ui-monospace,monospace}
+@media(max-width:700px){
+  #sheet{padding:12px 0}
+  #editions span,#editions a,#sheet .line{font-size:clamp(11px,3.2vw,14px)}
+  #editions strong{font-size:clamp(17px,5.3vw,30px)}
+  #editions b{font-size:15px}
+  #editions time{display:block}
+  #swing{height:90px;margin-top:2px}
+  #swing svg{stroke-width:3}
+  #swing i{width:15px;height:15px}
+  #sheet .line{padding:0 10px;gap:4px}
+  #walk th,#walk td{font-size:14px;padding:8px 4px}
+  #proof .line{gap:4px}
+  #verdict{font-size:16px;margin-bottom:0}
+}

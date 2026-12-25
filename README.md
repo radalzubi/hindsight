@@ -4,6 +4,8 @@
 
 Would you expand hiring on the first July 2024 payroll report? Decide again after one revision. Then see how often a fixed hiring rule at each release agrees with the third estimate across [550 months](LAB.md). The third estimate can change again.
 
+Follow each dated point to the corresponding [BLS press release](EXTERNAL.md#independent-release-check). The [timing experiment](LAB.md#can-we-tell-when-to-wait) asks whether earlier revisions could have told you when to wait. It evaluates 84 months against acting immediately and always waiting, including a case where the adaptive rule made things worse.
+
 Open [lab/index.html](lab/index.html) in a local checkout for the offline replay. Keep the `lab/` files together. [Review the decision rule](lab/replay.js#L26-L31), [inspect the July reversal test](replay.test.cjs#L142-L157) or [check the counts independently](reference.test.cjs). The separate memo and L train casebook is available from the header.
 
 [![Verify](https://github.com/radalzubi/hindsight/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/radalzubi/hindsight/actions/workflows/check.yml)

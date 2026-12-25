@@ -7,6 +7,9 @@
 <link rel="stylesheet" href="desk.css">
 <script defer src="panel.js"></script>
 <script defer src="replay.js"></script>
+<script defer src="editions.js"></script>
+<script defer src="wait.js"></script>
+<script defer src="trace.js"></script>
 <script defer src="vintage.js"></script>
 <script defer src="desk.js"></script>
 </head>
@@ -60,6 +63,15 @@
       <div id="pinned"></div>
       <div id="revisionNow" role="status"></div>
     </div>
+    <div id="proof" hidden>
+      <div id="sheet">
+        <div id="editions"></div>
+        <div id="swing" aria-hidden="true"></div>
+        <div class="line"><span id="cutLabel"></span><span id="locator"></span></div>
+      </div>
+      <div class="line"><p id="verdict"></p><a href="#walk" id="teaser"></a></div>
+    </div>
+    <h3 id="context" hidden>What else changed?</h3>
     <div class="plotLegend">
       <b>Thousands of jobs</b>
       <span class="initial">First</span>
@@ -132,6 +144,29 @@
       <thead><tr><th>Above</th><th>R1 vs R3</th><th>R2 vs R3</th></tr></thead>
       <tbody id="levels"></tbody>
     </table>
+    <section id="walk" aria-labelledby="walkTitle">
+      <div class="type">Walk-forward test · 2018 – 2024</div>
+      <h2 id="walkTitle">Can we tell when to wait?</h2>
+      <p>At each first release, replay earlier revision patterns on the new estimate. Wait only if the estimated gain in agreement exceeds the delay cost. History closes before the new report.</p>
+      <label>Cost of one wait <select id="cost">
+        <option value="0">Free</option><option value="5" selected>0.05</option>
+        <option value="10">0.10</option><option value="25">0.25</option>
+      </select></label>
+      <p>One disagreement with R3 costs one unit. Each wait adds the chosen cost. Lower loss is better.</p>
+      <div id="waitExample"></div>
+      <p id="waitResult" aria-live="polite"></p>
+      <table><thead><tr><th>Policy</th><th>Waits</th><th>Misses</th><th>Loss</th></tr></thead><tbody id="waitTable"></tbody></table>
+      <p id="waitSample"></p>
+      <label>Inspect a wait <select id="deferred"></select></label>
+      <p>This shorter test uses only dated releases. It assumes past revision patterns can recur. With few reversals, a single month can change the ranking. Each policy faces the same complete months.</p>
+      <nav aria-label="Verify the timing experiment">
+        <a href="https://github.com/radalzubi/hindsight/blob/main/LAB.md#can-we-tell-when-to-wait">Method</a>
+        <a href="https://github.com/radalzubi/hindsight/blob/df16c440cafa8d5b8f544e72ba72234ab6d46120/lab/wait.js#L6-L65">Timing rule</a>
+        <a href="https://github.com/radalzubi/hindsight/blob/df16c440cafa8d5b8f544e72ba72234ab6d46120/waiting.test.cjs#L15-L75">Independent test</a>
+        <a href="https://github.com/radalzubi/hindsight/blob/main/EXTERNAL.md#independent-release-check">122 BLS releases</a>
+        <a href="#revision">Back to chart ↑</a>
+      </nav>
+    </section>
     <h3>Replay one decision time</h3>
     <p>This ledger uses the latest eligible estimate at your chosen release. It can fall back to R1 if R2 is withdrawn.</p>
     <label>Make the call at <select id="slot"><option value="1">First release</option><option value="2">Second release</option><option value="3">Third (control)</option></select></label>
