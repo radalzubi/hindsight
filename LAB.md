@@ -67,3 +67,5 @@ git archive 461e875 lab | tar -x -C dist/before
 node bench_lab.cjs dist/before/lab
 node bench_lab.cjs
 ```
+
+The nearest threshold control changes only the policy cutoff. For a strict comparison it rounds the admitted value up to the next grid point (including equality) to hold, or moves one grid step below that point to expand. The test checks both sides of each boundary across all available releases.

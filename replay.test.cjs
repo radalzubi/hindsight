@@ -82,3 +82,14 @@ const bench=performance.now();
 for(let i=0;i<runs;i++) backtest(rows,100000);
 console.log({observations:rows.length, boundaries, up:score(all,'up'), down:score(all,'down'),
   runs, meanMs:(performance.now()-bench)/runs, totalMs:performance.now()-start});
+
+const {boundary}=require('./lab/replay.js')
+assert.equal(boundary(null),null)
+for(const row of rows) for(const slot of [1,2,3]){
+  const seen=admit(row,{slot})
+  const call=decide(seen,100000)
+  if(!call) continue
+  const cut=boundary(call)
+  assert.notEqual(decide(seen,cut).expand,call.expand)
+  assert.equal(decide(seen,cut+(call.expand?-1000:1000)).expand,call.expand)
+}

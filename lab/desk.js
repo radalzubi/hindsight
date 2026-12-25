@@ -116,6 +116,12 @@ function render() {
   const changed=matches && call && (call.expand!==(vote.policy==='expand'));
   $('decision').textContent=(matches?'Locked rule said '+action({expand:vote.policy==='expand'})+'. ':'')+
     (call?'Current rule says '+action(call)+'. '+(changed?'The policy flipped.':''):'No evidence remains.');
+  const limit=Replay.boundary(call);
+  $('boundary').hidden=limit===null;
+  if(limit!==null){
+    $('boundary').textContent='Nearest threshold to reverse this call · '+limit.toLocaleString('en-US')+' jobs';
+    $('boundary').onclick=()=>{ $('threshold').value=limit;render(); };
+  }
   const issue=$('issue').value;
   $('issueNote').textContent=issue?'Removed '+issue+' from '+payroll.filter(r=>r.dates.includes(issue)).map(r=>stamp(r.month)).join(', ')+
     '. Other publications remain eligible.':'One release may contain three observation months. Only dated rows can match it.';

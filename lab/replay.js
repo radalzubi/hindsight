@@ -81,6 +81,12 @@ const Replay = (() => {
     }
     return levels;
   }
-  return {byDate,admit,decide,backtest,commit,paired};
+  // Smallest movement on the input's 1,000-job grid that reverses the strict inequality.
+  function boundary(call){
+    if(!call) return null;
+    const cut=Math.ceil(call.jobs/1000)*1000-(call.expand?0:1000);
+    return Math.abs(cut)<=99999000 ? cut : null;
+  }
+  return {boundary,byDate,admit,decide,backtest,commit,paired};
 })();
 if (typeof module !== 'undefined') module.exports = Replay;
