@@ -9,22 +9,21 @@ if(extendedCalendar) {
   }
   Object.assign(pressIssues,extension.issues);
   $('day').min='2010-01-01';
-  $('runTitle').textContent+=' · Calendar v2';
-  $('calendarNote').textContent='Calendar v2 uses dated BLS reports for 180 observations from 2010 onward.';
+  $('calendarNote').textContent='Report dates cover 180 months from 2010 through 2024.';
   $('changeCalendar').href='index.html';
-  $('changeCalendar').textContent='Return to calendar v1 · Start a new round with dates from 2015 →';
+  $('changeCalendar').textContent='Use dates from 2015 and try July 2024';
   $('archiveCount').href='https://github.com/radalzubi/hindsight/blob/main/EXTERNAL.md#calendar-v2';
   $('archiveCount').textContent='182 BLS releases';
 }
 const jobsFormat = new Intl.NumberFormat('en-US', {signDisplay:'exceptZero'});
 const format = value => jobsFormat.format(value);
-const action = call => call ? (call.expand ? 'Expand' : 'Hold') : 'Abstain';
+const action = call => call ? (call.expand ? 'Expand' : 'Hold') : 'No decision';
 const monthFormat=new Intl.DateTimeFormat('en-US',{month:'short',year:'numeric',timeZone:'UTC'});
 const stamp = month => monthFormat.format(new Date(month+'-01'));
 const boxes = [...document.querySelectorAll('input[type=checkbox]')];
 const names = ['First','Second','Third'];
 const symbols = {up:'↑',down:'↓',same:'·',abstain:'×',pending:'?'};
-const describe = call => call ? 'R'+call.edition+' · '+format(call.jobs)+' · '+action(call) : '—';
+const describe = call => call ? names[call.edition-1]+' · '+format(call.jobs)+' · '+action(call) : '—';
 function element(tag, content) {
   const node=document.createElement(tag);
   node.textContent=content;
@@ -35,19 +34,29 @@ const publications=[...new Set(payroll.flatMap(r=>r.dates))].sort();
 $('issue').add(new Option('None',''));
 for(const day of publications) $('issue').add(new Option(day,day));
 let selected, slot, votes=[], results=[], blind=true;
-const ballotText=v=>'R'+v.edition+' · '+format(v.jobs)+' · '+(v.vote==='expand'?'Expand':'Hold');
-const groupNames={helped:'Waiting helped',hurt:'Waiting hurt',both:'Both agreed',neither:'Neither agreed'};
-const groupNotes={helped:'Only R2 matched R3',hurt:'Only R1 matched R3',
-  both:'R1 and R2 matched R3',neither:'R1 and R2 differed from R3'};
+const reportDate=day=>new Date(day+'T00:00:00Z').toLocaleDateString('en-US',{
+  timeZone:'UTC',month:'short',day:'numeric',year:'numeric'
+});
+function lockedChoice(v){
+  const when=v.scheduled?reportDate(v.scheduled):names[v.edition-1]+' report';
+  return when+' · '+(v.vote==='expand'?'Expand':'Hold')+' at '+format(v.jobs);
+}
+const groupNames={helped:'Second report only',hurt:'First report only',both:'Both reports',neither:'Neither report'};
+const groupNotes={helped:'Waiting fixed a mismatch',hurt:'Waiting caused a mismatch',
+  both:'The rule gave the same answer each time',neither:'Only the third report changed the decision'};
 function mode() {
   $('ballot').hidden=!blind;
   $('saved').hidden=blind;
   $('download').hidden=!votes.length;
-  $('record').textContent=votes.length?'Saved · '+stamp(votes[0].month)+' · above '+
-    votes[0].threshold.toLocaleString('en-US')+' jobs. '+votes.map(ballotText).join(' / '):
-    'Exploration · no saved decisions';
+  $('question').textContent=blind?(votes.length?'Would you change your plan?':'Should you expand hiring?'):
+    votes.length?'Your hiring decisions':'Compare the reports';
+  $('contextLine').hidden=!blind;
+  $('contextLine').textContent=votes.length?'A second estimate is out for the same month. Your first decision stays locked.':
+    'Your team must decide when the first jobs report comes out. A later revision can make a reasonable decision look wrong.';
+  $('record').textContent=votes.length?'Locked for '+stamp(votes[0].month)+' at a cutoff of '+
+    votes[0].threshold.toLocaleString('en-US')+' jobs.':'No decisions locked.';
   $('prior').hidden=!blind||!votes.length;
-  $('prior').textContent=blind&&votes.length?'Saved · '+ballotText(votes[0]):'';
+  $('prior').textContent=blind&&votes.length?'Locked · '+lockedChoice(votes[0]):'';
   $('threshold').disabled=$('month').disabled=blind&&votes.length>0;
   $('explore').hidden=!blind||votes.length>0;
   $('blindDate').hidden=!blind;
@@ -64,7 +73,7 @@ function start(month) {
   $('scope').value='dated';
   $('slot').value='1';
   $('cost').value='5';
-  $('ledger').open=false;
+  for(const id of ['ledger','evidence','walk','counts','sensitivity']) $(id).open=false;
   $('rows').replaceChildren();
   mode();
   choose(month);
@@ -97,8 +106,6 @@ function choose(month, edition=1, asOf=null) {
   $('dateRow').hidden=blind||!calendar;
   $('scope').options[0].disabled=!calendar;
   if(!calendar) $('scope').value='full';
-  $('timing').textContent=calendar ? 'End of day in New York. Releases scheduled for 08:30 ET.' :
-    'Release order only. No calendar dates for this observation.';
   const controls=names.map((name,i)=>{
     const button=element('button',calendar ? selected.dates[i].slice(5).replace('-','/')+'/'+selected.dates[i].slice(2,4) : name);
     button.setAttribute('aria-label',name+' release'+(calendar?' '+selected.dates[i]:''));
@@ -131,10 +138,10 @@ function render() {
   if($('issue').value) removed.push($('issue').value);
   const releases=Replay.admit(selected,cutoff,removed);
   const call=Replay.decide(releases,threshold);
-  $('vintage').textContent=call?names[call.edition-1]+' estimate · '+stamp(selected.month):'No admitted estimate';
+  $('vintage').textContent=call?names[call.edition-1]+' estimate · '+stamp(selected.month):'No report available';
   $('number').textContent=call?format(call.jobs):'Unknown';
   [...$('dates').children].forEach((button,i)=>button.setAttribute('aria-pressed',slot===i+1));
-  $('next').textContent=slot===3?'First release ↺':'Next release →';
+  $('next').textContent=slot===3?'Back to first report':'Next report';
   $('expand').disabled=$('hold').disabled=!call;
   $('explore').disabled=!call;
   chart.render({
@@ -143,17 +150,17 @@ function render() {
   });
   editionTrace(selected.month,selected.dates,releases,threshold,slot,blind);
   if(blind){
-    $('compact').textContent=stamp(selected.month)+' · R'+slot+' · '+format(call.jobs)+' jobs';
-    $('blindDate').textContent=selected.dates.length?'Scheduled '+selected.dates[slot-1]:'Ordinal release '+slot;
+    $('compact').textContent=stamp(selected.month)+' · '+format(call.jobs)+' jobs';
+    $('blindDate').textContent=selected.dates.length?reportDate(selected.dates[slot-1]):names[slot-1]+' report · Date unavailable';
     if(selected.dates.length) $('blindDate').append(' · ',sourceLink(selected.month,selected.dates[slot-1],slot));
-    $('stage').textContent='Decision '+slot+' of 2 · '+(slot===1?'Initial report':'Revised report');
-    $('decision').textContent=slot===1?'Choose once to lock your decision and reveal the second estimate.':
-      'Lock a second decision to reveal the third estimate. Your first choice stays saved.';
-    $('timing').textContent=selected.dates.length?'08:30 ET · later estimates hidden':'Release order only · later estimates hidden';
+    $('stage').textContent=names[slot-1]+' report · Decision '+slot+' of 2';
+    $('decision').textContent=slot===1?'Lock your decision to see the revised estimate.':
+      'Choose again to see the third report.';
+    $('timing').textContent=selected.dates.length?'Scheduled for 8:30 a.m. ET':'Only report order is available.';
     return;
   }
-  $('timing').textContent=selected.dates.length?'End of day in New York. Releases scheduled for 08:30 ET.':
-    'Release order only. No calendar dates for this observation.';
+  $('timing').textContent=selected.dates.length?'Includes reports through that day in New York.':
+    'Only report order is available.';
   $('calendar').hidden=!selected.dates.length;
   if(selected.dates.length){
     const year=selected.dates[(call?.edition||slot||1)-1].slice(0,4);
@@ -163,31 +170,31 @@ function render() {
   }
   const trail=releases.map(r=>r.jobs>threshold?'Expand':'Hold');
   const flips=trail.slice(1).filter((s,i)=>s!==trail[i]).length;
-  $('decision').textContent=call?'Current rule · '+trail.join(' → ')+'. '+
-    (flips===2?'The rule flipped twice.':flips?'The rule flipped.':''):'No evidence remains.';
+  $('decision').textContent=call?'Hiring rule · '+trail.join(' → ')+'. '+
+    (flips===2?'Two changes.':flips?'One change.':''):'No report is available for this decision.';
   const limit=Replay.boundary(call);
   $('boundary').hidden=limit===null;
   if(limit!==null){
-    $('boundary').textContent='Nearest threshold to reverse this call · '+limit.toLocaleString('en-US')+' jobs';
+    $('boundary').textContent='Try '+limit.toLocaleString('en-US')+' jobs to change the decision';
     $('boundary').onclick=()=>{ $('threshold').value=limit;render(); };
   }
   const issue=$('issue').value;
   $('issueNote').textContent=issue?'Removed '+issue+' from '+payroll.filter(r=>r.dates.includes(issue)).map(r=>stamp(r.month)).join(', ')+
-    '. Other publications remain eligible.':'One release may contain three observation months. Only dated rows can match it.';
+    '.':'One report can update three months. Only dated reports can be removed here.';
   const stages=[
-    ['01 / CES survey',removed.includes('ces')?'Withdrawn':releases.length?releases.map(r=>'R'+r.edition+' '+format(r.jobs)).join(' · '):'No eligible release'],
-    ['02 / Above '+threshold.toLocaleString('en-US')+'?',call?'R'+call.edition+': '+format(call.jobs)+(call.expand?' > ':' ≤ ')+threshold.toLocaleString('en-US'):'Unsupported'],
-    ['03 / Hiring rule',action(call)]
+    ['Jobs survey',removed.includes('ces')?'Withdrawn':releases.length?releases.map(r=>names[r.edition-1]+' '+format(r.jobs)).join(' · '):'No report'],
+    ['Above '+threshold.toLocaleString('en-US')+'?',call?format(call.jobs)+(call.expand?' > ':' ≤ ')+threshold.toLocaleString('en-US'):'Unknown'],
+    ['Decision',action(call)]
   ];
   $('path').replaceChildren(...stages.map(([title,body])=>{
     const node=element('div',title);
     node.append(element('strong',body));
     return node;
   }));
-  $('effect').textContent=!slot?'The observation has no scheduled release by this date.':
-    !call?'Without an eligible release the claim loses support. The rule abstains.':
-    call.edition<slot?'With the newest evidence withdrawn, the last remaining estimate controls the rule.':
-    'Three estimates come from one survey. Later releases supersede the earlier amount. A tie means hold.';
+  $('effect').textContent=!slot?'The first report was still due.':
+    !call?'Without a report the rule gives no decision.':
+    call.edition<slot?'The rule falls back to the last available report.':
+    'The rule uses the latest estimate. At the cutoff, hold steady.';
   score(threshold,removed);
 }
 function validate() {
@@ -196,12 +203,13 @@ function validate() {
     for(const id of ['compact','blindDate','stage']) $(id).replaceChildren();
     $('number').textContent='—';
     $('vintage').textContent='Check threshold or date';
-    $('decision').textContent='Use a whole thousand and a valid date in the panel.';
-    $('expand').disabled=$('hold').disabled=$('explore').disabled=true;
+    $('decision').textContent='Use a multiple of 1,000 jobs and a date in range.';
+    $('expand').disabled=$('hold').disabled=$('explore').disabled=$('share').disabled=true;
     document.querySelector('.trace').hidden=$('history').hidden=true;
     return false;
   }
   document.querySelector('.trace').hidden=$('history').hidden=blind;
+  $('share').disabled=false;
   return true;
 }
 function score(threshold,removed) {
@@ -219,16 +227,16 @@ function score(threshold,removed) {
     return tr;
   }));
   const {first,second,scored,net,groups,pending,withdrawn,undated,future}=levels[1];
-  $('delta').textContent=scored?'Disagreements with R3 went from '+first+' at R1 to '+second+' at R2. '+
-    (net?'Waiting produced '+Math.abs(net)+(net>0?' fewer':' more')+' disagreements overall.':'The net change was zero.'):
-    'No complete triples remain for this comparison.';
+  $('delta').textContent=scored?'The first decision differed from the third in '+first+
+    ' months. The second differed in '+second+'. '+(net?'Waiting meant '+Math.abs(net)+
+    (net>0?' fewer':' more')+' changes.':'Waiting made no net difference.'):'No months have all three reports.';
   $('groups').replaceChildren(...Object.entries(groupNames).map(([key,name])=>{
     const months=groups[key], example=months.at(-1);
     const button=element('button','');
     button.dataset.group=key;
     button.disabled=!example;
     button.append(element('strong',months.length),element('span',name),element('span',groupNotes[key]),
-      element('span',example?stamp(example)+' →':'No example'));
+      element('span',example?'See '+stamp(example):'No example'));
     button.onclick=()=>{
       choose(example,3,through);
       $('play').focus({preventScroll:true});
@@ -236,8 +244,10 @@ function score(threshold,removed) {
     };
     return button;
   }));
-  $('partition').textContent=scored+' eligible months across all four groups. '+pending+' awaiting R3, '+
-    withdrawn+' excluded by withdrawals, '+future+' before R1 and '+undated+' without dates for this cutoff.';
+  const excluded=[[pending,'awaiting the third report'],[withdrawn,'with reports removed'],
+    [future,'before the first report'],[undated,'without dates']].filter(([count])=>count);
+  $('partition').textContent=scored+' months compared.'+
+    (excluded.length?' Excluded '+excluded.map(([n,reason])=>n+' '+reason).join(', ')+'.':'');
   results=Replay.backtest(payroll,threshold,vintage,removed,through);
   const counts={up:0,down:0,same:0,pending:0,abstain:0};
   $('flip').replaceChildren(new Option('Choose a month…',''));
@@ -262,17 +272,18 @@ function score(threshold,removed) {
   renderLedger();
   $('flip').disabled=$('flip').options.length===1;
   const flips=counts.up+counts.down;
-  $('totals').replaceChildren(element('b',flips+' / '+(flips+counts.same)), ' scored calls reversed');
-  $('coverage').textContent=(through?'Scheduled through '+through:'Full retrospective archive, independent of the desk cutoff')+
-    ' · '+results.length+' months in order. '+counts.up+' up, '+counts.down+' down, '+counts.same+' unchanged, '+
-    counts.pending+' without a third estimate, '+counts.abstain+' abstentions. Withdrawals apply here too.';
+  $('totals').replaceChildren(element('b',flips+' / '+(flips+counts.same)), ' decisions changed');
+  $('coverage').textContent=(through?'Scheduled through '+through:'All months')+
+    ' · '+results.length+' months. '+counts.up+' up, '+counts.down+' down, '+counts.same+' unchanged, '+
+    counts.pending+' without a third estimate, '+counts.abstain+' without a decision.';
 }
 function renderLedger(){
   if(!$('ledger').open) return;
   const ledger=document.createDocumentFragment();
+  const outcomes={up:'Expanded',down:'Held',same:'Unchanged',pending:'Waiting',abstain:'No decision'};
   for(const r of results){
     const tr=document.createElement('tr');
-    for(const cell of [r.month,describe(r.call),describe(r.comparison),r.outcome]) tr.append(element('td',cell));
+    for(const cell of [r.month,describe(r.call),describe(r.comparison),outcomes[r.outcome]]) tr.append(element('td',cell));
     ledger.append(tr);
   }
   $('rows').replaceChildren(ledger);
@@ -349,7 +360,7 @@ function restoreView(){
   // A copied fragment must never silently replay on a different history.
   if(params.get('calendar')!==(extendedCalendar?'v2':null)){
     start(extendedCalendar?'2011-08':'2024-07');
-    $('decision').textContent='Calendar mismatch. Use the full replay address, including the calendar version.';
+    $('decision').textContent='The dates don’t match. Use the complete replay link.';
     return;
   }
   function check(ok){if(!ok) throw Error('Invalid replay')}
@@ -399,12 +410,14 @@ function restoreView(){
     $('slot').value=params.get('slot');
     $('scope').value=params.get('scope');
     mode();
+    $('evidence').open=Boolean(issue||remove.length);
     if(row.dates.length) choose(row.month,undefined,at);
     else choose(row.month,Number(at));
   } catch {
     start(extendedCalendar?'2011-08':'2024-07');
-    $('decision').textContent='Invalid replay link. Starting a fresh vote.';
+    $('decision').textContent='This replay link is invalid. Start a new decision.';
   }
 }
+$('teaser').onclick=()=>{ $('walk').open=true; };
 restoreView();
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#month=')) restoreView()});

@@ -57,8 +57,8 @@ const Waiting = (() => {
       return {label,waits,errors,loss:(errors*100+cost*waits)/100};
     }
     return {cases,future,pending,withdrawn,scores:[
-      score('Act at R1',()=>false),
-      score('Wait for R2',()=>true),
+      score('First report',()=>false),
+      score('Second report',()=>true),
       score('Use past revisions',item=>item.policy.wait)
     ]};
   }

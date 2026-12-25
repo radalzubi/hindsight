@@ -27,10 +27,10 @@ function VintageChart($,stamp,format,selectRelease) {
   $('play').onclick=()=>timer ? stop() : begin(state.slot||1);
   $('releaseSlider').oninput=event=>selectRelease(Number(event.target.value));
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-  const label = r=>'R'+r.edition+' '+format(r.jobs)+(r.day?' on '+r.day:'');
+  const label = r=>names[r.edition-1]+' report '+format(r.jobs)+(r.day?' on '+r.day:'');
   function describe(point){
     return stamp(point.month)+' · '+(point.missing?'No comparable revisions':
-      point.readings.length ? point.readings.map(label).join(' → ') : 'No eligible estimate');
+      point.readings.length ? point.readings.map(label).join(' · ') : 'No report available');
   }
   function inspect(i) {
     inspection=i;
@@ -43,7 +43,7 @@ function VintageChart($,stamp,format,selectRelease) {
     title.textContent=stamp(point.month);
     $('readout').append(title);
     if(!point.readings.length) {
-      $('readout').append(point.missing?'No comparable revisions':'No eligible estimate');
+      $('readout').append(point.missing?'No comparable revisions':'No report available');
     }
     for(const reading of point.readings){
       const entry=document.createElement('span');
@@ -63,20 +63,20 @@ function VintageChart($,stamp,format,selectRelease) {
     const dated=Boolean(dates.length);
     const focus=frame.find(p=>p.month===month);
     $('revision').hidden=false;
-    $('asOf').textContent=dated?'Known by '+cutoff.day+' · US payrolls':
-      'Release '+slot+' · ordered comparisons';
+    $('asOf').textContent=dated?'U.S. payrolls through '+reportDate(cutoff.day):
+      names[slot-1]+' report · No publication date';
     $('revision').classList.toggle('preview',blind);
     $('transport').hidden=$('scrub').hidden=$('voteBar').hidden=blind;
     $('releaseSlider').min=slot===0?'0':'1';
     $('releaseSlider').value=String(slot);
     $('releaseSlider').setAttribute('aria-valuetext',slot?
       'Release '+slot+(dated?' on '+dates[slot-1]:''):'Before first release');
-    $('scrubLabel').textContent=stamp(month)+' releases';
+    $('scrubLabel').textContent=stamp(month)+' reports';
     $('scrub').classList.toggle('before',slot===0);
     if(reset) {
       $('ticks').replaceChildren(...[0,1,2].map(i=>{
         const button=document.createElement('button');
-        button.textContent=dates[i]||'Release '+(i+1);
+        button.textContent=dates[i]||names[i]+' report';
         button.onclick=()=>selectRelease(i+1);
         return button;
       }));
@@ -85,13 +85,13 @@ function VintageChart($,stamp,format,selectRelease) {
       b.setAttribute('aria-pressed',slot===index+1);
     }
     $('pinned').textContent=votes.length ?
-      'Saved · '+stamp(votes[0].month)+' · '+votes.map(v=>'R'+v.edition+' '+v.vote+' at '+format(v.jobs)).join(' / ') :
-      blind ? '' : 'Exploring without a vote';
+      'Locked for '+stamp(votes[0].month)+' at '+votes[0].threshold.toLocaleString('en-US')+' jobs · '+votes.map(lockedChoice).join('  /  ') :
+      blind ? '' : 'No decisions locked';
     const delta=focus.revision;
     $('revisionNow').textContent=blind?'':stamp(month)+' · '+(call ?
-      format(call.jobs)+' · Rule '+focus.readings.map(r=>r.jobs>threshold?'Expand':'Hold').join(' → ')+
-      (delta!==null&&call.edition!==1?' · '+format(delta)+' since R1':'') :
-      'No eligible estimate');
+      'Expand above '+threshold.toLocaleString('en-US')+' jobs · '+focus.readings.map(r=>r.jobs>threshold?'Expand':'Hold').join(' → ')+
+      (delta!==null&&call.edition!==1?' · '+format(delta)+' since the first report':'') :
+      'No report available');
     const issue=dated?cutoff.day:slot;
     const updated=frame.filter(point=>point.readings.some(r=>(r.day||r.edition)===issue));
     $('updates').hidden=blind||!updated.length;
@@ -101,14 +101,14 @@ function VintageChart($,stamp,format,selectRelease) {
       const now=point.readings.at(-1);
       const prior=point.readings.at(-2);
       const lead=stamp(point.month);
-      const text=prior?format(now.jobs-prior.jobs)+' vs R'+prior.edition :
-        now.edition===1?format(now.jobs)+' new':format(now.jobs)+' at R'+now.edition;
+      const text=prior?format(now.jobs-prior.jobs)+' since the '+names[prior.edition-1].toLowerCase()+' report' :
+        now.edition===1?format(now.jobs)+' new':format(now.jobs)+' in the '+names[now.edition-1].toLowerCase()+' report';
       box.textContent=lead+' · '+text;
       return box;
     }));
     $('seriesNote').textContent=dated?
-      'Select a month to inspect its releases. Dates follow the BLS schedule in New York.':
-      'Each month uses the same release number. No shared calendar date is implied.';
+      'Select a month to see each report.':
+      'Months are aligned by report order. Dates aren’t available.';
     draw();
   }
   function shape(tag,attrs,text) {
@@ -153,7 +153,7 @@ function VintageChart($,stamp,format,selectRelease) {
     svg.setAttribute('viewBox','0 0 '+width+' '+h);
     shape('rect',{x:x(active)-spacing*.45,y:4,width:spacing*.9,height:h-6,fill:'#e3f2bf'});
     if(!values.length){
-      shape('text',{x:width/2,y:h/2,'text-anchor':'middle'},'No eligible estimates');
+      shape('text',{x:width/2,y:h/2,'text-anchor':'middle'},'No reports available');
     }
     for(let value=bottom;values.length&&value<=top;value+=step) {
       shape('line',{x1:left,x2:width,y1:y(value),y2:y(value),stroke:value===0?'#8a9d91':'#d3d9c9'});

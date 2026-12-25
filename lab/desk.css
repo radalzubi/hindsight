@@ -140,7 +140,7 @@ summary{display:list-item;padding-top:10px}
 #updates,#readout{display:flex;flex-wrap:wrap;align-items:center;gap:5px 22px}
 #updates{margin-top:16px;padding:12px 0;border-top:1px dashed var(--rule);font-size:16px}
 #updates span{flex:1 0 auto}
-#readout span{white-space:nowrap}
+#readout span{max-width:100%}
 #revision.preview .line{display:inline-flex}
 #revision.preview .plotLegend{float:right;margin-top:18px}
 #revision.preview #plot{clear:both}
@@ -270,4 +270,38 @@ summary{display:list-item;padding-top:10px}
   #walk th,#walk td{font-size:14px;padding:8px 4px}
   #proof .line{gap:4px}
   #verdict{font-size:16px;margin-bottom:0}
+}
+
+/* Keep the hiring decision and its evidence together at every width. */
+#contextLine{max-width:46ch}
+.intro label:has(#threshold){white-space:nowrap}
+#prior{padding:7px 10px;background:#e3efca;margin-bottom:10px}
+#saved .decisions button{padding:8px 10px;font-size:15px}
+#pinned,#revisionNow{flex-basis:100%}
+#revision #editions span:first-child{max-width:none}
+#editions time{margin-left:4px}
+#evidence,#history,#walk,footer{margin:0;padding:0;border-top:1px solid var(--rule);border-bottom:0}
+#history{padding:26px 0 8px}
+#history details,footer details{padding:0;margin:0}
+details[open]{padding-bottom:18px!important}
+summary{font-weight:600;padding:14px 0;min-height:52px}
+#path div+div:before{content:none}
+#history .filters{margin:10px 0}
+#history h3{margin:16px 0 6px}
+#history p{margin:10px 0}
+#history #groups button{grid-template-columns:60px 1fr 1.8fr auto}
+#walkTitle{font-size:17px}
+footer{padding-bottom:32px;border-top:none}
+#sources nav{font-size:15px}
+@media(max-width:780px){
+  #history #groups button{grid-template-columns:42px 1fr auto;gap:4px 6px}
+  #history #groups button span:last-child{font-size:12px}
+  #editions time{margin:0}
+  #editions b{font-size:14px}
+  #walk table{table-layout:fixed}
+  #walk td,#walk th{overflow-wrap:anywhere;font-size:13px}
+  #walk th:first-child{width:34%}
+  #walk th:nth-child(2){width:18%}
+  #walk th:nth-child(3){width:23%}
+  #history #groups button span:nth-child(2){font-size:15px}
 }

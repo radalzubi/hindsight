@@ -1,16 +1,26 @@
 # Hindsight
 
-**[Run Hindsight →](https://radalzubi.github.io/radalzubi/hindsight/index.html)** · [All six experiments](https://radalzubi.github.io/radalzubi/)
+**[Make the hiring decision](https://radalzubi.github.io/radalzubi/hindsight/index.html)** · [All six experiments](https://radalzubi.github.io/radalzubi/)
 
-Would you expand hiring on the first July 2024 payroll report? Decide again after one revision. Then see how often a fixed hiring rule at each release agrees with the third estimate across [550 months](LAB.md). The third estimate can change again.
+A hiring team has to decide when the first jobs report comes out. Later revisions can make a reasonable decision look wrong.
 
-Follow each dated point to the corresponding [BLS press release](EXTERNAL.md#independent-release-check). The [timing experiment](LAB.md#can-we-tell-when-to-wait) asks whether earlier revisions could have told you when to wait. It evaluates 84 months against acting immediately and always waiting, including a case where the adaptive rule made things worse.
+On August 2, 2024, the U.S. Bureau of Labor Statistics reported 114,000 new jobs for July. In this exercise, your team expands hiring above 100,000. Lock your decision, then decide again after the revision. Both choices stay with the dates and estimates you used.
 
-The optional [calendar v2](EXTERNAL.md#calendar-v2) adds five years of independently dated observations. Choose **Try calendar v2** under **Check the work** to see the difference between a published zero and a missing report in August 2011. Existing links still use the original calendar.
+<details>
+<summary>Check the reports, run the tests or replay offline</summary>
 
-Open [lab/index.html](lab/index.html) in a local checkout for the offline replay. Keep the `lab/` files together. [Review the decision rule](lab/replay.js#L26-L31), [inspect the July reversal test](replay.test.cjs#L142-L157) or [check the counts independently](reference.test.cjs). The separate memo and L train casebook is available from the header.
+Compare the rule across [550 months](LAB.md). Each dated estimate links to a [BLS press release](EXTERNAL.md#independent-release-check). The [timing experiment](LAB.md#can-we-tell-when-to-wait) tests whether waiting helped in 84 months. It measures agreement with the third report, which can change again. It cannot tell us whether hiring paid off.
+
+Under **Data, dates and tests**, [include dates from 2010](EXTERNAL.md#calendar-v2) to try August 2011. The first report showed zero change in jobs. A missing estimate would give the team no basis for a decision.
+
+Open [lab/index.html](lab/index.html) in a local checkout for the offline replay. Keep the `lab/` files together. [Review the decision rule](lab/replay.js#L26-L31), [inspect the July reversal test](replay.test.cjs#L142-L157) or [check the counts independently](reference.test.cjs).
 
 [![Verify](https://github.com/radalzubi/hindsight/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/radalzubi/hindsight/actions/workflows/check.yml)
+
+</details>
+
+<details>
+<summary>Original memo and L train casebook</summary>
 
 **[Open the original Hindsight demo](https://rad-alzubi.snugcactus.chatgpt.site/hindsight/)**
 
@@ -25,6 +35,8 @@ Hindsight is an offline evidence desk for reviewing a small, inspectable body of
 ![A July employment memo with five citations traced to a single originating survey.](docs/desktop.jpg)
 
 [Phone layout](docs/mobile.jpg) · [Browser checks](#browser-checks)
+
+</details>
 
 ## Open it
 
